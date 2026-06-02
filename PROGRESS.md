@@ -18,11 +18,18 @@ Expanded the local reproduction to score the paper's policy-only, value-only, an
 - `pilm_plus_vlm`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 29.125
 - `random_applicable`: coverage 0/8, coverage_rate 0.0, sound_plan_rate 1.0
 
+Submitted CPU smoke job `60c0972b-888` confirmed the expanded reproduction in the packaged environment with the same scores:
+
+- `pilm`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 29.125
+- `vlm`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 27.125
+- `pilm_plus_vlm`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 29.125
+- `random_applicable`: coverage 0/8, coverage_rate 0.0, sound_plan_rate 1.0
+
 Paper reference for Ferry reports full coverage for policy rollout and the policy/value portfolio on 90 IPC test problems.
 
 ## Remaining
 
-Next submitted job confirms the expanded Ferry run inside the packaged environment. Higher milestones after that would require adding more IPC-style domains and, ideally, running a local open-weight code model for fresh program synthesis rather than relying on the generated candidate programs captured in `method/generated_ferry.py`.
+The packaged scaled Ferry reproduction is complete through `core_claim_plus`. Higher milestones would require adding more IPC-style domains and, ideally, running a local open-weight code model for fresh program synthesis rather than relying on the generated candidate programs captured in `method/generated_ferry.py`.
 
 ## Issues
 

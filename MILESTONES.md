@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim**
+**Current: core_claim_plus**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -25,5 +25,10 @@
 - The reproduced LMPLAN-style method solved all 8 scaled Ferry test problems with valid plans, while the random applicable-action baseline solved 0.
 - This supports the paper's central sound generalized-planning claim on the scaled Ferry setting.
 
+### [2026-06-02 15:00] - core_claim_plus
+- CPU test job 60c0972b-888 reran the expanded reproduction in the packaged environment with exit code 0.
+- The reproduced policy-only, value-only, and policy-guided value-search settings all solved 8/8 scaled Ferry test problems with valid plans.
+- The random applicable-action baseline remained at 0/8 coverage, so the expanded results preserve a non-trivial method/baseline gap.
+
 ## Stop Justification
-- Not stopped; next action expands the scored Ferry settings.
+- Stopped at core_claim_plus. The reusable environment is packaged, validated in the compute container, and records benefit and constraint metrics for the scaled Ferry generalized-planning benchmark. Higher milestones would require adding substantially more IPC-style domains or local model-based program synthesis, which is beyond the current lightweight reproduction scope.

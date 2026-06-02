@@ -27,8 +27,6 @@
 #   milestone: core_claim
 #   notes: "Reproduced the core claim. Environment packaged."
 
-action: submit
-gpus: 0
-test: true
-milestone: core_claim
-notes: "CPU test job to rerun expanded Ferry reproduction with policy-only, value-only, and policy-guided value-search settings."
+action: done
+milestone: core_claim_plus
+notes: "Expanded scaled Ferry reproduction confirmed in packaged CPU job: policy-only, value-only, and policy-guided value-search settings solve 8/8 with valid plans while random baseline solves 0/8."
