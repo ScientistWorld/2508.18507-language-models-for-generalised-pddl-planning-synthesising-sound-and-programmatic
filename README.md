@@ -124,6 +124,11 @@ Evaluate on the IPC 2023 Learning Track validation/test structure used by the pa
 
 </details>
 
+### Iteration 2: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: error
+- **Working time**: 30m | **GPU**: 0.0h
+- **Jobs**: 2 total (2 completed, 0 failed)
+
 
 ---
 
