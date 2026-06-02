@@ -35,4 +35,4 @@
 - Re-ran `bash scripts/reproduce.sh` and `python validate.py --compare`; all scoring and structure checks pass.
 
 ## Stop Justification
-- Stopped at core_claim_plus. The reusable environment is packaged, validated in the compute container, and records benefit and constraint metrics for the scaled Ferry generalized-planning benchmark. Higher milestones would require adding substantially more IPC-style domains or local model-based program synthesis, which is beyond the current lightweight reproduction scope.
+- Completed at milestone `core_claim_plus`.

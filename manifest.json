@@ -1,0 +1,141 @@
+{
+  "paper": {
+    "arxiv_id": "2508.18507",
+    "title": "Language Models For Generalised PDDL Planning: Synthesising Sound and Programmatic Policies",
+    "date": "",
+    "topics": [
+      "paper-type-metric-method",
+      "domain-ai-ml",
+      "area-planning",
+      "category-agent",
+      "method-llm",
+      "secondary-domain-ai-ml",
+      "secondary-area-planning",
+      "secondary-category-generation",
+      "secondary-method-code-generation",
+      "selection-category-agent"
+    ]
+  },
+  "reproduction": {
+    "milestone": "core_claim_plus",
+    "status": "done",
+    "error": null,
+    "scaffold": "codex",
+    "model": "gpt-5.5",
+    "profile": "gpt-5.5-medium",
+    "effort": "medium",
+    "gpu_hours_used": 0.0,
+    "current_iteration_gpu_budget": 30,
+    "current_iteration_gpu_hours_used": 0.0,
+    "total_gpu_hours_used": 0.0,
+    "current_iteration_cpu_hours_used": 0.012,
+    "total_cpu_hours_used": 0.012,
+    "gpu_budget": 30,
+    "duration_sec": 773.8,
+    "cost_usd": null,
+    "input_tokens": 3332141,
+    "output_tokens": 31046,
+    "cached_input_tokens": 2941440,
+    "cache_creation_tokens": null,
+    "reasoning_tokens": 0,
+    "total_input_tokens": 3332141,
+    "num_turns": 78,
+    "duration_api_ms": null,
+    "num_runs": 1,
+    "iteration_count": 0,
+    "workflow": "standard",
+    "workflow_step": 0,
+    "total_gpu_jobs": 2,
+    "time_breakdown": {
+      "working": 649.5075044631958,
+      "building": 0.13058042526245117,
+      "installing": 2.6562230587005615,
+      "waiting": 50.443442583084106
+    }
+  },
+  "agents": [
+    {
+      "scaffold": "codex",
+      "model": "gpt-5.5",
+      "profile": "gpt-5.5-medium",
+      "effort": "medium",
+      "role": "reproducer",
+      "is_iteration": false,
+      "iteration": 1,
+      "workflow": "standard",
+      "workflow_step": 0,
+      "started_at": 1780407950.7856963,
+      "finished_at": 1780408724.632638,
+      "duration_sec": 773.8,
+      "blocked_sec": 0.0,
+      "status": "done",
+      "error": null,
+      "milestone": "core_claim_plus",
+      "gpu_budget": 30,
+      "gpu_hours_used": 0.0,
+      "total_gpu_hours_used": 0.0,
+      "cpu_hours_used": 0.012,
+      "time_breakdown": {
+        "working": 649.5075044631958,
+        "building": 0.13058042526245117,
+        "installing": 2.6562230587005615,
+        "waiting": 50.443442583084106
+      },
+      "cost_usd": null,
+      "input_tokens": 3332141,
+      "output_tokens": 31046,
+      "cached_input_tokens": 2941440,
+      "cache_creation_tokens": null,
+      "reasoning_tokens": 0,
+      "total_input_tokens": 3332141,
+      "num_turns": 78,
+      "duration_api_ms": null,
+      "tool_uses": {
+        "shell": 66,
+        "file_edit": 12
+      },
+      "gpu_jobs": [
+        {
+          "run_id": "60c0972b-888",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "17b8c076",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 10.1,
+          "submitted_at": 1780408647.1174855,
+          "started_at": 1780408649.0386028,
+          "completed_at": 1780408659.1259186
+        },
+        {
+          "run_id": "81770de1-d9e",
+          "command": "bash /home/user/scripts/run.sh",
+          "num_gpus": 0,
+          "num_cpus": 1,
+          "resource": "gpu-cpu",
+          "hive_job_id": "1f9ed64c",
+          "status": "completed",
+          "returncode": 0,
+          "duration_sec": 33.8,
+          "submitted_at": 1780408442.6204858,
+          "started_at": 1780408444.9832978,
+          "completed_at": 1780408478.7429419
+        }
+      ],
+      "progress_log": "### [2026-06-02 14:20] - method_runs\n- Implemented the LMPLAN-style generated policy/value program instantiation loop for a scaled Ferry PDDL benchmark.\n- Implemented independent plan validation and scoring.\n- Local smoke test ran end to end with valid plans.\n\n### [2026-06-02 14:58] - core_claim\n- CPU test job 81770de1-d9e reran the reproduction in the packaged environment with exit code 0.\n- The reproduced LMPLAN-style method solved all 8 scaled Ferry test problems with valid plans, while the random applicable-action baseline solved 0.\n- This supports the paper's central sound generalized-planning claim on the scaled Ferry setting.\n\n### [2026-06-02 15:00] - core_claim_plus\n- CPU test job 60c0972b-888 reran the expanded reproduction in the packaged environment with exit code 0.\n- The reproduced policy-only, value-only, and policy-guided value-search settings all solved 8/8 scaled Ferry test problems with valid plans.\n- The random applicable-action baseline remained at 0/8 coverage, so the expanded results preserve a non-trivial method/baseline gap."
+    }
+  ],
+  "components": {
+    "has_container": true,
+    "has_method_code": true,
+    "has_evaluation": true,
+    "has_download_script": true,
+    "has_reproduce_script": true,
+    "has_method_script": true,
+    "has_baseline": true,
+    "has_reference": true,
+    "has_data": true
+  }
+}
