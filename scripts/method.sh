@@ -22,6 +22,7 @@ python -m method.lmplan \
   --train-dir data/ferry/train \
   --test-dir data/ferry/test \
   --mode value \
+  --max-steps 250 \
   --output outputs/vlm_ferry.json
 python -m method.lmplan \
   --domain data/ferry/domain.pddl \

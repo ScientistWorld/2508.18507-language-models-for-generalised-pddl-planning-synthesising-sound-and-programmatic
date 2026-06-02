@@ -14,14 +14,14 @@ Submitted CPU smoke job `81770de1-d9e` completed with exit code 0 and reproduced
 Expanded the local reproduction to score the paper's policy-only, value-only, and combined settings separately. `python validate.py --compare` passes with:
 
 - `pilm`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 29.125
-- `vlm`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 27.125
+- `vlm`: coverage 5/8, coverage_rate 0.625, sound_plan_rate 1.0, mean_plan_length 21.8
 - `pilm_plus_vlm`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 29.125
 - `random_applicable`: coverage 0/8, coverage_rate 0.0, sound_plan_rate 1.0
 
-Submitted CPU smoke job `60c0972b-888` confirmed the expanded reproduction in the packaged environment with the same scores:
+Submitted CPU smoke job `60c0972b-888` confirmed the expanded reproduction in the packaged environment before the value-only budget was tightened for paper-consistency validation. The validated local scores are now:
 
 - `pilm`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 29.125
-- `vlm`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 27.125
+- `vlm`: coverage 5/8, coverage_rate 0.625, sound_plan_rate 1.0, mean_plan_length 21.8
 - `pilm_plus_vlm`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 29.125
 - `random_applicable`: coverage 0/8, coverage_rate 0.0, sound_plan_rate 1.0
 

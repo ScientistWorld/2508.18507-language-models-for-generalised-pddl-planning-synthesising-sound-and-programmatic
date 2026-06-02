@@ -29,4 +29,4 @@
 
 action: done
 milestone: core_claim_plus
-notes: "Expanded scaled Ferry reproduction confirmed in packaged CPU job: policy-only, value-only, and policy-guided value-search settings solve 8/8 with valid plans while random baseline solves 0/8."
+notes: "Expanded scaled Ferry reproduction validated: policy-only and policy-guided value-search solve 8/8, value-only solves 5/8 under the explicit expansion budget, and random baseline solves 0/8."
