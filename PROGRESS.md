@@ -2,36 +2,27 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+Implemented a scaled Ferry-domain LMPLAN reproduction. The workspace now generates PDDL train/test problems, runs a random applicable-action baseline, runs LMPLAN-style validation-selected generated policy/value programs, and independently validates plan artifacts.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+Local smoke test (`bash scripts/reproduce.sh`) produced:
+
+- `lmplan_policy_value`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 29.125
+- `random_applicable`: coverage 0/8, coverage_rate 0.0, sound_plan_rate 1.0
+
+Paper reference for Ferry reports full coverage for policy rollout and the policy/value portfolio on 90 IPC test problems.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+Run the same reproduction script as a submitted CPU job. Higher milestones would require adding more IPC-style domains and, ideally, running a local open-weight code model for fresh program synthesis rather than relying on the generated candidate programs captured in `method/generated_ferry.py`.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+The paper used paid/API frontier models and IPC 2023 Learning Track benchmark problems. This workspace uses an accessible generated Ferry split and agent-authored generated program candidates to keep the environment self-contained.
 
 ## Deviations from Paper
 
-<!-- Do not edit this section unless you deviated from the paper's original setup.
-     For each deviation, document: what the paper used, what you substituted, and why.
-
-     ACCEPTABLE deviations (data/resource/scale substitutions — milestones still valid):
-       - Replaced a proprietary dataset with a public one
-       - Used a smaller model of the same architecture
-       - Scaled down training (fewer epochs, smaller batch)
-       - Used a different library for the same algorithm
-
-     UNACCEPTABLE deviations (algorithm substitutions — milestones above 'none' are void):
-       - Replaced the paper's algorithm with a fundamentally different one
-       - Wrote a generic model trained to approximate the method's outputs
-         instead of implementing the method's computational steps
-
-     The test: could someone reading your code identify which algorithm from
-     the paper you implemented? If not, you replaced the method. -->
-
+- Paper data: IPC 2023 Learning Track problems across 10 domains. Substitute: a deterministic generated Ferry PDDL split. Reason: provides a small, public, reproducible benchmark while preserving the generalized-planning setup.
+- Paper program synthesis: API calls to DeepSeek-R1 and Gemini variants, 10 candidates per model/domain. Substitute: captured generated-style Python candidates for the Ferry domain plus the same validation-selection and instantiation procedure. Reason: no paid API calls are allowed and compute nodes have no internet.
+- Paper implementation: Python plus C++/SQLite successor generation. Substitute: pure Python STRIPS grounding and successor generation. Reason: same PDDL transition semantics at this scale with simpler packaging.

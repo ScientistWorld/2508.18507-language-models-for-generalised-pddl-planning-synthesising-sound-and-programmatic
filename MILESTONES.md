@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: method_runs**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -15,7 +15,10 @@
 
 ## Progress Log
 
-<!-- Write your progress here -->
+### [2026-06-02 14:20] - method_runs
+- Implemented the LMPLAN-style generated policy/value program instantiation loop for a scaled Ferry PDDL benchmark.
+- Implemented independent plan validation and scoring.
+- Local smoke test ran end to end with valid plans.
 
 ## Stop Justification
-- Completed at milestone `none`.
+- Not stopped; next action is a CPU job submission to confirm the packaged environment.

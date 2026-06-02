@@ -1,0 +1,79 @@
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
+
+from data.pddl import action_from_signature, apply_action, load_task
+
+
+def validate_result(domain_path: Path, problem_path: Path, result: dict) -> dict:
+    task = load_task(domain_path, problem_path)
+    state = task.init
+    valid = True
+    for signature in result.get("plan", []):
+        try:
+            action = action_from_signature(task, signature)
+            state = apply_action(action, state)
+        except Exception:
+            valid = False
+            break
+    goal = task.is_goal(state)
+    solved = bool(valid and goal)
+    return {
+        "valid_plan": valid,
+        "goal_reached": goal,
+        "solved": solved,
+        "plan_length": len(result.get("plan", [])) if solved else 0,
+    }
+
+
+def evaluate_artifact(path: Path) -> tuple[str, dict]:
+    artifact = json.loads(path.read_text())
+    domain = Path(artifact["domain"])
+    test_dir = Path(artifact["test_dir"])
+    solved = 0
+    valid = 0
+    total_length = 0
+    details = {}
+    for name, result in artifact["results"].items():
+        metrics = validate_result(domain, test_dir / f"{name}.pddl", result)
+        details[name] = metrics
+        solved += int(metrics["solved"])
+        valid += int(metrics["valid_plan"])
+        total_length += metrics["plan_length"]
+    n = len(artifact["results"])
+    return artifact["method"], {
+        "coverage": solved,
+        "coverage_rate": solved / n if n else 0.0,
+        "sound_plan_rate": valid / n if n else 0.0,
+        "mean_plan_length": total_length / solved if solved else 0.0,
+        "num_problems": n,
+        "details": details,
+    }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--artifacts", nargs="+", default=["outputs/lmplan_ferry.json", "outputs/random_ferry.json"])
+    parser.add_argument("--output", default="scoring/scores.json")
+    args = parser.parse_args()
+
+    results = {}
+    for artifact_path in args.artifacts:
+        path = Path(artifact_path)
+        if not path.exists():
+            continue
+        method, metrics = evaluate_artifact(path)
+        results[method] = {k: v for k, v in metrics.items() if k != "details"}
+    scores = {"experiments": {"ferry_generalized_planning": {"results": results}}}
+    Path(args.output).parent.mkdir(parents=True, exist_ok=True)
+    Path(args.output).write_text(json.dumps(scores, indent=2))
+    print(json.dumps(scores, indent=2))
+
+
+if __name__ == "__main__":
+    main()

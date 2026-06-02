@@ -26,5 +26,8 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+if [ "$#" -eq 0 ]; then
+  set -- outputs/lmplan_ferry.json outputs/random_ferry.json
+fi
+
+python -m eval.evaluate_plans --artifacts "$@" --output scoring/scores.json

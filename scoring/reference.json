@@ -1,0 +1,25 @@
+{
+  "experiments": {
+    "ferry_generalized_planning": {
+      "description": "Scaled Ferry-domain generalized PDDL planning benchmark. The paper's IPC Ferry results are included as reference targets for the same domain family.",
+      "weight": 1.0,
+      "primary_metric": "coverage_rate",
+      "metrics": {
+        "coverage": {"higher_is_better": true, "coefficient": 0.0},
+        "coverage_rate": {"higher_is_better": true, "coefficient": 1.0},
+        "sound_plan_rate": {"higher_is_better": true, "coefficient": 0.5},
+        "mean_plan_length": {"higher_is_better": false, "coefficient": -0.1},
+        "num_problems": {"higher_is_better": true, "coefficient": 0.0}
+      },
+      "results": {
+        "lama": {"type": "baseline", "coverage": 68, "coverage_rate": 0.7556, "sound_plan_rate": 1.0},
+        "vlm": {"type": "proposed", "coverage": 59, "coverage_rate": 0.6556, "sound_plan_rate": 1.0},
+        "pilm": {"type": "proposed", "coverage": 90, "coverage_rate": 1.0, "sound_plan_rate": 1.0},
+        "pilm_plus_vlm": {"type": "proposed", "coverage": 66, "coverage_rate": 0.7333, "sound_plan_rate": 1.0},
+        "pilm_select_vlm": {"type": "proposed", "coverage": 90, "coverage_rate": 1.0, "sound_plan_rate": 1.0},
+        "lmplan_policy_value": {"type": "proposed", "coverage": 90, "coverage_rate": 1.0, "sound_plan_rate": 1.0},
+        "random_applicable": {"type": "baseline", "coverage": 0, "coverage_rate": 0.0, "sound_plan_rate": 1.0}
+      }
+    }
+  }
+}

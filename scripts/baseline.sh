@@ -17,4 +17,9 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+python data/generate_ferry.py
+python -m baseline.random_policy \
+  --domain data/ferry/domain.pddl \
+  --test-dir data/ferry/test \
+  --output outputs/random_ferry.json
+bash scripts/evaluate.sh outputs/random_ferry.json

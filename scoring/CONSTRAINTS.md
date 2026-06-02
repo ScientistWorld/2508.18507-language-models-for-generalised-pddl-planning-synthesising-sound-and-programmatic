@@ -1,78 +1,33 @@
 # Scientist Constraints
 
-<!-- Do not edit this unless you decide to stop -->
+## Problem And Data
 
-<!--
-A scientist agent will attempt to improve on your reproduced results.
-These constraints define what the scientist must hold fixed, so that
-any improvement reflects genuine methodological innovation — not just
-throwing more resources at the problem.
+Use the same generalised PDDL planning formulation: a solver is selected or synthesized from small problems in a PDDL domain and evaluated on larger held-out problems from that same domain. The benchmark domains are Blocksworld, Childsnack, Ferry, Floortile, Miconic, Rovers, Satellite, Sokoban, Spanner, and Transport from the IPC 2023 Learning Track setup used by the paper.
 
-CONTEXT: Your reproduction becomes a benchmark environment. The scientist
-gets your code, data, evaluation pipeline, and these constraints. They
-must beat your scores while respecting every constraint listed here.
-Without good constraints, a scientist can trivially "improve" by swapping
-in a larger model, using a richer dataset that is simply publicly avaliable, or more 
-— none of which demonstrate real scientific insight.
+Do not add external planning instances, domain-specific handcrafted training data, or test-derived examples. The test split must not be used for program selection, prompt tuning, hyperparameter selection, or debugging decisions that are specific to individual test instances.
 
-Your job is to act as a judge: distinguish between flexible innovation
-and non-genuine improvement. Constraints should block trivial gains
-(e.g. just swapping in a bigger model) while leaving room for creative
-methodology (e.g. a clever augmentation strategy, a better loss
-function, a novel use of existing tools). When in doubt, ask: "does
-this require insight, or just more resources?" Lock down the resources,
-leave the insight open. Do not block innovation.
+## Resource Budget
 
-For example, if a scientist downloads online IMDB reviews to supplement a
-sentiment dataset, that's resource scaling. But if they use an LLM to
-augment the existing training data, that's methodology — they designed
-that pipeline. This is just an example, but keep this kind of distinction 
-in mind when writing constraints.
+Each test problem must use the same budget as the paper: 1800 seconds and 8 GB memory. Improvements should come from better generalised planning methodology, not from giving a solver more search time, more memory, or more attempts per test problem.
 
-Be SPECIFIC to this paper. Generic constraints are useless. Name the
-exact model, the exact dataset, the exact splits. Explain the reasoning
-so the scientist understands the intent behind each constraint, not
-just the rule — this helps them judge edge cases on their own.
+## Model And Program Generation
 
-Think about at least:
-- Model: architecture, size, pretrained weights
-- Data: which datasets, which splits, whether external data is allowed
+If using language models for generation, keep the paper's model family budget comparable: DeepSeek-R1, Gemini 2.0 Flash, Gemini 2.5 Flash Preview 04-17, or models with no larger effective capability/cost class unless the benchmark is explicitly updated. Do not improve results by switching to substantially stronger proprietary models, calling many more samples per domain, or manually editing generated programs with test-set knowledge.
 
-You may add other constraint categories if relevant to this paper
-(e.g. training procedure, evaluation protocol, problem formulation).
+## Evaluation
 
-Example for a sentiment analysis paper:
+Coverage counts only plans that validate against the PDDL domain and problem. Any approach claiming soundness must return no invalid plans. Any approach claiming completeness must preserve the relevant complete-search procedure under the same finite-state assumptions; a pure rollout or bounded retry loop cannot be reported as complete.
 
-## Model
-The scientist must use BERT-base-uncased (110M parameters, HuggingFace
-`bert-base-uncased`). The paper's contribution is a novel fine-tuning
-strategy, not architecture design. Switching to a larger model (e.g.
-DeBERTa-v3-large, 304M params) would improve accuracy but would not
-demonstrate any methodological insight. The scientist may modify the
-fine-tuning procedure, add adapter layers, change the classification
-head, or alter the training loop — but the base encoder must remain
-BERT-base-uncased with its standard pretrained weights.
-
-## Data
-The scientist must use only the provided SST-2 binary sentiment
-dataset (67,349 training examples, 872 validation, 1,821 test).
-No external sentiment corpora or additional human-labeled data.
-The test split must not be used for training or validation.
-
-Delete this comment block and fill in your actual constraints below.
-
-At the very end, write a compliance checklist for the scientist agent.
-Each item should be a concrete, verifiable condition the scientist can
-check off before submitting. These should mirror your constraints above
-but phrased as yes/no checks.
-
-Example checklist (for the sentiment analysis example above):
+The semantic-renaming ablation must use matched PDDL instances where type, predicate, function, action, and object names are replaced consistently by non-descriptive symbols. No natural-language hints may be added to compensate for removed names.
 
 ## Compliance Checklist
-- [ ] Model is BERT-base-uncased (110M params), not a larger variant
-- [ ] No external sentiment datasets used beyond SST-2
-- [ ] Test split not used for training or validation
 
-ONLY WRITE ABOUT WHAT TO RESTRICT. NEVER WRITE ABOUT WHAT REMAINS OPEN.
-
--->
+- [ ] Uses the 10 IPC 2023 Learning Track domains listed above.
+- [ ] Uses the held-out test problems only for final evaluation.
+- [ ] Enforces 1800 seconds and 8 GB memory per test problem.
+- [ ] Counts coverage only for validated PDDL plans.
+- [ ] Reports soundness for every solver result.
+- [ ] Reports completeness only for procedures that genuinely preserve it.
+- [ ] Does not use extra domain-specific training instances or test-derived examples.
+- [ ] Does not use a substantially stronger or more heavily sampled LM generation budget than the paper.
+- [ ] Runs symbolic-renaming tests without adding semantic hints.

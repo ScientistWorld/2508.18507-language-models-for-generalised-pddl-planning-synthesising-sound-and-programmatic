@@ -18,7 +18,15 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+bash scripts/download.sh
+python -m baseline.random_policy \
+  --domain data/ferry/domain.pddl \
+  --test-dir data/ferry/test \
+  --output outputs/random_ferry.json
+python -m method.lmplan \
+  --domain data/ferry/domain.pddl \
+  --train-dir data/ferry/train \
+  --test-dir data/ferry/test \
+  --mode policy_value \
+  --output outputs/lmplan_ferry.json
+bash scripts/evaluate.sh outputs/lmplan_ferry.json outputs/random_ferry.json
