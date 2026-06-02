@@ -15,6 +15,18 @@ python -m method.lmplan \
   --domain data/ferry/domain.pddl \
   --train-dir data/ferry/train \
   --test-dir data/ferry/test \
+  --mode policy \
+  --output outputs/pilm_ferry.json
+python -m method.lmplan \
+  --domain data/ferry/domain.pddl \
+  --train-dir data/ferry/train \
+  --test-dir data/ferry/test \
+  --mode value \
+  --output outputs/vlm_ferry.json
+python -m method.lmplan \
+  --domain data/ferry/domain.pddl \
+  --train-dir data/ferry/train \
+  --test-dir data/ferry/test \
   --mode policy_value \
-  --output outputs/lmplan_ferry.json
-bash scripts/evaluate.sh outputs/lmplan_ferry.json outputs/random_ferry.json
+  --output outputs/pilm_plus_vlm_ferry.json
+bash scripts/evaluate.sh outputs/pilm_ferry.json outputs/vlm_ferry.json outputs/pilm_plus_vlm_ferry.json outputs/random_ferry.json

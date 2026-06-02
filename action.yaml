@@ -30,5 +30,5 @@
 action: submit
 gpus: 0
 test: true
-milestone: method_runs
-notes: "CPU test job to rerun scripts/reproduce.sh in the packaged environment and confirm the scaled LMPLAN Ferry reproduction."
+milestone: core_claim
+notes: "CPU test job to rerun expanded Ferry reproduction with policy-only, value-only, and policy-guided value-search settings."

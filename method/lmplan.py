@@ -15,6 +15,13 @@ from data.pddl import Task, apply_action, load_task
 from method.generated_ferry import BadFerryPolicy, FerryPolicy, FerryValue
 
 
+METHOD_NAMES = {
+    "policy": "pilm",
+    "value": "vlm",
+    "policy_value": "pilm_plus_vlm",
+}
+
+
 def safe_policy_action(policy, state, applicable):
     try:
         action = policy(state, applicable)
@@ -167,7 +174,7 @@ def main() -> None:
         task = load_task(args.domain, problem_path)
         results[problem_path.stem] = solve_problem(task, args.mode, policy_cls, value_cls, args.max_steps)
     output = {
-        "method": f"lmplan_{args.mode}",
+        "method": METHOD_NAMES[args.mode],
         "domain": str(args.domain),
         "test_dir": str(args.test_dir),
         "selected_policy": policy_cls.__name__,

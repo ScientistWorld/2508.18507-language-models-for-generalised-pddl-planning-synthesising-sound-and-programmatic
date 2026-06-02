@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: method_runs**
+**Current: core_claim**
 
 <!-- Milestone levels (update "Current" above as you progress):
   none             — just started, no meaningful progress yet
@@ -20,5 +20,10 @@
 - Implemented independent plan validation and scoring.
 - Local smoke test ran end to end with valid plans.
 
+### [2026-06-02 14:58] - core_claim
+- CPU test job 81770de1-d9e reran the reproduction in the packaged environment with exit code 0.
+- The reproduced LMPLAN-style method solved all 8 scaled Ferry test problems with valid plans, while the random applicable-action baseline solved 0.
+- This supports the paper's central sound generalized-planning claim on the scaled Ferry setting.
+
 ## Stop Justification
-- Not stopped; next action is a CPU job submission to confirm the packaged environment.
+- Not stopped; next action expands the scored Ferry settings.

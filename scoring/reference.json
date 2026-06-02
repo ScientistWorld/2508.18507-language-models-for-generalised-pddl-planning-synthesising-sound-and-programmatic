@@ -17,7 +17,6 @@
         "pilm": {"type": "proposed", "coverage": 90, "coverage_rate": 1.0, "sound_plan_rate": 1.0},
         "pilm_plus_vlm": {"type": "proposed", "coverage": 66, "coverage_rate": 0.7333, "sound_plan_rate": 1.0},
         "pilm_select_vlm": {"type": "proposed", "coverage": 90, "coverage_rate": 1.0, "sound_plan_rate": 1.0},
-        "lmplan_policy_value": {"type": "proposed", "coverage": 90, "coverage_rate": 1.0, "sound_plan_rate": 1.0},
         "random_applicable": {"type": "baseline", "coverage": 0, "coverage_rate": 0.0, "sound_plan_rate": 1.0}
       }
     }

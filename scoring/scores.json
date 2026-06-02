@@ -2,7 +2,21 @@
   "experiments": {
     "ferry_generalized_planning": {
       "results": {
-        "lmplan_policy_value": {
+        "pilm": {
+          "coverage": 8,
+          "coverage_rate": 1.0,
+          "sound_plan_rate": 1.0,
+          "mean_plan_length": 29.125,
+          "num_problems": 8
+        },
+        "vlm": {
+          "coverage": 8,
+          "coverage_rate": 1.0,
+          "sound_plan_rate": 1.0,
+          "mean_plan_length": 27.125,
+          "num_problems": 8
+        },
+        "pilm_plus_vlm": {
           "coverage": 8,
           "coverage_rate": 1.0,
           "sound_plan_rate": 1.0,
