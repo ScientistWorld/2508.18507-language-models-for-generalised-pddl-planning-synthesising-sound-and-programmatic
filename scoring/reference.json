@@ -37,7 +37,7 @@
         },
         "mean_plan_length": {
           "higher_is_better": false,
-          "coefficient": -0.001,
+          "coefficient": -0.0001,
           "description": "Average length of solved plans, a machine-independent plan-quality constraint."
         },
         "num_problems": {

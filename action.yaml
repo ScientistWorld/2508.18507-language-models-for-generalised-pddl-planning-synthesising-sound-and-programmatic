@@ -1,6 +1,6 @@
 # The system reads this file after every turn.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "CPU post-hoc rerun after metric fix: full-slice sound_plan_rate, unsolved_rate penalty, balanced plan-length coefficient; regenerate scores_train/test."
+notes: "Even/odd Ferry split; 24 train metric values and 24 test metric values across 3 methods; primary gaps are 0.0 for official_pilm and 0.0222 for both partial methods; no nulls, no byte-identical slices, validator passes."
