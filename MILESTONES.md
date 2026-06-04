@@ -37,4 +37,4 @@
 - These Ferry results closely match the paper's reported Ferry row: policy 90/90, value search 59/90, and policy-plus-value search 66/90.
 
 ## Stop Justification
-- Stopping at `secondary_claims`: the full official Ferry split and all three released Ferry planning modes are reproduced and packaged. Higher milestones require adding more IPC domains, but only Ferry generated programs are currently packaged in this workspace and the paper's program synthesis used paid/API models that are out of scope here.
+- Completed at milestone `secondary_claims`.
