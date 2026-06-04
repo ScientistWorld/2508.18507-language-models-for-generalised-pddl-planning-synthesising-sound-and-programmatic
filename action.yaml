@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: false
-milestone: none
-notes: "CPU job to run the official LMPLAN Ferry subset with released generated programs via the pure-Python PDDL runner and write validated scores.json."
+milestone: core_claim
+notes: "CPU expansion job: run released LMPLAN Ferry programs on all 30 official p0 test instances and write validated scores.json."
