@@ -33,9 +33,11 @@ Added a symbolic-renaming ablation for the Ferry split, replacing domain, type, 
 - `vlm` symbolic: coverage 5/8, coverage_rate 0.625, sound_plan_rate 1.0, mean_plan_length 21.8
 - `random_applicable` symbolic: coverage 0/8, coverage_rate 0.0, sound_plan_rate 1.0
 
+CPU test job `d3ece994-e6c` completed with exit code 0 and reproduced the same semantic and symbolic scores inside the packaged container.
+
 ## Remaining
 
-The packaged scaled Ferry reproduction is complete through `core_claim_plus`, with a symbolic-renaming ablation implemented and submitted for compute-node validation. Higher milestones after that would require adding more IPC-style domains and, ideally, running a local open-weight code model for fresh program synthesis rather than relying on the generated candidate programs captured in `method/generated_ferry.py`.
+The packaged scaled Ferry reproduction is complete through `secondary_claims`. Higher milestones would require adding more IPC-style domains and, ideally, running a local open-weight code model for fresh program synthesis rather than relying on the generated candidate programs captured in `method/generated_ferry.py`.
 
 ## Issues
 

@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: true
-milestone: core_claim_plus
-notes: "CPU smoke test for the restored LMPLAN Ferry reproduction plus the new symbolic-renaming ablation; expect scripts/reproduce.sh and validate.py --compare to pass."
+milestone: secondary_claims
+notes: "Compute job d3ece994-e6c passed in the packaged container. Reproduction covers scaled Ferry main coverage plus symbolic-renaming secondary ablation with independent plan validation."
