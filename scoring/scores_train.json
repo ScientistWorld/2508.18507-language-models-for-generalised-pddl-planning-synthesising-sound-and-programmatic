@@ -4,6 +4,16 @@
     "official_ferry_ipc_subset": {
       "_slice": "train",
       "results": {
+        "goal_count_gbfs": {
+          "coverage": 30,
+          "coverage_rate": 0.6666666666666666,
+          "artifact_completion_rate": 0.6666666666666666,
+          "executable_plan_rate": 0.6666666666666666,
+          "sound_plan_rate": 1.0,
+          "unsolved_rate": 0.3333333333333333,
+          "mean_plan_length": 112.66666666666667,
+          "num_problems": 45
+        },
         "official_pilm": {
           "coverage": 45,
           "coverage_rate": 1.0,
@@ -11,17 +21,17 @@
           "executable_plan_rate": 1.0,
           "sound_plan_rate": 1.0,
           "unsolved_rate": 0.0,
-          "mean_plan_length": 740.2888888888889,
+          "mean_plan_length": 738.6444444444444,
           "num_problems": 45
         },
         "official_pilm_plus_vlm": {
-          "coverage": 33,
-          "coverage_rate": 0.7333333333333333,
-          "artifact_completion_rate": 0.7333333333333333,
-          "executable_plan_rate": 0.7333333333333333,
+          "coverage": 32,
+          "coverage_rate": 0.7111111111111111,
+          "artifact_completion_rate": 0.7111111111111111,
+          "executable_plan_rate": 0.7111111111111111,
           "sound_plan_rate": 1.0,
-          "unsolved_rate": 0.26666666666666666,
-          "mean_plan_length": 188.87878787878788,
+          "unsolved_rate": 0.28888888888888886,
+          "mean_plan_length": 159.28125,
           "num_problems": 45
         },
         "official_vlm": {
@@ -31,7 +41,7 @@
           "executable_plan_rate": 0.6888888888888889,
           "sound_plan_rate": 1.0,
           "unsolved_rate": 0.3111111111111111,
-          "mean_plan_length": 140.2258064516129,
+          "mean_plan_length": 140.8709677419355,
           "num_problems": 45
         }
       }

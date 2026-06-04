@@ -2,6 +2,16 @@
   "experiments": {
     "official_ferry_ipc_subset": {
       "results": {
+        "goal_count_gbfs": {
+          "coverage": 60,
+          "coverage_rate": 0.6666666666666666,
+          "artifact_completion_rate": 0.6666666666666666,
+          "executable_plan_rate": 0.6666666666666666,
+          "sound_plan_rate": 1.0,
+          "unsolved_rate": 0.3333333333333333,
+          "mean_plan_length": 115.21666666666667,
+          "num_problems": 90
+        },
         "official_pilm": {
           "coverage": 90,
           "coverage_rate": 1.0,
@@ -9,7 +19,7 @@
           "executable_plan_rate": 1.0,
           "sound_plan_rate": 1.0,
           "unsolved_rate": 0.0,
-          "mean_plan_length": 757.5888888888888,
+          "mean_plan_length": 756.7666666666667,
           "num_problems": 90
         },
         "official_vlm": {
@@ -19,17 +29,17 @@
           "executable_plan_rate": 0.6777777777777778,
           "sound_plan_rate": 1.0,
           "unsolved_rate": 0.32222222222222224,
-          "mean_plan_length": 132.44262295081967,
+          "mean_plan_length": 132.55737704918033,
           "num_problems": 90
         },
         "official_pilm_plus_vlm": {
-          "coverage": 65,
-          "coverage_rate": 0.7222222222222222,
-          "artifact_completion_rate": 0.7222222222222222,
-          "executable_plan_rate": 0.7222222222222222,
+          "coverage": 64,
+          "coverage_rate": 0.7111111111111111,
+          "artifact_completion_rate": 0.7111111111111111,
+          "executable_plan_rate": 0.7111111111111111,
           "sound_plan_rate": 1.0,
-          "unsolved_rate": 0.2777777777777778,
-          "mean_plan_length": 180.13846153846154,
+          "unsolved_rate": 0.28888888888888886,
+          "mean_plan_length": 165.25,
           "num_problems": 90
         }
       }
