@@ -15,4 +15,4 @@
 - Reproduced the paper's secondary symbolic-renaming claim on the scaled Ferry setting: policy rollout and value search remain sound and retain comparable coverage after replacing semantic PDDL names with symbols.
 
 ## Stop Justification
-- Completed at milestone `secondary_claims`. Higher milestones would require implementing additional IPC domains beyond the packaged Ferry reproduction.
+- Completed at milestone `secondary_claims`.
