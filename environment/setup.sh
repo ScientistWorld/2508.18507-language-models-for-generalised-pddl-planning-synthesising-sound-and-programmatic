@@ -21,7 +21,5 @@ uv pip install --system \
   termcolor==3.1.0 \
   pybind11==2.13.6 \
   pybind11-stubgen==2.5.1
-
-cd /home/user/method/lmplan_official
-mkdir -p _numplan
-uv pip install --system .
+uv pip install --system \
+  "numplan @ git+https://github.com/DillonZChen/lmplan.git@3e3422ad961fbf35432eaff50d396889bb9c3936"
