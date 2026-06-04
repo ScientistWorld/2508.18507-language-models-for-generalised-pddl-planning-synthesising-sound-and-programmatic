@@ -28,8 +28,22 @@ cd "${SCRIPT_DIR}/.."
 mkdir -p scoring
 
 if [ "$#" -eq 0 ]; then
-  set -- \
-    outputs/official_pilm_ferry_subset.json outputs/official_vlm_ferry_subset.json outputs/official_pilm_plus_vlm_ferry_subset.json
+  artifacts=()
+  for candidate in \
+    outputs/goal_count_gbfs_ferry_subset.json \
+    outputs/official_pilm_ferry_subset.json \
+    outputs/official_vlm_ferry_subset.json \
+    outputs/official_pilm_plus_vlm_ferry_subset.json
+  do
+    if [ -e "$candidate" ]; then
+      artifacts+=("$candidate")
+    fi
+  done
+  if [ "${#artifacts[@]}" -eq 0 ]; then
+    echo "No default artifacts found under outputs/; run scripts/reproduce.sh or pass artifact paths." >&2
+    exit 1
+  fi
+  set -- "${artifacts[@]}"
 fi
 
 python -m eval.evaluate_plans --artifacts "$@" --output scoring/scores.json

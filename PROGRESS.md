@@ -4,6 +4,8 @@
 
 The workspace includes the upstream LMPLAN source tree for reference, released generated Ferry policy/value programs from the paper repository, a runner for a small official IPC 2023 Ferry test subset, and independent PDDL plan validation for emitted artifacts. The scored runner dynamically imports the authors' released generated programs and executes LMPLAN's policy rollout, value-guided GBFS, and policy-plus-value preferred search modes over a pure-Python STRIPS transition model.
 
+`scripts/run.sh` now calls the full reproduction path instead of re-evaluating stale outputs. `scripts/reproduce.sh` regenerates a generic goal-count GBFS baseline artifact plus the three released LMPLAN Ferry artifacts before running the shared evaluator.
+
 The earlier scaled Ferry path remains in the workspace as auxiliary code, but it is no longer advertised or scored because audit found that its generated programs were hand-authored and therefore could not support reproduction milestones.
 
 ## Results
@@ -23,6 +25,8 @@ The standard evaluator now writes the full metric set declared in `scoring/refer
 ## Remaining
 
 The current reproduction reaches `secondary_claims` on the full official Ferry split because it validates the paper's policy-only, value-only, and policy-plus-value planning modes. Reaching `majority` would require adding more IPC domains. The packaged released generated programs currently cover Ferry only; extending to the other domains would require either additional released program assets or rerunning the paper's LM synthesis process, which used paid/API models.
+
+Pending job: rerun `scripts/run.sh` after the script wiring and policy-fallback updates so `scoring/scores.json` includes the new `goal_count_gbfs` baseline artifact alongside the proposed methods.
 
 ## Issues
 

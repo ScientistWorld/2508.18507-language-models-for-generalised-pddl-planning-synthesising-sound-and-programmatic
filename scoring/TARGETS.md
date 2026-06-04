@@ -6,6 +6,7 @@ Runs a planning system on the official IPC 2023 Ferry test split, with smaller s
 - **Constraint metric**: `sound_plan_rate` (higher is better)
 - **Omission metrics**: `artifact_completion_rate` and `unsolved_rate` distinguish genuine failures from selective omission.
 - **Executability metric**: `executable_plan_rate` checks that submitted action sequences can be replayed in the PDDL transition model.
+- **Baseline**: `goal_count_gbfs` is a runnable domain-independent reference baseline; paper LAMA coverage is retained in `reference.json` for comparison to the reported result.
 - **How to run**: `bash scripts/reproduce.sh` or `bash scripts/evaluate.sh <artifact.json>`
 
 ## Secondary: official_ferry_ipc_subset

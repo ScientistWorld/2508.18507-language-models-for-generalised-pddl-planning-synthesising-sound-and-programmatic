@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 import argparse
-from collections import deque
 import heapq
 import importlib.util
 import json
 from pathlib import Path
+import random
 import sys
 import time
 import types
@@ -131,14 +131,19 @@ def load_generated_class(path: Path, class_name: str):
 
 
 class ReleasedPolicy:
-    def __init__(self, task: Task, path: Path = POLICY_PATH):
+    def __init__(self, task: Task, path: Path = POLICY_PATH, seed: int = 0):
         cls = load_generated_class(path, "P")
         self.program = cls(CompatTask(task))
+        self.rng = random.Random(seed)
 
     def __call__(self, state: State, applicable: list[GroundAction]) -> GroundAction | None:
+        if not applicable:
+            return None
         action_by_text = {action_to_string(action): action for action in applicable}
         selected = self.program.select(CompatState(state), list(action_by_text))
-        return action_by_text.get(selected)
+        if selected in action_by_text:
+            return action_by_text[selected]
+        return self.rng.choice(applicable)
 
 
 class ReleasedHeuristic:

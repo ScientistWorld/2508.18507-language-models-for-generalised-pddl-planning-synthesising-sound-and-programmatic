@@ -18,9 +18,7 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${SCRIPT_DIR}/.."
 
-python data/generate_ferry.py
-python -m baseline.random_policy \
-  --domain data/ferry/domain.pddl \
-  --test-dir data/ferry/test \
-  --output outputs/random_ferry.json
-bash scripts/evaluate.sh outputs/random_ferry.json
+bash scripts/download.sh
+python -m baseline.goal_count_gbfs \
+  --output outputs/goal_count_gbfs_ferry_subset.json
+bash scripts/evaluate.sh outputs/goal_count_gbfs_ferry_subset.json
