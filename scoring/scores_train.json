@@ -19,7 +19,7 @@
           "coverage_rate": 0.7333333333333333,
           "artifact_completion_rate": 0.7333333333333333,
           "executable_plan_rate": 0.7333333333333333,
-          "sound_plan_rate": 0.7333333333333333,
+          "sound_plan_rate": 1.0,
           "unsolved_rate": 0.26666666666666666,
           "mean_plan_length": 188.87878787878788,
           "num_problems": 45
@@ -29,7 +29,7 @@
           "coverage_rate": 0.6888888888888889,
           "artifact_completion_rate": 0.6888888888888889,
           "executable_plan_rate": 0.6888888888888889,
-          "sound_plan_rate": 0.6888888888888889,
+          "sound_plan_rate": 1.0,
           "unsolved_rate": 0.3111111111111111,
           "mean_plan_length": 140.2258064516129,
           "num_problems": 45

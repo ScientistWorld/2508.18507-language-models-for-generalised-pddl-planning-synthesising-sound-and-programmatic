@@ -31,4 +31,4 @@ Reported symbolic-renaming totals:
 
 ## Evaluation Protocol
 
-Evaluate on the IPC 2023 Learning Track validation/test structure used by the paper. Select candidate domain-level programs using only small training/validation problems, then evaluate once on the 90 test problems per domain. Each test problem gets a fixed budget of 1800 seconds and 8 GB memory. Coverage counts only solved problems with valid plans. Evaluation code should be method-agnostic: it should accept plans or solver outputs from any approach and verify them against the PDDL problem rather than importing the reproduced method.
+Evaluate on the IPC 2023 Learning Track validation/test structure used by the paper. Use only small training/validation problems when selecting or tuning a solver for a domain, then evaluate once on the 90 test problems per domain. Each test problem gets a fixed budget of 1800 seconds and 8 GB memory. Coverage counts only solved problems with valid plans. Evaluation code should be method-agnostic: it should accept plans or solver outputs from any approach and verify them against the PDDL problem rather than importing the reproduced method.

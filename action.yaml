@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Completed secondary_claims on the full 90-instance official Ferry split; evaluator now writes all reference metrics and validate.py --compare passes."
+notes: "Final verification passed at secondary_claims; docs, scoring metrics, pinned downloads, and train/test evaluators are ready for gym use."

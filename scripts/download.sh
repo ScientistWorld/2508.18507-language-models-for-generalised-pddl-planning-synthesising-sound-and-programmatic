@@ -20,19 +20,28 @@ set -e
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${SCRIPT_DIR}/.."
 
+LMPLAN_REPO="https://github.com/DillonZChen/lmplan.git"
+LMPLAN_COMMIT="3e3422ad961fbf35432eaff50d396889bb9c3936"
+
+fetch_lmplan_repo() {
+  if [ ! -d tmp/downloads/lmplan_fetch/.git ]; then
+    rm -rf tmp/downloads/lmplan_fetch
+    git clone --depth 1 "$LMPLAN_REPO" tmp/downloads/lmplan_fetch
+  fi
+  git -C tmp/downloads/lmplan_fetch fetch --depth 1 origin "$LMPLAN_COMMIT"
+  git -C tmp/downloads/lmplan_fetch checkout --quiet "$LMPLAN_COMMIT"
+}
+
 python data/generate_ferry.py
 
 mkdir -p data/downloads/official_lmplan method/official_generated tmp/downloads
 
 if [ ! -d data/downloads/official_lmplan/benchmarks ]; then
-  rm -rf tmp/downloads/lmplan_fetch
-  git clone --depth 1 https://github.com/DillonZChen/lmplan.git tmp/downloads/lmplan_fetch
+  fetch_lmplan_repo
   unzip -q tmp/downloads/lmplan_fetch/benchmarks.zip -d data/downloads/official_lmplan
 fi
 
 if [ ! -d method/official_generated/out/python/lt_ipc_2023/ferry ]; then
-  if [ ! -d tmp/downloads/lmplan_fetch ]; then
-    git clone --depth 1 https://github.com/DillonZChen/lmplan.git tmp/downloads/lmplan_fetch
-  fi
+  fetch_lmplan_repo
   unzip -q tmp/downloads/lmplan_fetch/results/llms_lt_ipc_23.zip -d method/official_generated
 fi

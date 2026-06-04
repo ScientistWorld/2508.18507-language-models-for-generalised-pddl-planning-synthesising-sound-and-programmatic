@@ -2,13 +2,13 @@
 
 ## Research Question
 
-Can a system produce reusable programs that solve families of classical planning problems specified in PDDL, where the available examples are small problems from a domain and the evaluation problems are larger, harder instances from that same domain?
+Can a system solve families of classical planning problems specified in PDDL, where the available examples are small problems from a domain and the evaluation problems are larger, harder instances from that same domain?
 
 The benchmark task is generalised PDDL planning. A solver receives a PDDL domain plus small training/validation problems and must solve unseen test problems from the same domain by returning valid action sequences that reach the goal from the initial state.
 
 ## Why It Matters
 
-Many real planning workloads share structure across repeated instances but vary in object count and difficulty. A successful generalised planner can reuse that structure to solve larger instances faster than solving every problem from scratch.
+Many real planning workloads share structure across repeated instances but vary in object count and difficulty. A successful generalised planner can use that shared structure to solve larger instances reliably and efficiently.
 
 ## Success Criteria
 

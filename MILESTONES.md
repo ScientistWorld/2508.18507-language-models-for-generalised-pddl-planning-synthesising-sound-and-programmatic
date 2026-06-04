@@ -40,5 +40,9 @@
 - Tightened the standard evaluator so `scores.json` includes all reference metrics and penalizes missing artifact entries against the fixed 90-instance Ferry split.
 - Re-ran `bash scripts/evaluate.sh` and `python validate.py --compare`; all checks passed.
 
+### [2026-06-04 09:10] - secondary_claims
+- Final verification found the milestone justified and the workspace ready for gym use.
+- Cleaned method-agnostic wording, aligned train/test soundness metrics, pinned the upstream download commit, and wrote `VERIFICATION.md`.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

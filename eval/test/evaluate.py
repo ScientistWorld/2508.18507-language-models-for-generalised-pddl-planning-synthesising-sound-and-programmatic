@@ -116,7 +116,7 @@ def evaluate_artifact(path: Path) -> tuple[str, str, dict]:
         "coverage_rate": solved / n if n else 0.0,
         "artifact_completion_rate": attempted / n if n else 0.0,
         "executable_plan_rate": valid / n if n else 0.0,
-        "sound_plan_rate": valid / n if n else 0.0,
+        "sound_plan_rate": solved / attempted if attempted else 1.0,
         "unsolved_rate": unsolved / n if n else 0.0,
         "mean_plan_length": total_length / solved if solved else 0.0,
         "num_problems": n,
