@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from itertools import product
 from pathlib import Path
 import re
@@ -43,9 +43,21 @@ class Task:
     init: State
     goals: tuple[Atom, ...]
     actions: list[GroundAction]
+    actions_by_signature: dict[str, GroundAction] = field(default_factory=dict)
+    actions_by_positive_precondition: dict[Atom, tuple[GroundAction, ...]] = field(default_factory=dict)
+    always_candidate_actions: tuple[GroundAction, ...] = ()
 
     def applicable_actions(self, state: State) -> list[GroundAction]:
-        return [a for a in self.actions if is_applicable(a, state)]
+        if not self.actions_by_positive_precondition:
+            return [a for a in self.actions if is_applicable(a, state)]
+        candidates = list(self.always_candidate_actions)
+        seen = {action.signature for action in candidates}
+        for atom in state:
+            for action in self.actions_by_positive_precondition.get(atom, ()):
+                if action.signature not in seen:
+                    seen.add(action.signature)
+                    candidates.append(action)
+        return [a for a in candidates if is_applicable(a, state)]
 
     def is_goal(self, state: State) -> bool:
         return all(g in state for g in self.goals)
@@ -182,7 +194,27 @@ def ground_actions(schemas: Iterable[ActionSchema], objects_by_type: dict[str, l
 def load_task(domain_path: str | Path, problem_path: str | Path) -> Task:
     domain_name, schemas = parse_domain(domain_path)
     problem_name, objects_by_type, init, goals = parse_problem(problem_path)
-    return Task(domain_name, problem_name, objects_by_type, init, goals, ground_actions(schemas, objects_by_type))
+    actions = ground_actions(schemas, objects_by_type)
+    by_signature = {action.signature: action for action in actions}
+    precondition_index: dict[Atom, list[GroundAction]] = {}
+    always_candidate_actions: list[GroundAction] = []
+    for action in actions:
+        if action.pre_pos:
+            for atom in action.pre_pos:
+                precondition_index.setdefault(atom, []).append(action)
+        else:
+            always_candidate_actions.append(action)
+    return Task(
+        domain_name,
+        problem_name,
+        objects_by_type,
+        init,
+        goals,
+        actions,
+        by_signature,
+        {atom: tuple(indexed) for atom, indexed in precondition_index.items()},
+        tuple(always_candidate_actions),
+    )
 
 
 def is_applicable(action: GroundAction, state: State) -> bool:
@@ -201,7 +233,7 @@ def apply_action(action: GroundAction, state: State) -> State:
 def action_from_signature(task: Task, signature: str) -> GroundAction:
     normalized = " ".join(signature.lower().replace("(", " ( ").replace(")", " ) ").split())
     normalized = normalized.replace("( ", "(").replace(" )", ")")
-    for action in task.actions:
-        if action.signature == normalized:
-            return action
-    raise KeyError(f"Unknown action {signature}")
+    try:
+        return task.actions_by_signature[normalized]
+    except KeyError as exc:
+        raise KeyError(f"Unknown action {signature}") from exc

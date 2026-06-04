@@ -8,17 +8,17 @@ The earlier scaled Ferry path remains in the workspace as auxiliary code, but it
 
 ## Results
 
-CPU job `f9634acf-8ab` completed successfully in the packaged container and wrote validated official-subset scores:
+CPU job `860cf6ef-ba0` completed successfully in the packaged container and wrote validated official-subset scores on all 30 official `p0` Ferry test instances:
 
-- `official_pilm`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 14.75
-- `official_vlm`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 14.5
-- `official_pilm_plus_vlm`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 14.375
+- `official_pilm`: coverage 30/30, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 38.8
+- `official_vlm`: coverage 30/30, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 39.63333333333333
+- `official_pilm_plus_vlm`: coverage 30/30, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 39.2
 
 These results come from dynamically importing the released LMPLAN generated Ferry programs and independently validating the produced PDDL plans.
 
 ## Remaining
 
-The current reproduction reaches `core_claim` on an 8-instance official Ferry subset. The next CPU job expands the default run to all 30 `p0` Ferry test instances for `core_claim_plus`.
+The current reproduction reaches `core_claim_plus` on a 30-instance official Ferry subset. The next CPU job expands the default run to 60 official `p0` plus `p1` Ferry test instances. The remaining untested `p2` tier has much larger grounded action spaces; `p2_30` alone grounds roughly 1.19 million actions with the current pure-Python loader.
 
 ## Issues
 
@@ -30,6 +30,6 @@ The public LMPLAN Python package currently does not build in this environment be
 
 ## Deviations from Paper
 
-- Paper data: IPC 2023 Learning Track problems across 10 domains. Substitute: a small official Ferry subset from the released LMPLAN repository. Reason: validates the actual planner/program path within a tractable CPU job instead of attempting all 900 test cases.
+- Paper data: IPC 2023 Learning Track problems across 10 domains. Substitute: an official Ferry subset from the released LMPLAN repository, currently validated on all 30 `p0` test instances and queued for `p0` plus `p1`. Reason: validates the actual planner/program path within tractable CPU jobs instead of attempting all 900 test cases.
 - Paper program synthesis: API calls to DeepSeek-R1 and Gemini variants, 10 candidates per model/domain. Substitute: released generated Ferry programs from the paper repository. Reason: no paid API calls are allowed; using released generated programs preserves the paper's programmatic policy/value computation.
 - Paper implementation: Python plus C++/SQLite successor generation. Substitute: pure-Python grounding, successor generation, policy rollout, value-guided GBFS, and preferred policy/value search using the released generated policy/value programs. Reason: the public upstream C++ extension cannot be rebuilt from the released source because required headers are missing, but the reproduced computation still uses the paper's generated program guidance and sound PDDL transitions.
