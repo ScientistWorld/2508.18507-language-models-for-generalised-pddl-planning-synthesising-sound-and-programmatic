@@ -1,6 +1,6 @@
 # The system reads this file after every turn.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Run scripts/run.sh to refresh main/train/test scores after final verification cleanup and baseline wiring."
+notes: "Final verification passed; refreshed main/train/test scores validate and the workspace is ready as a research gym."

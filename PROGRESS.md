@@ -10,13 +10,15 @@ The earlier scaled Ferry artifacts are no longer advertised or scored because au
 
 ## Results
 
-CPU job `9ff171db-1ec` completed successfully in the packaged container and wrote validated official Ferry scores on all 90 test instances:
+CPU job `60ea6edd-6d0` completed successfully in the packaged container after final verification cleanup and wrote validated Ferry scores on all 90 test instances:
 
-- `official_pilm`: coverage 90/90, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 757.5888888888888
-- `official_vlm`: coverage 61/90, coverage_rate 0.6777777777777778, sound_plan_rate 1.0, mean_plan_length 132.44262295081967
-- `official_pilm_plus_vlm`: coverage 65/90, coverage_rate 0.7222222222222222, sound_plan_rate 1.0, mean_plan_length 180.13846153846154
+- `goal_count_gbfs`: coverage 60/90, coverage_rate 0.6666666666666666, sound_plan_rate 1.0, mean_plan_length 115.21666666666667
 
-The paper's reported Ferry row is 90/90 for PILM, 59/90 for VLM, and 66/90 for PILM+VLM, so this reproduction matches the central Ferry policy result exactly and lands within one or two instances for the value-guided modes.
+- `official_pilm`: coverage 90/90, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 756.7666666666667
+- `official_vlm`: coverage 61/90, coverage_rate 0.6777777777777778, sound_plan_rate 1.0, mean_plan_length 132.55737704918033
+- `official_pilm_plus_vlm`: coverage 64/90, coverage_rate 0.7111111111111111, sound_plan_rate 1.0, mean_plan_length 165.25
+
+The paper's reported Ferry row is 90/90 for PILM, 59/90 for VLM, and 66/90 for PILM+VLM, so this reproduction matches the central Ferry policy result exactly and lands within two instances for the value-guided modes.
 
 These results come from dynamically importing the released LMPLAN generated Ferry programs and independently validating the produced PDDL plans.
 
@@ -26,7 +28,7 @@ The standard evaluator now writes the full metric set declared in `scoring/refer
 
 The current reproduction reaches `secondary_claims` on the full official Ferry split because it validates the paper's policy-only, value-only, and policy-plus-value planning modes. Reaching `majority` would require adding more IPC domains. The packaged released generated programs currently cover Ferry only; extending to the other domains would require either additional released program assets or rerunning the paper's LM synthesis process, which used paid/API models.
 
-Pending job: rerun `scripts/run.sh` after the script wiring, policy-fallback, documentation-cleanup, and stale-file-removal updates so `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` are refreshed together.
+Final verification reran `scripts/run.sh`; `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` are refreshed and pass `python validate.py --compare`.
 
 ## Issues
 

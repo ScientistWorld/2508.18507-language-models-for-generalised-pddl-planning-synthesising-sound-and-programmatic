@@ -2,7 +2,7 @@
 
 ## Initial Assessment
 
-The workspace entered this verification pass at milestone `secondary_claims`. The claimed result remains justified by existing artifacts: the official Ferry row is reproduced at full 90-instance scale, with coverage 90/90, 61/90, and 65/90 for the three reproduced proposed variants versus the paper's 90/90, 59/90, and 66/90. The evaluator reads method output artifacts and independently replays plans through the PDDL transition model.
+The workspace entered this verification pass at milestone `secondary_claims`. The claimed result remains justified after the final CPU rerun: the official Ferry row is reproduced at full 90-instance scale, with coverage 90/90, 61/90, and 64/90 for the three reproduced proposed variants versus the paper's 90/90, 59/90, and 66/90. The evaluator reads method output artifacts and independently replays plans through the PDDL transition model.
 
 ## Issues Found
 
@@ -13,6 +13,7 @@ The workspace entered this verification pass at milestone `secondary_claims`. Th
 - **Minor:** A later script update made `scripts/run.sh` regenerate main scores but not train/test scores, which could leave the three score files out of sync after adding new artifacts.
 - **Minor:** Method-safe documentation still exposed solution-family terms from the paper in `briefing/evaluation.md`, `scoring/CONSTRAINTS.md`, and `scoring/DIRECTION.md`.
 - **Minor:** Stale hand-authored Ferry method files from an earlier rejected path remained tracked even though they were no longer used by the scored workflow.
+- **Minor:** The refreshed score files included the runnable local baseline key, but `reference.json` did not yet document that non-paper baseline row, causing validation to reject the score schema.
 
 ## Fixes Applied
 
@@ -24,6 +25,8 @@ The workspace entered this verification pass at milestone `secondary_claims`. Th
 - Rewired `scripts/run.sh` to run `scripts/reproduce.sh`, `scripts/evaluate_train.sh`, and `scripts/evaluate_test.sh` in sequence so main/train/test scores refresh together.
 - Reworded method-safe documentation to describe the PDDL planning problem, reusable domain-level behavior, and resource constraints without naming the paper's internal solver variants or specific generation models.
 - Removed stale tracked files from the rejected hand-authored Ferry path: `method/generated_ferry.py`, `method/lmplan.py`, and `baseline/random_policy.py`.
+- Ran CPU job `60ea6edd-6d0` through `scripts/run.sh`; it regenerated the runnable baseline, the three proposed artifacts, and the main/train/test score files.
+- Added a documented `goal_count_gbfs` baseline row to `scoring/reference.json` so the local same-evaluator baseline is part of the score schema without implying it is paper-reported.
 
 Validation run:
 
@@ -32,13 +35,13 @@ Validation run:
 - `python validate.py --compare`
 - `curl -I -L --max-time 15 https://github.com/DillonZChen/lmplan.git`
 
-All static checks passed. A CPU job is being submitted to regenerate the newly wired baseline and refreshed score files through `scripts/run.sh`.
+All checks passed after the final rerun.
 
 ## Final Judgment
 
-The workspace is structurally ready to serve as a research gym, pending the final CPU rerun of `scripts/run.sh` after the script and documentation cleanup. Improve-mode agents can use the packaged reproduction and outputs; from-scratch agents can use the method-agnostic problem definition, data loaders, and evaluator without importing from `method/`. The main limitation is scope: the gym validates the full official Ferry split and three paper-reported variants, not the full 10-domain IPC benchmark.
+The workspace is ready to serve as a research gym. Improve-mode agents can use the packaged reproduction and outputs; from-scratch agents can use the method-agnostic problem definition, data loaders, and evaluator without importing from `method/`. The main limitation is scope: the gym validates the full official Ferry split and three paper-reported variants, not the full 10-domain IPC benchmark.
 
 - Milestone: secondary_claims
-- Ready for gym use: partial pending rerun
-- Confidence: medium-high
+- Ready for gym use: yes
+- Confidence: high
 - Key limitation: covers only the official Ferry domain split rather than all 10 IPC Learning Track domains.

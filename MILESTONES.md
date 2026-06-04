@@ -44,5 +44,10 @@
 - Final verification found the milestone justified and the workspace ready for gym use.
 - Cleaned method-agnostic wording, aligned train/test soundness metrics, pinned the upstream download commit, and wrote `VERIFICATION.md`.
 
+### [2026-06-04 10:07] - secondary_claims
+- Final CPU verification job `60ea6edd-6d0` completed successfully through `scripts/run.sh`.
+- Refreshed main/train/test scores include the runnable local baseline plus the three reproduced proposed Ferry variants.
+- Final validation passes with `python validate.py --compare`; the workspace is ready for gym use at `secondary_claims`.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

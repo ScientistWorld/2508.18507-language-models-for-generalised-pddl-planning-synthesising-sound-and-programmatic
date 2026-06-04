@@ -2,6 +2,7 @@
   "experiments": {
     "official_ferry_ipc_subset": {
       "description": "Official released LMPlan Ferry IPC testing subset using the authors' released generated policy and heuristic programs.",
+      "notes": "All official_* and lama rows are paper-reported Ferry test coverage. The goal_count_gbfs row is a local runnable reference baseline measured in this gym, included so reproduced score files can carry a same-evaluator baseline artifact.",
       "weight": 1.0,
       "primary_metric": "coverage_rate",
       "metrics": {
@@ -52,6 +53,17 @@
           "coverage": 68,
           "coverage_rate": 0.7556,
           "sound_plan_rate": 1.0
+        },
+        "goal_count_gbfs": {
+          "type": "baseline",
+          "coverage": 60,
+          "coverage_rate": 0.6667,
+          "artifact_completion_rate": 0.6667,
+          "executable_plan_rate": 0.6667,
+          "sound_plan_rate": 1.0,
+          "unsolved_rate": 0.3333,
+          "mean_plan_length": 115.2167,
+          "num_problems": 90
         },
         "official_vlm": {
           "type": "proposed",
