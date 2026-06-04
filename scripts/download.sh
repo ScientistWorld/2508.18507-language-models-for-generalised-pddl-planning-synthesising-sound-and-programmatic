@@ -29,7 +29,7 @@ if [ ! -d data/downloads/official_lmplan/benchmarks ]; then
   unzip -q tmp/downloads/lmplan_fetch/benchmarks.zip -d data/downloads/official_lmplan
 fi
 
-if [ ! -d method/official_generated/out/python ]; then
+if [ ! -d method/official_generated/out/python/lt_ipc_2023/ferry ]; then
   if [ ! -d tmp/downloads/lmplan_fetch ]; then
     git clone --depth 1 https://github.com/DillonZChen/lmplan.git tmp/downloads/lmplan_fetch
   fi

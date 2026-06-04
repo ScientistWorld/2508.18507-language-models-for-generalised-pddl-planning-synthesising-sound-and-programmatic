@@ -89,6 +89,13 @@ def main() -> None:
         experiment, method, metrics = evaluate_artifact(path)
         experiments.setdefault(experiment, {"results": {}})
         experiments[experiment]["results"][method] = {k: v for k, v in metrics.items() if k != "details"}
+    reference_path = Path("scoring/reference.json")
+    if reference_path.exists():
+        reference = json.loads(reference_path.read_text())
+        required = set(reference.get("experiments", {}))
+        missing = sorted(required - set(experiments))
+        if missing:
+            raise ValueError(f"Missing required score experiments: {', '.join(missing)}")
     scores = {"experiments": experiments}
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(json.dumps(scores, indent=2))

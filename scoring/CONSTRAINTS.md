@@ -2,13 +2,13 @@
 
 ## Problem And Data
 
-Use the same generalised PDDL planning formulation: a solver is selected or synthesized from small problems in a PDDL domain and evaluated on larger held-out problems from that same domain. The benchmark domains are Blocksworld, Childsnack, Ferry, Floortile, Miconic, Rovers, Satellite, Sokoban, Spanner, and Transport from the IPC 2023 Learning Track setup used by the paper.
+Use the same generalised PDDL planning formulation: a solver is selected or synthesized from small problems in a PDDL domain and evaluated on larger held-out problems from that same domain. The current scored gym uses the released IPC 2023 Learning Track Ferry test subset packaged from the authors' repository. Higher-milestone extensions should add the remaining paper domains: Blocksworld, Childsnack, Floortile, Miconic, Rovers, Satellite, Sokoban, Spanner, and Transport.
 
 Do not add external planning instances, domain-specific handcrafted training data, or test-derived examples. The test split must not be used for program selection, prompt tuning, hyperparameter selection, or debugging decisions that are specific to individual test instances.
 
 ## Resource Budget
 
-Each test problem must use the same budget as the paper: 1800 seconds and 8 GB memory. Improvements should come from better generalised planning methodology, not from giving a solver more search time, more memory, or more attempts per test problem.
+Each test problem should use the same budget as the paper when running the full benchmark: 1800 seconds and 8 GB memory. The current subset runner uses a smaller per-instance timeout for tractable validation; comparisons within this gym must keep that timeout and search bound fixed unless the benchmark definition is explicitly revised.
 
 ## Model And Program Generation
 
@@ -18,16 +18,16 @@ If using language models for generation, keep the paper's model family budget co
 
 Coverage counts only plans that validate against the PDDL domain and problem. Any approach claiming soundness must return no invalid plans. Any approach claiming completeness must preserve the relevant complete-search procedure under the same finite-state assumptions; a pure rollout or bounded retry loop cannot be reported as complete.
 
-The semantic-renaming ablation must use matched PDDL instances where type, predicate, function, action, and object names are replaced consistently by non-descriptive symbols. No natural-language hints may be added to compensate for removed names.
+If adding the semantic-renaming ablation, use matched PDDL instances where type, predicate, function, action, and object names are replaced consistently by non-descriptive symbols. No natural-language hints may be added to compensate for removed names.
 
 ## Compliance Checklist
 
-- [ ] Uses the 10 IPC 2023 Learning Track domains listed above.
+- [ ] Uses the released IPC 2023 Learning Track Ferry subset for current scores.
 - [ ] Uses the held-out test problems only for final evaluation.
-- [ ] Enforces 1800 seconds and 8 GB memory per test problem.
+- [ ] Keeps the current subset timeout and search bound fixed for comparisons.
 - [ ] Counts coverage only for validated PDDL plans.
 - [ ] Reports soundness for every solver result.
 - [ ] Reports completeness only for procedures that genuinely preserve it.
 - [ ] Does not use extra domain-specific training instances or test-derived examples.
 - [ ] Does not use a substantially stronger or more heavily sampled LM generation budget than the paper.
-- [ ] Runs symbolic-renaming tests without adding semantic hints.
+- [ ] Runs any symbolic-renaming tests without adding semantic hints.

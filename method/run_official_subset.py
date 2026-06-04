@@ -47,10 +47,19 @@ def run_one(domain: Path, problem: Path, mode: str, plan_file: Path, timeout: fl
         str(bound),
     ]
     start = time.monotonic()
-    completed = subprocess.run(cmd, text=True, capture_output=True, timeout=timeout, check=False)
+    try:
+        completed = subprocess.run(cmd, text=True, capture_output=True, timeout=timeout, check=False)
+        timed_out = False
+        stderr_tail = completed.stderr[-1000:]
+        returncode = completed.returncode
+    except subprocess.TimeoutExpired as exc:
+        timed_out = True
+        stderr = exc.stderr or ""
+        stderr_tail = str(stderr)[-1000:]
+        returncode = -1
     elapsed = time.monotonic() - start
     plan: list[str] = []
-    if completed.returncode == 0 and plan_file.exists():
+    if not timed_out and returncode == 0 and plan_file.exists():
         raw_lines = [line.strip() for line in plan_file.read_text().splitlines() if line.strip()]
         plan = [line if line.startswith("(") else f"({line})" for line in raw_lines]
     return {
@@ -58,8 +67,9 @@ def run_one(domain: Path, problem: Path, mode: str, plan_file: Path, timeout: fl
         "plan": plan,
         "plan_length": len(plan),
         "elapsed_sec": elapsed,
-        "returncode": completed.returncode,
-        "stderr_tail": completed.stderr[-1000:],
+        "returncode": returncode,
+        "timed_out": timed_out,
+        "stderr_tail": stderr_tail,
     }
 
 
