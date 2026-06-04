@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Even/odd Ferry split; 24 train metric values and 24 test metric values across 3 methods; primary gaps are 0.0 for official_pilm and 0.0222 for both partial methods; no nulls, no byte-identical slices, validator passes."
+notes: "Made download/method/eval wrapper scripts run from the fresh-clone repo root and verified public LMPlan artifact URLs plus validator."
