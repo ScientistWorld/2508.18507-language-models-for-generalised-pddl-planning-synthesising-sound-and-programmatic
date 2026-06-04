@@ -154,7 +154,7 @@ Evaluate on the IPC 2023 Learning Track validation/test structure used by the pa
 
 # Reproduction Milestones
 
-**Current: secondary_claims**
+**Current: core_claim_plus**
 
 ## Stop Justification
-- Completed at milestone `secondary_claims`.
+- Completed at milestone `core_claim_plus`.

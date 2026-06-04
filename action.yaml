@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
-gpus: 0
-test: true
-milestone: secondary_claims
-notes: "Compute job d3ece994-e6c passed in the packaged container. Reproduction covers scaled Ferry main coverage plus symbolic-renaming secondary ablation with independent plan validation."
+action: pending
+gpus: 1
+test: false
+milestone: core_claim_plus
+notes: ""
