@@ -17,27 +17,27 @@
         },
         "artifact_completion_rate": {
           "higher_is_better": true,
-          "coefficient": 0.2,
+          "coefficient": 0.1,
           "description": "Fraction of benchmark problems for which the method submitted a non-empty plan, catching selective omission of hard cases."
         },
         "executable_plan_rate": {
           "higher_is_better": true,
-          "coefficient": 0.3,
+          "coefficient": 0.1,
           "description": "Fraction of benchmark problems with a submitted plan whose actions are executable in the PDDL transition model."
         },
         "sound_plan_rate": {
           "higher_is_better": true,
-          "coefficient": 0.5,
-          "description": "Fraction of submitted non-empty plans that are executable, preventing coverage gains from invalid action sequences."
+          "coefficient": 0.4,
+          "description": "Fraction of benchmark problems with a submitted executable plan, preventing coverage gains from invalid action sequences or selective omission."
         },
-        "failed_attempt_rate": {
+        "unsolved_rate": {
           "higher_is_better": false,
           "coefficient": -0.2,
-          "description": "Fraction of benchmark problems with a non-empty submitted plan that fails to reach the goal, penalizing noisy plan spam."
+          "description": "Fraction of benchmark problems not solved by an independently validated plan, penalizing omissions, invalid plans, and goal failures."
         },
         "mean_plan_length": {
           "higher_is_better": false,
-          "coefficient": -0.1,
+          "coefficient": -0.001,
           "description": "Average length of solved plans, a machine-independent plan-quality constraint."
         },
         "num_problems": {

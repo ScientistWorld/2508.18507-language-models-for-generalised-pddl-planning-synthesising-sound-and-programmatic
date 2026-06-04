@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "CPU post-hoc run of scripts/evaluate_train.sh and scripts/evaluate_test.sh over discovered outputs/*.json final artifacts; populate scores_train/test."
+notes: "CPU post-hoc rerun after metric fix: full-slice sound_plan_rate, unsolved_rate penalty, balanced plan-length coefficient; regenerate scores_train/test."

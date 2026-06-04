@@ -97,7 +97,7 @@ def evaluate_artifact(path: Path) -> tuple[str, str, dict]:
     solved = 0
     attempted = 0
     valid = 0
-    failed_attempts = 0
+    unsolved = 0
     total_length = 0
     artifact_results = artifact.get("results", {})
     details = {}
@@ -107,7 +107,7 @@ def evaluate_artifact(path: Path) -> tuple[str, str, dict]:
         solved += int(metrics["solved"])
         attempted += int(metrics["attempted"])
         valid += int(metrics["valid_plan"])
-        failed_attempts += int(metrics["attempted"] and not metrics["solved"])
+        unsolved += int(not metrics["solved"])
         total_length += metrics["plan_length"]
 
     n = len(problem_names)
@@ -116,8 +116,8 @@ def evaluate_artifact(path: Path) -> tuple[str, str, dict]:
         "coverage_rate": solved / n if n else 0.0,
         "artifact_completion_rate": attempted / n if n else 0.0,
         "executable_plan_rate": valid / n if n else 0.0,
-        "sound_plan_rate": valid / attempted if attempted else 0.0,
-        "failed_attempt_rate": failed_attempts / n if n else 0.0,
+        "sound_plan_rate": valid / n if n else 0.0,
+        "unsolved_rate": unsolved / n if n else 0.0,
         "mean_plan_length": total_length / solved if solved else 0.0,
         "num_problems": n,
         "details": details,
