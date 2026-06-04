@@ -60,24 +60,27 @@ def split_problem_names(test_dir: Path) -> list[str]:
     return selected
 
 
-def validate_result(domain_path: Path, problem_path: Path, result: dict) -> dict:
+def validate_result(domain_path: Path, problem_path: Path, result: dict | None) -> dict:
     task = load_task(domain_path, problem_path)
     state = task.init
-    valid = True
-    for signature in result.get("plan", []):
+    plan = result.get("plan") if isinstance(result, dict) else None
+    attempted = isinstance(plan, list) and len(plan) > 0
+    valid = attempted
+    for signature in plan if isinstance(plan, list) else []:
         try:
             action = action_from_signature(task, signature)
             state = apply_action(action, state)
         except Exception:
             valid = False
             break
-    goal = task.is_goal(state)
+    goal = valid and task.is_goal(state)
     solved = bool(valid and goal)
     return {
+        "attempted": attempted,
         "valid_plan": valid,
         "goal_reached": goal,
         "solved": solved,
-        "plan_length": len(result.get("plan", [])) if solved else 0,
+        "plan_length": len(plan) if solved and isinstance(plan, list) else 0,
     }
 
 
@@ -92,7 +95,9 @@ def evaluate_artifact(path: Path) -> tuple[str, str, dict]:
     problem_names = split_problem_names(test_dir)
 
     solved = 0
+    attempted = 0
     valid = 0
+    failed_attempts = 0
     total_length = 0
     artifact_results = artifact.get("results", {})
     details = {}
@@ -100,14 +105,19 @@ def evaluate_artifact(path: Path) -> tuple[str, str, dict]:
         metrics = validate_result(domain, test_dir / f"{name}.pddl", artifact_results.get(name, {}))
         details[name] = metrics
         solved += int(metrics["solved"])
+        attempted += int(metrics["attempted"])
         valid += int(metrics["valid_plan"])
+        failed_attempts += int(metrics["attempted"] and not metrics["solved"])
         total_length += metrics["plan_length"]
 
     n = len(problem_names)
     return experiment, artifact["method"], {
         "coverage": solved,
         "coverage_rate": solved / n if n else 0.0,
-        "sound_plan_rate": valid / n if n else 0.0,
+        "artifact_completion_rate": attempted / n if n else 0.0,
+        "executable_plan_rate": valid / n if n else 0.0,
+        "sound_plan_rate": valid / attempted if attempted else 0.0,
+        "failed_attempt_rate": failed_attempts / n if n else 0.0,
         "mean_plan_length": total_length / solved if solved else 0.0,
         "num_problems": n,
         "details": details,

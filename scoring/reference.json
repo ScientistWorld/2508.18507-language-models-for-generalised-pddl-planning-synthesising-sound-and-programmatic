@@ -7,23 +7,43 @@
       "metrics": {
         "coverage": {
           "higher_is_better": true,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Number of held-out Ferry problems solved by independently validated plans."
         },
         "coverage_rate": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Fraction of held-out Ferry problems solved; this is the main scientific benefit metric."
+        },
+        "artifact_completion_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.2,
+          "description": "Fraction of benchmark problems for which the method submitted a non-empty plan, catching selective omission of hard cases."
+        },
+        "executable_plan_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Fraction of benchmark problems with a submitted plan whose actions are executable in the PDDL transition model."
         },
         "sound_plan_rate": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Fraction of submitted non-empty plans that are executable, preventing coverage gains from invalid action sequences."
+        },
+        "failed_attempt_rate": {
+          "higher_is_better": false,
+          "coefficient": -0.2,
+          "description": "Fraction of benchmark problems with a non-empty submitted plan that fails to reach the goal, penalizing noisy plan spam."
         },
         "mean_plan_length": {
           "higher_is_better": false,
-          "coefficient": -0.1
+          "coefficient": -0.1,
+          "description": "Average length of solved plans, a machine-independent plan-quality constraint."
         },
         "num_problems": {
           "higher_is_better": true,
-          "coefficient": 0.0
+          "coefficient": 0.0,
+          "description": "Number of problems scored in the slice; recorded for comparability, not ranking."
         }
       },
       "results": {

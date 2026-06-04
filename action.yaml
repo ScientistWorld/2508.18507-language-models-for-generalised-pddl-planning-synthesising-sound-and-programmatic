@@ -2,8 +2,8 @@
 # Once you set action to 'done', STOP immediately.
 # Do NOT sleep, poll, or wait. The system reads this file
 # only after your turn ends.
-action: pending
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: ""
+notes: "Improvements: fixed missing-output validity shortcut; added completion, executable-plan, and failed-attempt metrics; documented checks in DESIGN_NOTES.md. Notes: train/test scripts passed bash -n; no scores_train.json or scores_test.json stubs present."
