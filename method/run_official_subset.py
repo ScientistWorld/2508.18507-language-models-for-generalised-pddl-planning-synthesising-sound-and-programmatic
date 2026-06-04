@@ -269,13 +269,14 @@ def main() -> None:
     parser.add_argument("--mode", choices=sorted(PROGRAMS), default="policy")
     parser.add_argument("--bench-root", type=Path, default=DEFAULT_BENCH_ROOT)
     parser.add_argument("--output", type=Path, default=Path("outputs/official_pilm_ferry_subset.json"))
-    parser.add_argument("--limit", type=int, default=8)
+    parser.add_argument("--problem-glob", default="p0_*.pddl")
+    parser.add_argument("--limit", type=int, default=30)
     parser.add_argument("--timeout", type=float, default=120.0, help="Retained for script compatibility; not used locally.")
     parser.add_argument("--bound", type=int, default=20000)
     args = parser.parse_args()
 
     domain = args.bench_root / "domain.pddl"
-    problems = sorted((args.bench_root / "testing").glob("p0_*.pddl"))[: args.limit]
+    problems = sorted((args.bench_root / "testing").glob(args.problem_glob))[: args.limit]
     if not domain.exists() or not problems:
         raise FileNotFoundError("Official LMPlan Ferry benchmarks are missing; run scripts/download.sh first")
 

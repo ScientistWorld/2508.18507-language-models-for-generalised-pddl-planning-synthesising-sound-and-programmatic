@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: none**
+**Current: core_claim**
 
 ## Progress Log
 
@@ -16,5 +16,10 @@
 - Environment setup could not build the public upstream C++ extension because the released source references missing headers.
 - Replaced that dependency with a direct released-program runner over the packaged pure-Python PDDL transition model; one-instance smoke tests pass for policy, value, and policy-plus-value modes.
 
+### [2026-06-04 09:45] - core_claim
+- CPU job `f9634acf-8ab` completed successfully in the packaged container.
+- Released LMPLAN Ferry programs solved 8/8 official `p0` test instances for policy, value, and policy-plus-value modes with independently validated sound plans.
+- Expanded the default official subset target to all 30 `p0` test instances for the next job.
+
 ## Stop Justification
-- Not stopped. Current submission runs the official LMPLAN subset path in the packaged container.
+- Not stopped. Current submission expands the official Ferry subset from 8 to 30 `p0` instances.

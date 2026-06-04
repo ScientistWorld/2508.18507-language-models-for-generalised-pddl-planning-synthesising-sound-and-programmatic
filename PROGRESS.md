@@ -8,11 +8,17 @@ The earlier scaled Ferry path remains in the workspace as auxiliary code, but it
 
 ## Results
 
-Previous CPU jobs validated only the now-deprecated scaled Ferry path. Current `scoring/scores.json` intentionally contains no numeric official-subset results until `scripts/reproduce.sh` runs the released-program runner in the packaged container.
+CPU job `f9634acf-8ab` completed successfully in the packaged container and wrote validated official-subset scores:
+
+- `official_pilm`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 14.75
+- `official_vlm`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 14.5
+- `official_pilm_plus_vlm`: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 14.375
+
+These results come from dynamically importing the released LMPLAN generated Ferry programs and independently validating the produced PDDL plans.
 
 ## Remaining
 
-Run the submitted CPU job. If `official_pilm`, `official_vlm`, and `official_pilm_plus_vlm` artifacts are produced and independently validated, the workspace can claim `core_claim` for the official Ferry subset.
+The current reproduction reaches `core_claim` on an 8-instance official Ferry subset. The next CPU job expands the default run to all 30 `p0` Ferry test instances for `core_claim_plus`.
 
 ## Issues
 
