@@ -43,11 +43,14 @@ class Task:
     init: State
     goals: tuple[Atom, ...]
     actions: list[GroundAction]
+    schemas: tuple[ActionSchema, ...] = ()
     actions_by_signature: dict[str, GroundAction] = field(default_factory=dict)
     actions_by_positive_precondition: dict[Atom, tuple[GroundAction, ...]] = field(default_factory=dict)
     always_candidate_actions: tuple[GroundAction, ...] = ()
 
     def applicable_actions(self, state: State) -> list[GroundAction]:
+        if self.schemas and not self.actions:
+            return lazy_applicable_actions(self, state)
         if not self.actions_by_positive_precondition:
             return [a for a in self.actions if is_applicable(a, state)]
         candidates = list(self.always_candidate_actions)
@@ -191,9 +194,11 @@ def ground_actions(schemas: Iterable[ActionSchema], objects_by_type: dict[str, l
     return grounded
 
 
-def load_task(domain_path: str | Path, problem_path: str | Path) -> Task:
+def load_task(domain_path: str | Path, problem_path: str | Path, lazy: bool = True) -> Task:
     domain_name, schemas = parse_domain(domain_path)
     problem_name, objects_by_type, init, goals = parse_problem(problem_path)
+    if lazy:
+        return Task(domain_name, problem_name, objects_by_type, init, goals, [], tuple(schemas))
     actions = ground_actions(schemas, objects_by_type)
     by_signature = {action.signature: action for action in actions}
     precondition_index: dict[Atom, list[GroundAction]] = {}
@@ -211,10 +216,78 @@ def load_task(domain_path: str | Path, problem_path: str | Path) -> Task:
         init,
         goals,
         actions,
+        (),
         by_signature,
         {atom: tuple(indexed) for atom, indexed in precondition_index.items()},
         tuple(always_candidate_actions),
     )
+
+
+def _match_atom(pattern: Atom, fact: Atom, env: dict[str, str]) -> dict[str, str] | None:
+    if len(pattern) != len(fact) or pattern[0] != fact[0]:
+        return None
+    out = dict(env)
+    for expected, actual in zip(pattern[1:], fact[1:]):
+        if expected.startswith("?"):
+            bound = out.get(expected)
+            if bound is not None and bound != actual:
+                return None
+            out[expected] = actual
+        elif expected != actual:
+            return None
+    return out
+
+
+def _complete_envs(schema: ActionSchema, env: dict[str, str], objects_by_type: dict[str, list[str]]) -> Iterable[dict[str, str]]:
+    unbound = [(var, typ) for var, typ in schema.parameters if var not in env]
+    if not unbound:
+        yield env
+        return
+    domains = [objects_by_type.get(typ, []) for _, typ in unbound]
+    for values in product(*domains):
+        out = dict(env)
+        out.update({var: value for (var, _), value in zip(unbound, values)})
+        yield out
+
+
+def _ground_schema(schema: ActionSchema, env: dict[str, str]) -> GroundAction:
+    args = tuple(env[var] for var, _ in schema.parameters)
+    return GroundAction(
+        schema.name,
+        args,
+        tuple(_substitute(a, env) for a in schema.pre_pos),
+        tuple(_substitute(a, env) for a in schema.pre_neg),
+        tuple(_substitute(a, env) for a in schema.add),
+        tuple(_substitute(a, env) for a in schema.delete),
+    )
+
+
+def lazy_applicable_actions(task: Task, state: State) -> list[GroundAction]:
+    facts_by_predicate: dict[str, list[Atom]] = {}
+    for atom in state:
+        facts_by_predicate.setdefault(atom[0], []).append(atom)
+
+    applicable: list[GroundAction] = []
+    seen: set[str] = set()
+    for schema in task.schemas:
+        envs = [{}]
+        for precondition in schema.pre_pos:
+            matched_envs: list[dict[str, str]] = []
+            for env in envs:
+                for fact in facts_by_predicate.get(precondition[0], []):
+                    matched = _match_atom(precondition, fact, env)
+                    if matched is not None:
+                        matched_envs.append(matched)
+            envs = matched_envs
+            if not envs:
+                break
+        for partial_env in envs:
+            for env in _complete_envs(schema, partial_env, task.objects_by_type):
+                action = _ground_schema(schema, env)
+                if action.signature not in seen and is_applicable(action, state):
+                    seen.add(action.signature)
+                    applicable.append(action)
+    return applicable
 
 
 def is_applicable(action: GroundAction, state: State) -> bool:
@@ -233,7 +306,20 @@ def apply_action(action: GroundAction, state: State) -> State:
 def action_from_signature(task: Task, signature: str) -> GroundAction:
     normalized = " ".join(signature.lower().replace("(", " ( ").replace(")", " ) ").split())
     normalized = normalized.replace("( ", "(").replace(" )", ")")
-    try:
-        return task.actions_by_signature[normalized]
-    except KeyError as exc:
-        raise KeyError(f"Unknown action {signature}") from exc
+    if task.actions_by_signature:
+        try:
+            return task.actions_by_signature[normalized]
+        except KeyError as exc:
+            raise KeyError(f"Unknown action {signature}") from exc
+    parts = normalized.strip("()").split()
+    if not parts:
+        raise KeyError(f"Unknown action {signature}")
+    for schema in task.schemas:
+        if schema.name != parts[0] or len(schema.parameters) != len(parts) - 1:
+            continue
+        env = {var: value for (var, _), value in zip(schema.parameters, parts[1:])}
+        for var, typ in schema.parameters:
+            if env[var] not in task.objects_by_type.get(typ, []):
+                raise KeyError(f"Object {env[var]} is not a {typ} in action {signature}")
+        return _ground_schema(schema, env)
+    raise KeyError(f"Unknown action {signature}")

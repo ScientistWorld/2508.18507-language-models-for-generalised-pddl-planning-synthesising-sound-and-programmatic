@@ -4,5 +4,5 @@
 action: submit
 gpus: 0
 test: false
-milestone: core_claim_plus
-notes: "CPU expansion job: run released LMPLAN Ferry programs on 60 official p0+p1 Ferry test instances with indexed PDDL applicability and write validated scores.json."
+milestone: secondary_claims
+notes: "CPU expansion job: run released LMPLAN Ferry programs on all 90 official Ferry test instances using lazy PDDL grounding and per-problem timeouts, then write validated scores.json."

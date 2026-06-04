@@ -158,11 +158,13 @@ def extract_plan(parents: dict[State, tuple[State, str]], state: State) -> list[
     return list(reversed(plan))
 
 
-def policy_rollout(task: Task, policy: ReleasedPolicy, max_steps: int) -> list[str] | None:
+def policy_rollout(task: Task, policy: ReleasedPolicy, max_steps: int, deadline: float) -> list[str] | None:
     state = task.init
     plan: list[str] = []
     seen = {state}
     for _ in range(max_steps):
+        if time.monotonic() >= deadline:
+            return None
         if task.is_goal(state):
             return plan
         applicable = task.applicable_actions(state)
@@ -180,7 +182,13 @@ def policy_rollout(task: Task, policy: ReleasedPolicy, max_steps: int) -> list[s
     return None
 
 
-def gbfs(task: Task, heuristic: ReleasedHeuristic, policy: ReleasedPolicy | None, max_expansions: int) -> list[str] | None:
+def gbfs(
+    task: Task,
+    heuristic: ReleasedHeuristic,
+    policy: ReleasedPolicy | None,
+    max_expansions: int,
+    deadline: float,
+) -> list[str] | None:
     counter = 0
     parents: dict[State, tuple[State, str]] = {}
     visited = {task.init}
@@ -199,7 +207,7 @@ def gbfs(task: Task, heuristic: ReleasedHeuristic, policy: ReleasedPolicy | None
         heapq.heappush(queue, (heuristic(next_state), counter, next_state))
 
     expansions = 0
-    while (queue_h or queue_p) and expansions < max_expansions:
+    while (queue_h or queue_p) and expansions < max_expansions and time.monotonic() < deadline:
         if policy is None:
             if not queue_h:
                 break
@@ -241,15 +249,16 @@ def gbfs(task: Task, heuristic: ReleasedHeuristic, policy: ReleasedPolicy | None
     return None
 
 
-def run_one(domain: Path, problem: Path, mode: str, bound: int) -> dict:
+def run_one(domain: Path, problem: Path, mode: str, bound: int, timeout: float) -> dict:
     task = load_task(domain, problem)
     start = time.monotonic()
+    deadline = start + timeout
     if mode == "policy":
-        plan = policy_rollout(task, ReleasedPolicy(task), bound)
+        plan = policy_rollout(task, ReleasedPolicy(task), bound, deadline)
     elif mode == "value":
-        plan = gbfs(task, ReleasedHeuristic(task), None, bound)
+        plan = gbfs(task, ReleasedHeuristic(task), None, bound, deadline)
     elif mode == "policy_value":
-        plan = gbfs(task, ReleasedHeuristic(task), ReleasedPolicy(task), bound)
+        plan = gbfs(task, ReleasedHeuristic(task), ReleasedPolicy(task), bound, deadline)
     else:
         raise ValueError(f"Unknown mode {mode}")
     elapsed = time.monotonic() - start
@@ -259,7 +268,7 @@ def run_one(domain: Path, problem: Path, mode: str, bound: int) -> dict:
         "plan_length": len(plan or []),
         "elapsed_sec": elapsed,
         "returncode": 0,
-        "timed_out": False,
+        "timed_out": plan is None and elapsed >= timeout,
         "stderr_tail": "",
     }
 
@@ -269,9 +278,9 @@ def main() -> None:
     parser.add_argument("--mode", choices=sorted(PROGRAMS), default="policy")
     parser.add_argument("--bench-root", type=Path, default=DEFAULT_BENCH_ROOT)
     parser.add_argument("--output", type=Path, default=Path("outputs/official_pilm_ferry_subset.json"))
-    parser.add_argument("--problem-glob", default="p[01]_*.pddl")
-    parser.add_argument("--limit", type=int, default=60)
-    parser.add_argument("--timeout", type=float, default=120.0, help="Retained for script compatibility; not used locally.")
+    parser.add_argument("--problem-glob", default="*.pddl")
+    parser.add_argument("--limit", type=int, default=90)
+    parser.add_argument("--timeout", type=float, default=30.0)
     parser.add_argument("--bound", type=int, default=20000)
     args = parser.parse_args()
 
@@ -280,7 +289,7 @@ def main() -> None:
     if not domain.exists() or not problems:
         raise FileNotFoundError("Official LMPlan Ferry benchmarks are missing; run scripts/download.sh first")
 
-    results = {problem.stem: run_one(domain, problem, args.mode, args.bound) for problem in problems}
+    results = {problem.stem: run_one(domain, problem, args.mode, args.bound, args.timeout) for problem in problems}
 
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(

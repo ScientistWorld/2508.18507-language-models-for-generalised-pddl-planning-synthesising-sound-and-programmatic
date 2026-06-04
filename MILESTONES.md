@@ -1,6 +1,6 @@
 # Reproduction Milestones
 
-**Current: core_claim_plus**
+**Current: secondary_claims**
 
 ## Progress Log
 
@@ -26,5 +26,10 @@
 - Released LMPLAN Ferry programs solved all 30 official `p0` test instances in policy, value, and policy-plus-value modes with independently validated sound plans.
 - Added applicability indexes to the shared PDDL loader and expanded the next default target to 60 official `p0` plus `p1` Ferry test instances.
 
+### [2026-06-04 07:53] - secondary_claims
+- CPU job `6b1bdc9a-fb6` completed successfully in the packaged container.
+- Released LMPLAN policy, value, and policy-plus-value modes solved all 60 official `p0` plus `p1` Ferry test instances with independently validated sound plans.
+- Added lazy PDDL grounding and real per-problem timeouts so the next job can attempt the full 90-instance Ferry test split, including the much larger `p2` tier.
+
 ## Stop Justification
-- Not stopped. Current submission expands the official Ferry subset from 30 `p0` instances to 60 `p0` plus `p1` instances.
+- Not stopped. Current submission expands the official Ferry subset from 60 `p0` plus `p1` instances to the full 90-instance Ferry test split.
