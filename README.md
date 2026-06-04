@@ -137,4 +137,4 @@ Evaluate on the IPC 2023 Learning Track validation/test structure used by the pa
 **Current: core_claim**
 
 ## Stop Justification
-- Completed at milestone `core_claim`.
+- Completed at milestone `core_claim_plus`.
