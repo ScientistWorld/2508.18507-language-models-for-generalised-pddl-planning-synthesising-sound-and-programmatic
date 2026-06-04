@@ -3,4 +3,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Regenerate official Ferry baseline and LMPLAN artifacts through scripts/run.sh after script wiring and policy fallback fixes."
+notes: "Run scripts/run.sh to refresh main/train/test scores after final verification cleanup and baseline wiring."

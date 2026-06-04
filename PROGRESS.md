@@ -6,7 +6,7 @@ The workspace includes the upstream LMPLAN source tree for reference, released g
 
 `scripts/run.sh` now calls the full reproduction path instead of re-evaluating stale outputs. `scripts/reproduce.sh` regenerates a generic goal-count GBFS baseline artifact plus the three released LMPLAN Ferry artifacts before running the shared evaluator.
 
-The earlier scaled Ferry path remains in the workspace as auxiliary code, but it is no longer advertised or scored because audit found that its generated programs were hand-authored and therefore could not support reproduction milestones.
+The earlier scaled Ferry artifacts are no longer advertised or scored because audit found that their generated-style programs were hand-authored and therefore could not support reproduction milestones. The stale hand-authored method files were removed during final verification so the scored workflow points to the official released-program runner only.
 
 ## Results
 
@@ -26,7 +26,7 @@ The standard evaluator now writes the full metric set declared in `scoring/refer
 
 The current reproduction reaches `secondary_claims` on the full official Ferry split because it validates the paper's policy-only, value-only, and policy-plus-value planning modes. Reaching `majority` would require adding more IPC domains. The packaged released generated programs currently cover Ferry only; extending to the other domains would require either additional released program assets or rerunning the paper's LM synthesis process, which used paid/API models.
 
-Pending job: rerun `scripts/run.sh` after the script wiring and policy-fallback updates so `scoring/scores.json` includes the new `goal_count_gbfs` baseline artifact alongside the proposed methods.
+Pending job: rerun `scripts/run.sh` after the script wiring, policy-fallback, documentation-cleanup, and stale-file-removal updates so `scoring/scores.json`, `scoring/scores_train.json`, and `scoring/scores_test.json` are refreshed together.
 
 ## Issues
 

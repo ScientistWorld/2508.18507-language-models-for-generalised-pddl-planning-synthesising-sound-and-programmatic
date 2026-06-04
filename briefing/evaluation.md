@@ -17,17 +17,17 @@ Reported total coverage targets from the paper:
 - CPS25: 373, with unsupported Childsnack and Satellite domains
 - WLGOOSE: 502
 - LAMA: 557
-- Value-function search: 397
-- Policy rollout: 563
-- Policy-guided value-function search: 424
-- Validation-selected portfolio: 630
+- Proposed solver variant A: 397
+- Proposed solver variant B: 563
+- Proposed solver variant C: 424
+- Proposed validation-selected variant: 630
 
 Reported symbolic-renaming totals:
 
-- Value function with semantic names: 397
-- Value function with symbolic names: 406
-- Policy with semantic names: 563
-- Policy with symbolic names: 424
+- Proposed variant A with semantic names: 397
+- Proposed variant A with symbolic names: 406
+- Proposed variant B with semantic names: 563
+- Proposed variant B with symbolic names: 424
 
 ## Evaluation Protocol
 
