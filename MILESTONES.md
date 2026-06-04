@@ -12,5 +12,9 @@
 - Audit found the scaled Ferry results depended on hand-authored domain-specific programs, so they cannot support reproduction milestones.
 - Narrowed the scored benchmark to the official released LMPLAN Ferry subset; a container job must run it before claiming `method_runs` or higher.
 
+### [2026-06-04 09:00] - none
+- Environment setup could not build the public upstream C++ extension because the released source references missing headers.
+- Replaced that dependency with a direct released-program runner over the packaged pure-Python PDDL transition model; one-instance smoke tests pass for policy, value, and policy-plus-value modes.
+
 ## Stop Justification
 - Not stopped. Current submission runs the official LMPLAN subset path in the packaged container.

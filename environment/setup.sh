@@ -18,8 +18,4 @@ set -e
 
 uv pip install --system \
   pddl==0.4.4 \
-  termcolor==3.1.0 \
-  pybind11==2.13.6 \
-  pybind11-stubgen==2.5.1
-uv pip install --system \
-  "numplan @ git+https://github.com/DillonZChen/lmplan.git@3e3422ad961fbf35432eaff50d396889bb9c3936"
+  termcolor==3.1.0
