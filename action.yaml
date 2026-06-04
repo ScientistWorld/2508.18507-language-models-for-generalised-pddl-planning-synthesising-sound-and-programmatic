@@ -1,6 +1,6 @@
 # The system reads this file after every turn.
-action: done
+action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Final verification passed at secondary_claims; docs, scoring metrics, pinned downloads, and train/test evaluators are ready for gym use."
+notes: "Regenerate official Ferry baseline and LMPLAN artifacts through scripts/run.sh after script wiring and policy fallback fixes."
