@@ -31,8 +31,9 @@ def validate_result(domain_path: Path, problem_path: Path, result: dict) -> dict
     }
 
 
-def evaluate_artifact(path: Path) -> tuple[str, dict]:
+def evaluate_artifact(path: Path) -> tuple[str, str, dict]:
     artifact = json.loads(path.read_text())
+    experiment = artifact.get("experiment", "ferry_generalized_planning")
     domain = Path(artifact["domain"])
     test_dir = Path(artifact["test_dir"])
     solved = 0
@@ -46,7 +47,7 @@ def evaluate_artifact(path: Path) -> tuple[str, dict]:
         valid += int(metrics["valid_plan"])
         total_length += metrics["plan_length"]
     n = len(artifact["results"])
-    return artifact["method"], {
+    return experiment, artifact["method"], {
         "coverage": solved,
         "coverage_rate": solved / n if n else 0.0,
         "sound_plan_rate": valid / n if n else 0.0,
@@ -62,14 +63,15 @@ def main() -> None:
     parser.add_argument("--output", default="scoring/scores.json")
     args = parser.parse_args()
 
-    results = {}
+    experiments = {}
     for artifact_path in args.artifacts:
         path = Path(artifact_path)
         if not path.exists():
             continue
-        method, metrics = evaluate_artifact(path)
-        results[method] = {k: v for k, v in metrics.items() if k != "details"}
-    scores = {"experiments": {"ferry_generalized_planning": {"results": results}}}
+        experiment, method, metrics = evaluate_artifact(path)
+        experiments.setdefault(experiment, {"results": {}})
+        experiments[experiment]["results"][method] = {k: v for k, v in metrics.items() if k != "details"}
+    scores = {"experiments": experiments}
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(json.dumps(scores, indent=2))
     print(json.dumps(scores, indent=2))

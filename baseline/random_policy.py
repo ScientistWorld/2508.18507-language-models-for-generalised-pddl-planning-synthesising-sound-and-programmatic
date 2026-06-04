@@ -35,6 +35,7 @@ def main() -> None:
     parser.add_argument("--domain", default="data/ferry/domain.pddl")
     parser.add_argument("--test-dir", default="data/ferry/test")
     parser.add_argument("--output", default="outputs/random_ferry.json")
+    parser.add_argument("--experiment", default="ferry_generalized_planning")
     parser.add_argument("--max-steps", type=int, default=80)
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()
@@ -43,7 +44,7 @@ def main() -> None:
     for i, problem_path in enumerate(sorted(Path(args.test_dir).glob("*.pddl"))):
         results[problem_path.stem] = solve(load_task(args.domain, problem_path), args.max_steps, args.seed + i)
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.output).write_text(json.dumps({"method": "random_applicable", "domain": args.domain, "test_dir": args.test_dir, "results": results}, indent=2))
+    Path(args.output).write_text(json.dumps({"method": "random_applicable", "experiment": args.experiment, "domain": args.domain, "test_dir": args.test_dir, "results": results}, indent=2))
 
 
 if __name__ == "__main__":

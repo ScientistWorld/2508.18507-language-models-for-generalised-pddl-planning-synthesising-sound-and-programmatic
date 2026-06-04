@@ -1,0 +1,9 @@
+(define (problem ferry_symbolic-train-00)
+  (:domain d1)
+  (:objects
+    o_c0 o_c1 - t1
+    o_l0 o_l1 o_l2 - t2
+  )
+  (:init (p1 o_l0) (p2 o_c0 o_l1) (p2 o_c1 o_l1))
+  (:goal (and (p2 o_c0 o_l0) (p2 o_c1 o_l2)))
+)

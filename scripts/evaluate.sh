@@ -27,7 +27,9 @@ cd /home/user
 mkdir -p scoring
 
 if [ "$#" -eq 0 ]; then
-  set -- outputs/pilm_ferry.json outputs/vlm_ferry.json outputs/pilm_plus_vlm_ferry.json outputs/random_ferry.json
+  set -- \
+    outputs/pilm_ferry.json outputs/vlm_ferry.json outputs/pilm_plus_vlm_ferry.json outputs/random_ferry.json \
+    outputs/pilm_ferry_symbolic.json outputs/vlm_ferry_symbolic.json outputs/random_ferry_symbolic.json
 fi
 
 python -m eval.evaluate_plans --artifacts "$@" --output scoring/scores.json

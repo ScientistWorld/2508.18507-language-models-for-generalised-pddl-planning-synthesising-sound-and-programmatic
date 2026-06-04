@@ -23,6 +23,11 @@ python -m baseline.random_policy \
   --domain data/ferry/domain.pddl \
   --test-dir data/ferry/test \
   --output outputs/random_ferry.json
+python -m baseline.random_policy \
+  --domain data/ferry_symbolic/domain.pddl \
+  --test-dir data/ferry_symbolic/test \
+  --experiment ferry_symbolic_renaming \
+  --output outputs/random_ferry_symbolic.json
 python -m method.lmplan \
   --domain data/ferry/domain.pddl \
   --train-dir data/ferry/train \
@@ -42,4 +47,26 @@ python -m method.lmplan \
   --test-dir data/ferry/test \
   --mode policy_value \
   --output outputs/pilm_plus_vlm_ferry.json
-bash scripts/evaluate.sh outputs/pilm_ferry.json outputs/vlm_ferry.json outputs/pilm_plus_vlm_ferry.json outputs/random_ferry.json
+python -m method.lmplan \
+  --domain data/ferry_symbolic/domain.pddl \
+  --train-dir data/ferry_symbolic/train \
+  --test-dir data/ferry_symbolic/test \
+  --mode policy \
+  --experiment ferry_symbolic_renaming \
+  --output outputs/pilm_ferry_symbolic.json
+python -m method.lmplan \
+  --domain data/ferry_symbolic/domain.pddl \
+  --train-dir data/ferry_symbolic/train \
+  --test-dir data/ferry_symbolic/test \
+  --mode value \
+  --experiment ferry_symbolic_renaming \
+  --max-steps 250 \
+  --output outputs/vlm_ferry_symbolic.json
+python -m method.lmplan \
+  --domain data/ferry_symbolic/domain.pddl \
+  --train-dir data/ferry_symbolic/train \
+  --test-dir data/ferry_symbolic/test \
+  --mode policy_value \
+  --experiment ferry_symbolic_renaming \
+  --output outputs/pilm_plus_vlm_ferry_symbolic.json
+bash scripts/evaluate.sh

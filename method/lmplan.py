@@ -163,6 +163,7 @@ def main() -> None:
     parser.add_argument("--test-dir", default="data/ferry/test")
     parser.add_argument("--mode", choices=["policy", "value", "policy_value"], default="policy_value")
     parser.add_argument("--output", default="outputs/lmplan_ferry.json")
+    parser.add_argument("--experiment", default="ferry_generalized_planning")
     parser.add_argument("--max-steps", type=int, default=20000)
     args = parser.parse_args()
 
@@ -175,6 +176,7 @@ def main() -> None:
         results[problem_path.stem] = solve_problem(task, args.mode, policy_cls, value_cls, args.max_steps)
     output = {
         "method": METHOD_NAMES[args.mode],
+        "experiment": args.experiment,
         "domain": str(args.domain),
         "test_dir": str(args.test_dir),
         "selected_policy": policy_cls.__name__,

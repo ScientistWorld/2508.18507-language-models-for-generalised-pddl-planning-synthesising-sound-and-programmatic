@@ -27,9 +27,15 @@ Submitted CPU smoke job `60c0972b-888` confirmed the expanded reproduction in th
 
 Paper reference for Ferry reports full coverage for policy rollout and the policy/value portfolio on 90 IPC test problems.
 
+Added a symbolic-renaming ablation for the Ferry split, replacing domain, type, predicate, action, and object names with non-semantic symbols. Local `bash scripts/reproduce.sh && python validate.py --compare` passes with:
+
+- `pilm` symbolic: coverage 8/8, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 29.125
+- `vlm` symbolic: coverage 5/8, coverage_rate 0.625, sound_plan_rate 1.0, mean_plan_length 21.8
+- `random_applicable` symbolic: coverage 0/8, coverage_rate 0.0, sound_plan_rate 1.0
+
 ## Remaining
 
-The packaged scaled Ferry reproduction is complete through `core_claim_plus`. Higher milestones would require adding more IPC-style domains and, ideally, running a local open-weight code model for fresh program synthesis rather than relying on the generated candidate programs captured in `method/generated_ferry.py`.
+The packaged scaled Ferry reproduction is complete through `core_claim_plus`, with a symbolic-renaming ablation implemented and submitted for compute-node validation. Higher milestones after that would require adding more IPC-style domains and, ideally, running a local open-weight code model for fresh program synthesis rather than relying on the generated candidate programs captured in `method/generated_ferry.py`.
 
 ## Issues
 
@@ -38,5 +44,6 @@ The paper used paid/API frontier models and IPC 2023 Learning Track benchmark pr
 ## Deviations from Paper
 
 - Paper data: IPC 2023 Learning Track problems across 10 domains. Substitute: a deterministic generated Ferry PDDL split. Reason: provides a small, public, reproducible benchmark while preserving the generalized-planning setup.
+- Paper symbolic ablation: all IPC domains are renamed. Substitute: the same deterministic Ferry split is emitted in both semantic and symbol-renamed forms. Reason: preserves the ablation mechanism on the reproduced domain without adding unavailable full IPC data.
 - Paper program synthesis: API calls to DeepSeek-R1 and Gemini variants, 10 candidates per model/domain. Substitute: captured generated-style Python candidates for the Ferry domain plus the same validation-selection and instantiation procedure. Reason: no paid API calls are allowed and compute nodes have no internet.
 - Paper implementation: Python plus C++/SQLite successor generation. Substitute: pure Python STRIPS grounding and successor generation. Reason: same PDDL transition semantics at this scale with simpler packaging.
