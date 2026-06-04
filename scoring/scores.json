@@ -2,6 +2,27 @@
   "experiments": {
     "official_ferry_ipc_subset": {
       "results": {
+        "official_pilm": {
+          "coverage": 8,
+          "coverage_rate": 1.0,
+          "sound_plan_rate": 1.0,
+          "mean_plan_length": 14.75,
+          "num_problems": 8
+        },
+        "official_vlm": {
+          "coverage": 8,
+          "coverage_rate": 1.0,
+          "sound_plan_rate": 1.0,
+          "mean_plan_length": 14.5,
+          "num_problems": 8
+        },
+        "official_pilm_plus_vlm": {
+          "coverage": 8,
+          "coverage_rate": 1.0,
+          "sound_plan_rate": 1.0,
+          "mean_plan_length": 14.375,
+          "num_problems": 8
+        }
       }
     }
   }
