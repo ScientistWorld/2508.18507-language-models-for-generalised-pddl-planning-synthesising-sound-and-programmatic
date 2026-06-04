@@ -2,7 +2,7 @@
 
 ## Problem And Data
 
-Use the same generalised PDDL planning formulation: a solver is selected or synthesized from small problems in a PDDL domain and evaluated on larger held-out problems from that same domain. The current scored gym uses the released IPC 2023 Learning Track Ferry test subset packaged from the authors' repository. Higher-milestone extensions should add the remaining paper domains: Blocksworld, Childsnack, Floortile, Miconic, Rovers, Satellite, Sokoban, Spanner, and Transport.
+Use the same generalised PDDL planning formulation: a solver is selected or synthesized from small problems in a PDDL domain and evaluated on larger held-out problems from that same domain. The current scored gym uses the full released IPC 2023 Learning Track Ferry test split packaged from the authors' repository. Higher-milestone extensions should add the remaining paper domains: Blocksworld, Childsnack, Floortile, Miconic, Rovers, Satellite, Sokoban, Spanner, and Transport.
 
 Do not add external planning instances, domain-specific handcrafted training data, or test-derived examples. The test split must not be used for program selection, prompt tuning, hyperparameter selection, or debugging decisions that are specific to individual test instances.
 
@@ -22,7 +22,7 @@ If adding the semantic-renaming ablation, use matched PDDL instances where type,
 
 ## Compliance Checklist
 
-- [ ] Uses the released IPC 2023 Learning Track Ferry subset for current scores.
+- [ ] Uses the released IPC 2023 Learning Track Ferry split for current scores.
 - [ ] Uses the held-out test problems only for final evaluation.
 - [ ] Keeps the current subset timeout and search bound fixed for comparisons.
 - [ ] Counts coverage only for validated PDDL plans.

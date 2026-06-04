@@ -31,5 +31,10 @@
 - Released LMPLAN policy, value, and policy-plus-value modes solved all 60 official `p0` plus `p1` Ferry test instances with independently validated sound plans.
 - Added lazy PDDL grounding and real per-problem timeouts so the next job can attempt the full 90-instance Ferry test split, including the much larger `p2` tier.
 
+### [2026-06-04 08:30] - secondary_claims
+- CPU job `9ff171db-1ec` completed successfully in the packaged container.
+- Reproduced the full official 90-instance Ferry split: policy 90/90, value search 61/90, and policy-plus-value search 65/90, all with independently validated sound plans.
+- These Ferry results closely match the paper's reported Ferry row: policy 90/90, value search 59/90, and policy-plus-value search 66/90.
+
 ## Stop Justification
-- Not stopped. Current submission expands the official Ferry subset from 60 `p0` plus `p1` instances to the full 90-instance Ferry test split.
+- Stopping at `secondary_claims`: the full official Ferry split and all three released Ferry planning modes are reproduced and packaged. Higher milestones require adding more IPC domains, but only Ferry generated programs are currently packaged in this workspace and the paper's program synthesis used paid/API models that are out of scope here.

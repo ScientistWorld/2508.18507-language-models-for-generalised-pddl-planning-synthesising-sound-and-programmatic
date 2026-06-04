@@ -8,17 +8,19 @@ The earlier scaled Ferry path remains in the workspace as auxiliary code, but it
 
 ## Results
 
-CPU job `6b1bdc9a-fb6` completed successfully in the packaged container and wrote validated official-subset scores on all 60 official `p0` plus `p1` Ferry test instances:
+CPU job `9ff171db-1ec` completed successfully in the packaged container and wrote validated official Ferry scores on all 90 test instances:
 
-- `official_pilm`: coverage 60/60, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 113.65
-- `official_vlm`: coverage 60/60, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 121.71666666666667
-- `official_pilm_plus_vlm`: coverage 60/60, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 117.66666666666667
+- `official_pilm`: coverage 90/90, coverage_rate 1.0, sound_plan_rate 1.0, mean_plan_length 757.5888888888888
+- `official_vlm`: coverage 61/90, coverage_rate 0.6777777777777778, sound_plan_rate 1.0, mean_plan_length 132.44262295081967
+- `official_pilm_plus_vlm`: coverage 65/90, coverage_rate 0.7222222222222222, sound_plan_rate 1.0, mean_plan_length 180.13846153846154
+
+The paper's reported Ferry row is 90/90 for PILM, 59/90 for VLM, and 66/90 for PILM+VLM, so this reproduction matches the central Ferry policy result exactly and lands within one or two instances for the value-guided modes.
 
 These results come from dynamically importing the released LMPLAN generated Ferry programs and independently validating the produced PDDL plans.
 
 ## Remaining
 
-The current reproduction reaches `secondary_claims` on a 60-instance official Ferry subset because it validates the paper's policy-only, value-only, and policy-plus-value planning modes. The next CPU job expands the default run to all 90 official Ferry test instances. The formerly blocking `p2` tier is now handled with lazy applicable-action grounding instead of materializing every ground action up front.
+The current reproduction reaches `secondary_claims` on the full official Ferry split because it validates the paper's policy-only, value-only, and policy-plus-value planning modes. Reaching `majority` would require adding more IPC domains. The packaged released generated programs currently cover Ferry only; extending to the other domains would require either additional released program assets or rerunning the paper's LM synthesis process, which used paid/API models.
 
 ## Issues
 
@@ -30,6 +32,6 @@ The public LMPLAN Python package currently does not build in this environment be
 
 ## Deviations from Paper
 
-- Paper data: IPC 2023 Learning Track problems across 10 domains. Substitute: the official Ferry split from the released LMPLAN repository, currently validated on 60 `p0` plus `p1` test instances and queued for all 90 Ferry instances. Reason: validates the actual planner/program path within tractable CPU jobs instead of attempting all 900 test cases.
+- Paper data: IPC 2023 Learning Track problems across 10 domains. Substitute: the full official Ferry split from the released LMPLAN repository, validated on all 90 Ferry test instances. Reason: validates the actual planner/program path within tractable CPU jobs instead of attempting all 900 test cases.
 - Paper program synthesis: API calls to DeepSeek-R1 and Gemini variants, 10 candidates per model/domain. Substitute: released generated Ferry programs from the paper repository. Reason: no paid API calls are allowed; using released generated programs preserves the paper's programmatic policy/value computation.
 - Paper implementation: Python plus C++/SQLite successor generation. Substitute: pure-Python lazy grounding, successor generation, policy rollout, value-guided GBFS, and preferred policy/value search using the released generated policy/value programs. Reason: the public upstream C++ extension cannot be rebuilt from the released source because required headers are missing, but the reproduced computation still uses the paper's generated program guidance and sound PDDL transitions.

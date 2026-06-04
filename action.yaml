@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: submit
+action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "CPU expansion job: run released LMPLAN Ferry programs on all 90 official Ferry test instances using lazy PDDL grounding and per-problem timeouts, then write validated scores.json."
+notes: "Reproduced the full official Ferry split with released LMPLAN policy/value programs: PILM 90/90, VLM 61/90, PILM+VLM 65/90, all sound. Environment packaged and validated."
