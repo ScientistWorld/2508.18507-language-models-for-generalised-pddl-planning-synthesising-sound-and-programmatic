@@ -1,0 +1,60 @@
+Bootstrap: docker
+From: ubuntu:24.04
+
+%files
+    ext/pddl /numplan/
+    include/ /numplan/
+    numplan/ /numplan/
+    src/ /numplan/
+
+    install.sh /numplan/
+    setup.py /numplan/
+    plan.py /numplan/
+    pyproject.toml /numplan/
+    requirements.txt /numplan/
+    README.md /numplan/
+
+%post
+    # Install all necessary dependencies.
+    apt-get update
+
+    export DEBIAN_FRONTEND=noninteractive
+
+    # Python3 and c++
+    apt-get install -y --no-install-recommends \
+        python3-pip \
+        python3-dev \
+        python3-setuptools \
+        python3-wheel \
+        python3-venv \
+        build-essential \
+        cmake \
+        g++
+    python3 --version
+
+    # Move into repo and build.
+    cd /numplan
+    export MAKEFLAGS="-j$(nproc)"
+    mkdir -p _numplan
+    pip install . --break-system-packages
+    pip install -r requirements.txt --break-system-packages
+
+    cd pddl/
+    pip install . --break-system-packages
+    cd -
+
+    # Clean up.
+    apt-get clean
+    rm -rf __pycache__/
+    rm -rf /var/lib/apt/lists/*
+    rm -rf pddl/
+    rm -rf requirements.txt
+
+%runscript
+    #!/bin/bash
+    python3 /numplan/plan.py "$@"
+
+%labels
+    Name        numplan
+    Description Lifted Numeric Planning
+    Authors     Dillon Chen <dillon.chen1@gmail.com>

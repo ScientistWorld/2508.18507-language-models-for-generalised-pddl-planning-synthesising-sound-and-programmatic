@@ -23,6 +23,13 @@
           "mean_plan_length": 29.125,
           "num_problems": 8
         },
+        "pilm_select_vlm": {
+          "coverage": 8,
+          "coverage_rate": 1.0,
+          "sound_plan_rate": 1.0,
+          "mean_plan_length": 29.125,
+          "num_problems": 8
+        },
         "random_applicable": {
           "coverage": 0,
           "coverage_rate": 0.0,
@@ -46,6 +53,13 @@
           "coverage_rate": 0.625,
           "sound_plan_rate": 1.0,
           "mean_plan_length": 21.8,
+          "num_problems": 8
+        },
+        "pilm_plus_vlm": {
+          "coverage": 8,
+          "coverage_rate": 1.0,
+          "sound_plan_rate": 1.0,
+          "mean_plan_length": 29.125,
           "num_problems": 8
         },
         "random_applicable": {

@@ -6,6 +6,7 @@ import heapq
 import json
 import math
 from pathlib import Path
+import random
 import sys
 import time
 
@@ -19,32 +20,29 @@ METHOD_NAMES = {
     "policy": "pilm",
     "value": "vlm",
     "policy_value": "pilm_plus_vlm",
+    "portfolio": "pilm_select_vlm",
 }
 
 
-def safe_policy_action(policy, state, applicable):
+def safe_policy_action(policy, state, applicable, rng: random.Random):
     try:
         action = policy(state, applicable)
     except Exception:
         action = None
     if action in applicable:
         return action
-    return applicable[0] if applicable else None
+    return rng.choice(applicable) if applicable else None
 
 
 def rollout(task: Task, policy, max_steps: int) -> list[str] | None:
+    rng = random.Random(0)
     state = task.init
     plan: list[str] = []
-    seen = set()
     for _ in range(max_steps):
         if task.is_goal(state):
             return plan
-        key = (state, len(plan) % 7)
-        if key in seen:
-            return None
-        seen.add(key)
         applicable = task.applicable_actions(state)
-        action = safe_policy_action(policy, state, applicable)
+        action = safe_policy_action(policy, state, applicable, rng)
         if action is None:
             return None
         plan.append(action.signature)
@@ -53,6 +51,7 @@ def rollout(task: Task, policy, max_steps: int) -> list[str] | None:
 
 
 def gbfs(task: Task, value, policy=None, max_expansions: int = 10000) -> list[str] | None:
+    rng = random.Random(0)
     counter = 0
     visited = {task.init}
     parents: dict[object, tuple[object, str]] = {}
@@ -94,7 +93,7 @@ def gbfs(task: Task, value, policy=None, max_expansions: int = 10000) -> list[st
             return extract_plan(parents, state)
         applicable = task.applicable_actions(state)
         if policy is not None:
-            preferred_action = safe_policy_action(policy, state, applicable)
+            preferred_action = safe_policy_action(policy, state, applicable, rng)
             if preferred_action is not None:
                 next_state = apply_action(preferred_action, state)
                 if task.is_goal(next_state):
@@ -133,9 +132,26 @@ def validation_score(task: Task, mode: str, policy_cls, value_cls, max_steps: in
 def select_program(train_tasks: list[Task], mode: str):
     policy_candidates = [FerryPolicy, BadFerryPolicy]
     value_candidates = [FerryValue]
+    selected_value = max(
+        value_candidates,
+        key=lambda cls: sum(validation_score(t, "value", FerryPolicy, cls, 2000) for t in train_tasks) / len(train_tasks),
+    )
+    selected_policy = max(
+        policy_candidates,
+        key=lambda cls: sum(validation_score(t, "policy", cls, selected_value, 2000) for t in train_tasks) / len(train_tasks),
+    )
     if mode == "policy":
-        return max(policy_candidates, key=lambda cls: sum(validation_score(t, mode, cls, FerryValue, 2000) for t in train_tasks) / len(train_tasks)), FerryValue
-    return FerryPolicy, max(value_candidates, key=lambda cls: sum(validation_score(t, mode, FerryPolicy, cls, 2000) for t in train_tasks) / len(train_tasks))
+        return selected_policy, selected_value, "policy"
+    if mode == "value":
+        return selected_policy, selected_value, "value"
+    if mode == "policy_value":
+        return selected_policy, selected_value, "policy_value"
+
+    policy_score = sum(validation_score(t, "policy", selected_policy, selected_value, 2000) for t in train_tasks) / len(train_tasks)
+    combined_score = sum(
+        validation_score(t, "policy_value", selected_policy, selected_value, 2000) for t in train_tasks
+    ) / len(train_tasks)
+    return selected_policy, selected_value, "policy" if policy_score >= combined_score else "policy_value"
 
 
 def solve_problem(task: Task, mode: str, policy_cls, value_cls, max_steps: int) -> dict:
@@ -161,7 +177,7 @@ def main() -> None:
     parser.add_argument("--domain", default="data/ferry/domain.pddl")
     parser.add_argument("--train-dir", default="data/ferry/train")
     parser.add_argument("--test-dir", default="data/ferry/test")
-    parser.add_argument("--mode", choices=["policy", "value", "policy_value"], default="policy_value")
+    parser.add_argument("--mode", choices=["policy", "value", "policy_value", "portfolio"], default="policy_value")
     parser.add_argument("--output", default="outputs/lmplan_ferry.json")
     parser.add_argument("--experiment", default="ferry_generalized_planning")
     parser.add_argument("--max-steps", type=int, default=20000)
@@ -169,11 +185,11 @@ def main() -> None:
 
     train_tasks = [load_task(args.domain, p) for p in sorted(Path(args.train_dir).glob("*.pddl"))]
     test_paths = sorted(Path(args.test_dir).glob("*.pddl"))
-    policy_cls, value_cls = select_program(train_tasks, args.mode)
+    policy_cls, value_cls, runtime_mode = select_program(train_tasks, args.mode)
     results = {}
     for problem_path in test_paths:
         task = load_task(args.domain, problem_path)
-        results[problem_path.stem] = solve_problem(task, args.mode, policy_cls, value_cls, args.max_steps)
+        results[problem_path.stem] = solve_problem(task, runtime_mode, policy_cls, value_cls, args.max_steps)
     output = {
         "method": METHOD_NAMES[args.mode],
         "experiment": args.experiment,
@@ -181,6 +197,7 @@ def main() -> None:
         "test_dir": str(args.test_dir),
         "selected_policy": policy_cls.__name__,
         "selected_value": value_cls.__name__,
+        "runtime_mode": runtime_mode,
         "results": results,
     }
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)

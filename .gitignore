@@ -70,6 +70,12 @@ trajectory/
 .empty_*/
 outputs/
 logs/
+method/lmplan_official/benchmarks.zip
+method/lmplan_official/results/llms_lt_ipc_23.zip
+method/lmplan_official/benchmarks/
+method/lmplan_official/out/
+method/lmplan_official/_numplan/
+method/lmplan_official/*.egg-info/
 .venv/
 venv/
 env/

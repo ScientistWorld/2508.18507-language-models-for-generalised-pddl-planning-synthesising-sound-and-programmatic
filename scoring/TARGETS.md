@@ -20,3 +20,9 @@ Tests whether the same held-out Ferry problems remain solvable when PDDL names a
 - **Metric**: `coverage_rate` (higher is better)
 - **Constraint metric**: `sound_plan_rate` (higher is better)
 - **How to run**: `bash scripts/reproduce.sh` or `bash scripts/evaluate.sh <artifact.json>`
+
+## Official Subset: official_ferry_ipc_subset
+Runs the released LMPLAN generated programs on a small IPC 2023 Ferry test subset using the upstream planner.
+- **Metric**: `coverage_rate` (higher is better)
+- **Constraint metric**: `sound_plan_rate` (higher is better)
+- **How to run**: `bash scripts/reproduce.sh` or `bash scripts/evaluate.sh <artifact.json>`

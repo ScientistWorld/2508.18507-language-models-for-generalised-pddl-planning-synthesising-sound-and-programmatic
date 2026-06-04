@@ -1,0 +1,2 @@
+pddl==0.4.4
+termcolor==3.1.0

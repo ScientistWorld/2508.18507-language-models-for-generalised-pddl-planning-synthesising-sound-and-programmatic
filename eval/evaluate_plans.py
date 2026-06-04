@@ -10,6 +10,22 @@ sys.path.append(str(Path(__file__).resolve().parents[1]))
 from data.pddl import action_from_signature, apply_action, load_task
 
 
+EXPERIMENT_PATHS = {
+    "ferry_generalized_planning": {
+        "domain": Path("data/ferry/domain.pddl"),
+        "test_dir": Path("data/ferry/test"),
+    },
+    "ferry_symbolic_renaming": {
+        "domain": Path("data/ferry_symbolic/domain.pddl"),
+        "test_dir": Path("data/ferry_symbolic/test"),
+    },
+    "official_ferry_ipc_subset": {
+        "domain": Path("data/downloads/official_lmplan/benchmarks/lt-ipc-2023/ferry/domain.pddl"),
+        "test_dir": Path("data/downloads/official_lmplan/benchmarks/lt-ipc-2023/ferry/testing"),
+    },
+}
+
+
 def validate_result(domain_path: Path, problem_path: Path, result: dict) -> dict:
     task = load_task(domain_path, problem_path)
     state = task.init
@@ -34,8 +50,10 @@ def validate_result(domain_path: Path, problem_path: Path, result: dict) -> dict
 def evaluate_artifact(path: Path) -> tuple[str, str, dict]:
     artifact = json.loads(path.read_text())
     experiment = artifact.get("experiment", "ferry_generalized_planning")
-    domain = Path(artifact["domain"])
-    test_dir = Path(artifact["test_dir"])
+    if experiment not in EXPERIMENT_PATHS:
+        raise ValueError(f"Unknown experiment {experiment!r}; add its fixed benchmark paths to eval/evaluate_plans.py")
+    domain = EXPERIMENT_PATHS[experiment]["domain"]
+    test_dir = EXPERIMENT_PATHS[experiment]["test_dir"]
     solved = 0
     valid = 0
     total_length = 0
@@ -67,7 +85,7 @@ def main() -> None:
     for artifact_path in args.artifacts:
         path = Path(artifact_path)
         if not path.exists():
-            continue
+            raise FileNotFoundError(f"Missing artifact: {path}")
         experiment, method, metrics = evaluate_artifact(path)
         experiments.setdefault(experiment, {"results": {}})
         experiments[experiment]["results"][method] = {k: v for k, v in metrics.items() if k != "details"}

@@ -1,0 +1,7 @@
+- You shouldn't need to think too much for these problems, they have a simple strategy.
+- The only class variables and functions that you can use are the ones that you define yourself or appear in the example class
+- Do not make up objects types, do not assume objects have types
+- Do not access anything in the variable `task`
+- You need to import everything in the file, you cannot assume anything is given to you
+- Only give Python code
+- Next, you will receive a sequence of file contents to help you with your task and to show you the definition of domain below.

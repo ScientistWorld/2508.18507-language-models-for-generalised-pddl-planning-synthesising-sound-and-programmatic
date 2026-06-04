@@ -16,4 +16,12 @@
 
 set -e
 
-# The reproduction uses only the Python standard library.
+uv pip install --system \
+  pddl==0.4.4 \
+  termcolor==3.1.0 \
+  pybind11==2.13.6 \
+  pybind11-stubgen==2.5.1
+
+cd /home/user/method/lmplan_official
+mkdir -p _numplan
+uv pip install --system .

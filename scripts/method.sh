@@ -10,7 +10,7 @@ set -e
 
 cd /home/user
 
-python data/generate_ferry.py
+bash scripts/download.sh
 python -m method.lmplan \
   --domain data/ferry/domain.pddl \
   --train-dir data/ferry/train \
@@ -30,6 +30,12 @@ python -m method.lmplan \
   --test-dir data/ferry/test \
   --mode policy_value \
   --output outputs/pilm_plus_vlm_ferry.json
+python -m method.lmplan \
+  --domain data/ferry/domain.pddl \
+  --train-dir data/ferry/train \
+  --test-dir data/ferry/test \
+  --mode portfolio \
+  --output outputs/pilm_select_vlm_ferry.json
 python -m method.lmplan \
   --domain data/ferry_symbolic/domain.pddl \
   --train-dir data/ferry_symbolic/train \
@@ -52,4 +58,16 @@ python -m method.lmplan \
   --mode policy_value \
   --experiment ferry_symbolic_renaming \
   --output outputs/pilm_plus_vlm_ferry_symbolic.json
-bash scripts/evaluate.sh
+python -m method.run_official_subset \
+  --mode policy \
+  --output outputs/official_pilm_ferry_subset.json
+python -m method.run_official_subset \
+  --mode value \
+  --output outputs/official_vlm_ferry_subset.json
+python -m method.run_official_subset \
+  --mode policy_value \
+  --output outputs/official_pilm_plus_vlm_ferry_subset.json
+bash scripts/evaluate.sh \
+  outputs/pilm_ferry.json outputs/vlm_ferry.json outputs/pilm_plus_vlm_ferry.json outputs/pilm_select_vlm_ferry.json \
+  outputs/pilm_ferry_symbolic.json outputs/vlm_ferry_symbolic.json outputs/pilm_plus_vlm_ferry_symbolic.json \
+  outputs/official_pilm_ferry_subset.json outputs/official_vlm_ferry_subset.json outputs/official_pilm_plus_vlm_ferry_subset.json
