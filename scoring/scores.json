@@ -3,25 +3,25 @@
     "official_ferry_ipc_subset": {
       "results": {
         "official_pilm": {
-          "coverage": 60,
+          "coverage": 90,
           "coverage_rate": 1.0,
           "sound_plan_rate": 1.0,
-          "mean_plan_length": 113.65,
-          "num_problems": 60
+          "mean_plan_length": 757.5888888888888,
+          "num_problems": 90
         },
         "official_vlm": {
-          "coverage": 60,
-          "coverage_rate": 1.0,
+          "coverage": 61,
+          "coverage_rate": 0.6777777777777778,
           "sound_plan_rate": 1.0,
-          "mean_plan_length": 121.71666666666667,
-          "num_problems": 60
+          "mean_plan_length": 132.44262295081967,
+          "num_problems": 90
         },
         "official_pilm_plus_vlm": {
-          "coverage": 60,
-          "coverage_rate": 1.0,
+          "coverage": 65,
+          "coverage_rate": 0.7222222222222222,
           "sound_plan_rate": 1.0,
-          "mean_plan_length": 117.66666666666667,
-          "num_problems": 60
+          "mean_plan_length": 180.13846153846154,
+          "num_problems": 90
         }
       }
     }
