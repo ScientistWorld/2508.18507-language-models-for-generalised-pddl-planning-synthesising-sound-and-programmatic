@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Made download/method/eval wrapper scripts run from the fresh-clone repo root and verified public LMPlan artifact URLs plus validator."
+notes: "Completed secondary_claims on the full 90-instance official Ferry split; evaluator now writes all reference metrics and validate.py --compare passes."

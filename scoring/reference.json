@@ -28,7 +28,7 @@
         "sound_plan_rate": {
           "higher_is_better": true,
           "coefficient": 0.4,
-          "description": "Fraction of benchmark problems with a submitted executable plan, preventing coverage gains from invalid action sequences or selective omission."
+          "description": "Fraction of submitted non-empty plans that execute and reach the goal, preventing coverage gains from invalid action sequences."
         },
         "unsolved_rate": {
           "higher_is_better": false,

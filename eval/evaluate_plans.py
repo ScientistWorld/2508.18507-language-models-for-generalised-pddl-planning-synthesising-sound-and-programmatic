@@ -29,21 +29,24 @@ EXPERIMENT_PATHS = {
 def validate_result(domain_path: Path, problem_path: Path, result: dict) -> dict:
     task = load_task(domain_path, problem_path)
     state = task.init
-    valid = True
-    for signature in result.get("plan", []):
+    plan = result.get("plan") if isinstance(result, dict) else None
+    attempted = isinstance(plan, list) and len(plan) > 0
+    executable = attempted
+    for signature in plan if isinstance(plan, list) else []:
         try:
             action = action_from_signature(task, signature)
             state = apply_action(action, state)
         except Exception:
-            valid = False
+            executable = False
             break
-    goal = task.is_goal(state)
-    solved = bool(valid and goal)
+    goal = executable and task.is_goal(state)
+    solved = bool(executable and goal)
     return {
-        "valid_plan": valid,
+        "attempted": attempted,
+        "executable_plan": executable,
         "goal_reached": goal,
         "solved": solved,
-        "plan_length": len(result.get("plan", [])) if solved else 0,
+        "plan_length": len(plan) if solved and isinstance(plan, list) else 0,
     }
 
 
@@ -54,21 +57,32 @@ def evaluate_artifact(path: Path) -> tuple[str, str, dict]:
         raise ValueError(f"Unknown experiment {experiment!r}; add its fixed benchmark paths to eval/evaluate_plans.py")
     domain = EXPERIMENT_PATHS[experiment]["domain"]
     test_dir = EXPERIMENT_PATHS[experiment]["test_dir"]
+    problem_names = sorted(path.stem for path in test_dir.glob("*.pddl"))
+    if not problem_names:
+        raise ValueError(f"No PDDL problems found in fixed benchmark directory {test_dir}")
     solved = 0
-    valid = 0
+    attempted = 0
+    executable = 0
+    unsolved = 0
     total_length = 0
+    artifact_results = artifact.get("results", {})
     details = {}
-    for name, result in artifact["results"].items():
-        metrics = validate_result(domain, test_dir / f"{name}.pddl", result)
+    for name in problem_names:
+        metrics = validate_result(domain, test_dir / f"{name}.pddl", artifact_results.get(name, {}))
         details[name] = metrics
         solved += int(metrics["solved"])
-        valid += int(metrics["valid_plan"])
+        attempted += int(metrics["attempted"])
+        executable += int(metrics["executable_plan"])
+        unsolved += int(not metrics["solved"])
         total_length += metrics["plan_length"]
-    n = len(artifact["results"])
+    n = len(problem_names)
     return experiment, artifact["method"], {
         "coverage": solved,
         "coverage_rate": solved / n if n else 0.0,
-        "sound_plan_rate": valid / n if n else 0.0,
+        "artifact_completion_rate": attempted / n if n else 0.0,
+        "executable_plan_rate": executable / n if n else 0.0,
+        "sound_plan_rate": solved / attempted if attempted else 1.0,
+        "unsolved_rate": unsolved / n if n else 0.0,
         "mean_plan_length": total_length / solved if solved else 0.0,
         "num_problems": n,
         "details": details,
@@ -82,11 +96,16 @@ def main() -> None:
     args = parser.parse_args()
 
     experiments = {}
+    seen: set[tuple[str, str]] = set()
     for artifact_path in args.artifacts:
         path = Path(artifact_path)
         if not path.exists():
             raise FileNotFoundError(f"Missing artifact: {path}")
         experiment, method, metrics = evaluate_artifact(path)
+        key = (experiment, method)
+        if key in seen:
+            raise ValueError(f"Duplicate artifact for experiment={experiment!r}, method={method!r}")
+        seen.add(key)
         experiments.setdefault(experiment, {"results": {}})
         experiments[experiment]["results"][method] = {k: v for k, v in metrics.items() if k != "details"}
     reference_path = Path("scoring/reference.json")

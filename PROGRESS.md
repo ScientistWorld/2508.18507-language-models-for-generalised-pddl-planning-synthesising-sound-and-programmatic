@@ -18,6 +18,8 @@ The paper's reported Ferry row is 90/90 for PILM, 59/90 for VLM, and 66/90 for P
 
 These results come from dynamically importing the released LMPLAN generated Ferry programs and independently validating the produced PDDL plans.
 
+The standard evaluator now writes the full metric set declared in `scoring/reference.json`: coverage, completion, executable-plan rate, submitted-plan soundness, unsolved rate, mean plan length, and problem count. Missing artifact entries are scored against the fixed benchmark denominator instead of silently shrinking the benchmark.
+
 ## Remaining
 
 The current reproduction reaches `secondary_claims` on the full official Ferry split because it validates the paper's policy-only, value-only, and policy-plus-value planning modes. Reaching `majority` would require adding more IPC domains. The packaged released generated programs currently cover Ferry only; extending to the other domains would require either additional released program assets or rerunning the paper's LM synthesis process, which used paid/API models.

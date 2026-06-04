@@ -5,21 +5,30 @@
         "official_pilm": {
           "coverage": 90,
           "coverage_rate": 1.0,
+          "artifact_completion_rate": 1.0,
+          "executable_plan_rate": 1.0,
           "sound_plan_rate": 1.0,
+          "unsolved_rate": 0.0,
           "mean_plan_length": 757.5888888888888,
           "num_problems": 90
         },
         "official_vlm": {
           "coverage": 61,
           "coverage_rate": 0.6777777777777778,
+          "artifact_completion_rate": 0.6777777777777778,
+          "executable_plan_rate": 0.6777777777777778,
           "sound_plan_rate": 1.0,
+          "unsolved_rate": 0.32222222222222224,
           "mean_plan_length": 132.44262295081967,
           "num_problems": 90
         },
         "official_pilm_plus_vlm": {
           "coverage": 65,
           "coverage_rate": 0.7222222222222222,
+          "artifact_completion_rate": 0.7222222222222222,
+          "executable_plan_rate": 0.7222222222222222,
           "sound_plan_rate": 1.0,
+          "unsolved_rate": 0.2777777777777778,
           "mean_plan_length": 180.13846153846154,
           "num_problems": 90
         }

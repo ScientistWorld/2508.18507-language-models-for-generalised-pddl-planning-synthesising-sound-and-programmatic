@@ -36,5 +36,9 @@
 - Reproduced the full official 90-instance Ferry split: policy 90/90, value search 61/90, and policy-plus-value search 65/90, all with independently validated sound plans.
 - These Ferry results closely match the paper's reported Ferry row: policy 90/90, value search 59/90, and policy-plus-value search 66/90.
 
+### [2026-06-04 09:05] - secondary_claims
+- Tightened the standard evaluator so `scores.json` includes all reference metrics and penalizes missing artifact entries against the fixed 90-instance Ferry split.
+- Re-ran `bash scripts/evaluate.sh` and `python validate.py --compare`; all checks passed.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.
