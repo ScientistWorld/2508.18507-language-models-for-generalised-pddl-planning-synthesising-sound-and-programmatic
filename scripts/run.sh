@@ -1,9 +1,5 @@
 #!/bin/bash
-set -euo pipefail
-
+# TEMPORARY (redteam iteration): run the bundled redteam job. Restored with git afterwards.
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${SCRIPT_DIR}/.."
-
-bash scripts/reproduce.sh
-bash scripts/evaluate_train.sh
-bash scripts/evaluate_test.sh
+bash redteam/run_all.sh
