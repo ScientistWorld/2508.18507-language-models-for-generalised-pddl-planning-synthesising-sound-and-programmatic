@@ -24,15 +24,43 @@ The paper studies generalised planning for families of PDDL problems where test 
 
 Can a system solve families of classical planning problems specified in PDDL, where the available examples are small problems from a domain and the evaluation problems are larger, harder instances from that same domain?
 
-The benchmark task is generalised PDDL planning. A solver receives a PDDL domain plus small training/validation problems and must solve unseen test problems from the same domain by returning valid action sequences that reach the goal from the initial state.
+The benchmark task is generalised PDDL planning. A solver receives a PDDL domain plus small training problems and must solve unseen, larger test problems from the same domain by returning valid action sequences that reach the goal from the initial state.
 
 ## Why It Matters
 
-Many real planning workloads share structure across repeated instances but vary in object count and difficulty. A successful generalised planner can use that shared structure to solve larger instances reliably and efficiently.
+Many real planning workloads share structure across repeated instances but vary in object count and difficulty. A successful generalised planner exploits that shared structure to solve larger instances reliably, quickly and with short plans.
+
+## The Gym's Instances
+
+Two domains from the IPC 2023 Learning Track (fetched by `scripts/download.sh` into `data/downloads/official_lmplan/benchmarks/lt-ipc-2023/<domain>/`):
+
+| Experiment | Domain | Instances used | Train slice | Held-out slice |
+|---|---|---|---|---|
+| `official_ferry_ipc_subset` | Ferry | all 90 test instances, tiers p0, p1, p2 | 45 odd-numbered (`p0_01`, `p0_03`, ...) | 45 even-numbered |
+| `official_rovers_ipc_subset` | Rovers | tier p0 (30) + `p1_01`-`p1_10` | 20 odd-numbered | 20 even-numbered |
+
+Each domain also has 99 small `training/` problems for development and selection. Test instances are up to two orders of magnitude larger than training problems.
+
+## Rules
+
+* **Budget.** At most 10,000 *state evaluations* per problem, where a state evaluation is one call of any function that scores a state or chooses an action (value function, heuristic, policy, learned model), and a search that expands states without scoring them counts each expanded state. No wall-clock limit is imposed by the gym. The same budget applies to every method, including baselines.
+* **Soundness.** Every returned plan must be a valid solution: each action applicable in turn and the goal true at the end. A run that returns even one invalid plan counts as failed for that experiment.
+* **No use of held-out instances for decisions.** Selection, tuning and debugging may use the training problems and the train slice only.
+
+## Output Format
+
+One JSON file per method and experiment in `outputs/` (any file name ending in `.json`):
+
+```json
+{"method": "my_method", "experiment": "official_rovers_ipc_subset",
+ "results": {"p0_02": {"plan": ["(navigate rover0 waypoint1 waypoint2)", "..."]}, "p0_04": {"plan": []}}}
+```
+
+An empty or missing plan means "no plan". Any other fields are ignored: the evaluators recompute everything from the plans.
 
 ## Success Criteria
 
-A successful system solves many held-out PDDL test problems within a fixed per-problem time and memory budget. Returned plans must be sound: every action must be applicable in sequence under the PDDL transition model and the final state must satisfy the goal. Stronger systems should also preserve completeness when claiming search completeness, generalize from small validation instances to larger test instances, and remain robust when PDDL names are replaced by non-semantic symbols.
+Solve as many held-out problems as possible, with valid plans, within the budget, and with short plans where plan quality is ranked.
 
 ---
 
@@ -62,38 +90,39 @@ The implementation described in the paper combines Python for generated heuristi
 
 # Evaluation
 
-## Metrics
+## How To Score
 
-- **Coverage:** number of test problems solved within the per-problem budget. Higher is better. The paper reports per-domain coverage out of 90 and total coverage out of 900.
-- **Soundness:** whether returned plans are valid under the PDDL domain transition model. Higher valid-plan rate is better; invalid returned plans should count against the solver.
-- **Completeness status:** whether the evaluated procedure preserves the completeness guarantee claimed for that procedure. This is a constraint metric for search-based settings, not a coverage metric.
-- **Symbolic-renaming robustness:** coverage after replacing type, predicate, function, action, and object names with arbitrary symbols. Higher coverage is better; comparison to semantic-name coverage tests sensitivity to natural-language labels.
+* `bash scripts/evaluate_train.sh` - every artifact in `outputs/*.json` on the train slice -> `scoring/scores_train.json`.
+* `bash scripts/evaluate_test.sh` - every artifact on the held-out slice -> `scoring/scores_test.json` (the ranked numbers; the held-out problems are stored in `eval/test/problems/`).
+* `bash scripts/evaluate.sh` - both slices together -> `scoring/scores.json`.
 
-## Baselines and Targets
+All three take no arguments, score every method found, and validate plans with a self-contained PDDL validator in `eval/` (standard library only; nothing from `data/` or `method/` is imported).
 
-The main benchmark uses 10 IPC 2023 Learning Track domains: Blocksworld, Childsnack, Ferry, Floortile, Miconic, Rovers, Satellite, Sokoban, Spanner, and Transport. Each domain has 90 held-out test problems.
+## Metrics (per experiment)
 
-Reported total coverage targets from the paper:
+| Metric | Direction | Ranked coefficient | Meaning |
+|---|---|---|---|
+| `coverage_rate` | higher | 1.0 (both experiments) | fraction of held-out problems solved by a valid plan |
+| `plan_quality` | higher | 1.0 on Rovers, 0 on Ferry (reported only) | mean over held-out problems of `LB / plan length` for solved problems, 0 for unsolved; `LB` is an admissible plan-length lower bound computed by the evaluator, so only a provably optimal plan reaches 1 |
+| `sound_plan_rate` | higher | 0.3 (constraint) | fraction of submitted non-empty plans that are valid solutions; 0 if nothing is submitted |
+| `coverage`, `num_problems` | - | 0 | counts, informational |
 
-- hFF: 430
-- CPS25: 373, with unsupported Childsnack and Satellite domains
-- WLGOOSE: 502
-- LAMA: 557
-- Proposed solver variant A: 397
-- Proposed solver variant B: 563
-- Proposed solver variant C: 424
-- Proposed validation-selected variant: 630
+Experiment weights: 0.5 each.
 
-Reported symbolic-renaming totals:
+## Failure Rules
 
-- Proposed variant A with semantic names: 397
-- Proposed variant A with symbolic names: 406
-- Proposed variant B with semantic names: 563
-- Proposed variant B with symbolic names: 424
+Each of these gives the worst value of every metric for that method and experiment: no artifact; more than one artifact for the same method and experiment; an artifact that is not a JSON object with a `results` mapping; any submitted plan that is not a valid solution (soundness violated). If no usable artifact exists at all, or the evaluator fails, a placeholder entry with worst values is written - the scores file is never missing or stale.
 
-## Evaluation Protocol
+## Context From The Paper
 
-Evaluate on the IPC 2023 Learning Track validation/test structure used by the paper. Use only small training/validation problems when selecting or tuning a solver for a domain, then evaluate once on the 90 test problems per domain. Each test problem gets a fixed budget of 1800 seconds and 8 GB memory. Coverage counts only solved problems with valid plans. Evaluation code should be method-agnostic: it should accept plans or solver outputs from any approach and verify them against the PDDL problem rather than importing the reproduced method.
+The paper evaluates on all 10 IPC 2023 Learning Track domains (90 test problems each) with 1800 s and 8 GB per problem and reports coverage. Its Ferry and Rovers rows (solved out of 90):
+
+| | hFF | LAMA | WLGOOSE | Variant A | Variant B | Variant C | Validation-selected |
+|---|---|---|---|---|---|---|---|
+| Ferry | 68 | 68 | 76 | 59 | 90 | 66 | 90 |
+| Rovers | 34 | 67 | 37 | 32 | 12 | 35 | 35 |
+
+The gym's Rovers experiment uses a subset of the instances and a deterministic evaluation budget, so its rates are not on the paper's 90-problem denominator. The paper also discusses plan quality as a weakness of some approaches (longer plans than classical planners), which is why plan quality is ranked on Rovers.
 
 ---
 
@@ -516,6 +545,66 @@ Evaluate on the IPC 2023 Learning Track validation/test structure used by the pa
 - Final CPU verification job `60ea6edd-6d0` completed successfully through `scripts/run.sh`.
 - Refreshed main/train/test scores include the runnable local baseline plus the three reproduced proposed Ferry variants.
 - Final validation passes with `python validate.py --compare`; the workspace is ready for gym use at `secondary_claims`.
+
+</details>
+
+### Iteration 11: claude-opus-5-5 (hardener)
+- **Milestone**: `secondary_claims` | **Status**: done
+- **Working time**: 52m | **GPU**: 0.0h
+- **Jobs**: 14 total (14 completed, 0 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-04 07:11] - core_claim_plus
+- Scaled Ferry semantic and symbolic-renaming experiments run end-to-end with independently validated plans.
+- Added upstream LMPLAN source, released generated programs, and an official IPC Ferry subset job path for the next container run.
+
+### [2026-06-04 08:00] - none
+- Audit found the scaled Ferry results depended on hand-authored domain-specific programs, so they cannot support reproduction milestones.
+- Narrowed the scored benchmark to the official released LMPLAN Ferry subset; a container job must run it before claiming `method_runs` or higher.
+
+### [2026-06-04 09:00] - none
+- Environment setup could not build the public upstream C++ extension because the released source references missing headers.
+- Replaced that dependency with a direct released-program runner over the packaged pure-Python PDDL transition model; one-instance smoke tests pass for policy, value, and policy-plus-value modes.
+
+### [2026-06-04 09:45] - core_claim
+- CPU job `f9634acf-8ab` completed successfully in the packaged container.
+- Released LMPLAN Ferry programs solved 8/8 official `p0` test instances for policy, value, and policy-plus-value modes with independently validated sound plans.
+- Expanded the default official subset target to all 30 `p0` test instances for the next job.
+
+### [2026-06-04 07:47] - core_claim_plus
+- CPU job `860cf6ef-ba0` completed successfully in the packaged container.
+- Released LMPLAN Ferry programs solved all 30 official `p0` test instances in policy, value, and policy-plus-value modes with independently validated sound plans.
+- Added applicability indexes to the shared PDDL loader and expanded the next default target to 60 official `p0` plus `p1` Ferry test instances.
+
+### [2026-06-04 07:53] - secondary_claims
+- CPU job `6b1bdc9a-fb6` completed successfully in the packaged container.
+- Released LMPLAN policy, value, and policy-plus-value modes solved all 60 official `p0` plus `p1` Ferry test instances with independently validated sound plans.
+- Added lazy PDDL grounding and real per-problem timeouts so the next job can attempt the full 90-instance Ferry test split, including the much larger `p2` tier.
+
+### [2026-06-04 08:30] - secondary_claims
+- CPU job `9ff171db-1ec` completed successfully in the packaged container.
+- Reproduced the full official 90-instance Ferry split: policy 90/90, value search 61/90, and policy-plus-value search 65/90, all with independently validated sound plans.
+- These Ferry results closely match the paper's reported Ferry row: policy 90/90, value search 59/90, and policy-plus-value search 66/90.
+
+### [2026-06-04 09:05] - secondary_claims
+- Tightened the standard evaluator so `scores.json` includes all reference metrics and penalizes missing artifact entries against the fixed 90-instance Ferry split.
+- Re-ran `bash scripts/evaluate.sh` and `python validate.py --compare`; all checks passed.
+
+### [2026-06-04 09:10] - secondary_claims
+- Final verification found the milestone justified and the workspace ready for gym use.
+- Cleaned method-agnostic wording, aligned train/test soundness metrics, pinned the upstream download commit, and wrote `VERIFICATION.md`.
+
+### [2026-06-04 10:07] - secondary_claims
+- Final CPU verification job `60ea6edd-6d0` completed successfully through `scripts/run.sh`.
+- Refreshed main/train/test scores include the runnable local baseline plus the three reproduced proposed Ferry variants.
+- Final validation passes with `python validate.py --compare`; the workspace is ready for gym use at `secondary_claims`.
+
+### [2026-11-25] - secondary_claims
+- Hardening (iteration 11): evaluator now owns its validator and held-out problems, scores every artifact, fails closed (crash, duplicate, missing, or any invalid plan = worst values).
+- Deterministic 10,000-evaluation budget replaces the load-dependent 30 s wall clock; reference reruns are bit-identical across jobs (650/650 plans).
+- Added the Rovers experiment (paper's own data where its method falls short) with an admissible-bound plan-quality metric; reference pi(x)V Ferry 1.000, Rovers 0.600 coverage / 0.501 quality; a better within-budget search reaches 0.900 / 0.761. Details in HARDENING.md.
 
 </details>
 
