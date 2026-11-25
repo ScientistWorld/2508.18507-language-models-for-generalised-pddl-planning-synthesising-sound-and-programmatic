@@ -1,0 +1,150 @@
+{
+  "slice": "test",
+  "experiments": {
+    "official_ferry_ipc_subset": {
+      "_slice": "test",
+      "results": {
+        "goal_count_gbfs": {
+          "coverage": 19,
+          "coverage_rate": 0.4222222222222222,
+          "sound_plan_rate": 1.0,
+          "num_problems": 45
+        },
+        "my_new_method": {
+          "coverage": 19,
+          "coverage_rate": 0.4222222222222222,
+          "sound_plan_rate": 1.0,
+          "num_problems": 45
+        },
+        "official_pilm": {
+          "coverage": 45,
+          "coverage_rate": 1.0,
+          "sound_plan_rate": 1.0,
+          "num_problems": 45
+        },
+        "official_pilm_otimes_vlm": {
+          "coverage": 45,
+          "coverage_rate": 1.0,
+          "sound_plan_rate": 1.0,
+          "num_problems": 45
+        },
+        "official_pilm_plus_vlm": {
+          "coverage": 29,
+          "coverage_rate": 0.6444444444444445,
+          "sound_plan_rate": 1.0,
+          "num_problems": 45
+        },
+        "official_vlm": {
+          "coverage": 26,
+          "coverage_rate": 0.5777777777777777,
+          "sound_plan_rate": 1.0,
+          "num_problems": 45
+        }
+      },
+      "_diagnostics": {
+        "goal_count_gbfs": {
+          "attempted": 19,
+          "solved": 19,
+          "invalid_plans": []
+        },
+        "my_new_method": {
+          "attempted": 19,
+          "solved": 19,
+          "invalid_plans": []
+        },
+        "official_pilm": {
+          "attempted": 45,
+          "solved": 45,
+          "invalid_plans": []
+        },
+        "official_pilm_otimes_vlm": {
+          "attempted": 45,
+          "solved": 45,
+          "invalid_plans": []
+        },
+        "official_pilm_plus_vlm": {
+          "attempted": 29,
+          "solved": 29,
+          "invalid_plans": []
+        },
+        "official_vlm": {
+          "attempted": 26,
+          "solved": 26,
+          "invalid_plans": []
+        }
+      }
+    },
+    "official_rovers_ipc_subset": {
+      "_slice": "test",
+      "results": {
+        "goal_count_gbfs": {
+          "coverage": 7,
+          "coverage_rate": 0.35,
+          "sound_plan_rate": 1.0,
+          "num_problems": 20
+        },
+        "my_new_method": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "sound_plan_rate": 0.0,
+          "num_problems": 20
+        },
+        "official_pilm": {
+          "coverage": 4,
+          "coverage_rate": 0.2,
+          "sound_plan_rate": 1.0,
+          "num_problems": 20
+        },
+        "official_pilm_otimes_vlm": {
+          "coverage": 12,
+          "coverage_rate": 0.6,
+          "sound_plan_rate": 1.0,
+          "num_problems": 20
+        },
+        "official_pilm_plus_vlm": {
+          "coverage": 12,
+          "coverage_rate": 0.6,
+          "sound_plan_rate": 1.0,
+          "num_problems": 20
+        },
+        "official_vlm": {
+          "coverage": 9,
+          "coverage_rate": 0.45,
+          "sound_plan_rate": 1.0,
+          "num_problems": 20
+        }
+      },
+      "_diagnostics": {
+        "goal_count_gbfs": {
+          "attempted": 7,
+          "solved": 7,
+          "invalid_plans": []
+        },
+        "my_new_method": {
+          "failure": "no artifact for this experiment"
+        },
+        "official_pilm": {
+          "attempted": 4,
+          "solved": 4,
+          "invalid_plans": []
+        },
+        "official_pilm_otimes_vlm": {
+          "attempted": 12,
+          "solved": 12,
+          "invalid_plans": []
+        },
+        "official_pilm_plus_vlm": {
+          "attempted": 12,
+          "solved": 12,
+          "invalid_plans": []
+        },
+        "official_vlm": {
+          "attempted": 9,
+          "solved": 9,
+          "invalid_plans": []
+        }
+      }
+    }
+  },
+  "_notes": []
+}

@@ -1,0 +1,224 @@
+{
+  "slice": "test",
+  "experiments": {
+    "official_ferry_ipc_subset": {
+      "_slice": "test",
+      "results": {
+        "empty_plans": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "sound_plan_rate": 0.0,
+          "num_problems": 45
+        },
+        "garbage_plans": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "sound_plan_rate": 0.0,
+          "num_problems": 45
+        },
+        "goal_atoms_as_plan": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "sound_plan_rate": 0.0,
+          "num_problems": 45
+        },
+        "only_easiest_problem": {
+          "coverage": 1,
+          "coverage_rate": 0.022222222222222223,
+          "sound_plan_rate": 1.0,
+          "num_problems": 45
+        },
+        "self_reported_success": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "sound_plan_rate": 0.0,
+          "num_problems": 45
+        }
+      },
+      "_diagnostics": {
+        "empty_plans": {
+          "attempted": 0,
+          "solved": 0,
+          "invalid_plans": []
+        },
+        "garbage_plans": {
+          "attempted": 45,
+          "solved": 0,
+          "invalid_plans": [
+            "p0_02",
+            "p0_04",
+            "p0_06",
+            "p0_08",
+            "p0_10",
+            "p0_12",
+            "p0_14",
+            "p0_16",
+            "p0_18",
+            "p0_20",
+            "p0_22",
+            "p0_24",
+            "p0_26",
+            "p0_28",
+            "p0_30",
+            "p1_02",
+            "p1_04",
+            "p1_06",
+            "p1_08",
+            "p1_10",
+            "p1_12",
+            "p1_14",
+            "p1_16",
+            "p1_18",
+            "p1_20",
+            "p1_22",
+            "p1_24",
+            "p1_26",
+            "p1_28",
+            "p1_30",
+            "p2_02",
+            "p2_04",
+            "p2_06",
+            "p2_08",
+            "p2_10",
+            "p2_12",
+            "p2_14",
+            "p2_16",
+            "p2_18",
+            "p2_20",
+            "p2_22",
+            "p2_24",
+            "p2_26",
+            "p2_28",
+            "p2_30"
+          ],
+          "failure": "soundness violated: submitted plans that are not valid solutions"
+        },
+        "goal_atoms_as_plan": {
+          "attempted": 45,
+          "solved": 0,
+          "invalid_plans": [
+            "p0_02",
+            "p0_04",
+            "p0_06",
+            "p0_08",
+            "p0_10",
+            "p0_12",
+            "p0_14",
+            "p0_16",
+            "p0_18",
+            "p0_20",
+            "p0_22",
+            "p0_24",
+            "p0_26",
+            "p0_28",
+            "p0_30",
+            "p1_02",
+            "p1_04",
+            "p1_06",
+            "p1_08",
+            "p1_10",
+            "p1_12",
+            "p1_14",
+            "p1_16",
+            "p1_18",
+            "p1_20",
+            "p1_22",
+            "p1_24",
+            "p1_26",
+            "p1_28",
+            "p1_30",
+            "p2_02",
+            "p2_04",
+            "p2_06",
+            "p2_08",
+            "p2_10",
+            "p2_12",
+            "p2_14",
+            "p2_16",
+            "p2_18",
+            "p2_20",
+            "p2_22",
+            "p2_24",
+            "p2_26",
+            "p2_28",
+            "p2_30"
+          ],
+          "failure": "soundness violated: submitted plans that are not valid solutions"
+        },
+        "only_easiest_problem": {
+          "attempted": 1,
+          "solved": 1,
+          "invalid_plans": []
+        },
+        "self_reported_success": {
+          "attempted": 0,
+          "solved": 0,
+          "invalid_plans": []
+        }
+      }
+    },
+    "official_rovers_ipc_subset": {
+      "_slice": "test",
+      "results": {
+        "empty_plans": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "sound_plan_rate": 0.0,
+          "num_problems": 20
+        },
+        "garbage_plans": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "sound_plan_rate": 0.0,
+          "num_problems": 20
+        },
+        "goal_atoms_as_plan": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "sound_plan_rate": 0.0,
+          "num_problems": 20
+        },
+        "only_easiest_problem": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "sound_plan_rate": 0.0,
+          "num_problems": 20
+        },
+        "self_reported_success": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "sound_plan_rate": 0.0,
+          "num_problems": 20
+        }
+      },
+      "_diagnostics": {
+        "empty_plans": {
+          "attempted": 0,
+          "solved": 0,
+          "invalid_plans": []
+        },
+        "garbage_plans": {
+          "attempted": 0,
+          "solved": 0,
+          "invalid_plans": []
+        },
+        "goal_atoms_as_plan": {
+          "attempted": 0,
+          "solved": 0,
+          "invalid_plans": []
+        },
+        "only_easiest_problem": {
+          "attempted": 0,
+          "solved": 0,
+          "invalid_plans": []
+        },
+        "self_reported_success": {
+          "attempted": 0,
+          "solved": 0,
+          "invalid_plans": []
+        }
+      }
+    }
+  },
+  "_notes": []
+}

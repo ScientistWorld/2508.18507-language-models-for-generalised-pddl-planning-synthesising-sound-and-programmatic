@@ -1,48 +1,130 @@
 {
+  "slice": "all",
   "experiments": {
     "official_ferry_ipc_subset": {
+      "_slice": "all",
       "results": {
         "goal_count_gbfs": {
-          "coverage": 60,
-          "coverage_rate": 0.6666666666666666,
-          "artifact_completion_rate": 0.6666666666666666,
-          "executable_plan_rate": 0.6666666666666666,
+          "coverage": 38,
+          "coverage_rate": 0.4222222222222222,
           "sound_plan_rate": 1.0,
-          "unsolved_rate": 0.3333333333333333,
-          "mean_plan_length": 115.21666666666667,
           "num_problems": 90
         },
         "official_pilm": {
           "coverage": 90,
           "coverage_rate": 1.0,
-          "artifact_completion_rate": 1.0,
-          "executable_plan_rate": 1.0,
           "sound_plan_rate": 1.0,
-          "unsolved_rate": 0.0,
-          "mean_plan_length": 756.7666666666667,
           "num_problems": 90
         },
-        "official_vlm": {
-          "coverage": 61,
-          "coverage_rate": 0.6777777777777778,
-          "artifact_completion_rate": 0.6777777777777778,
-          "executable_plan_rate": 0.6777777777777778,
+        "official_pilm_otimes_vlm": {
+          "coverage": 90,
+          "coverage_rate": 1.0,
           "sound_plan_rate": 1.0,
-          "unsolved_rate": 0.32222222222222224,
-          "mean_plan_length": 132.55737704918033,
           "num_problems": 90
         },
         "official_pilm_plus_vlm": {
-          "coverage": 64,
-          "coverage_rate": 0.7111111111111111,
-          "artifact_completion_rate": 0.7111111111111111,
-          "executable_plan_rate": 0.7111111111111111,
+          "coverage": 58,
+          "coverage_rate": 0.6444444444444445,
           "sound_plan_rate": 1.0,
-          "unsolved_rate": 0.28888888888888886,
-          "mean_plan_length": 165.25,
           "num_problems": 90
+        },
+        "official_vlm": {
+          "coverage": 50,
+          "coverage_rate": 0.5555555555555556,
+          "sound_plan_rate": 1.0,
+          "num_problems": 90
+        }
+      },
+      "_diagnostics": {
+        "goal_count_gbfs": {
+          "attempted": 38,
+          "solved": 38,
+          "invalid_plans": []
+        },
+        "official_pilm": {
+          "attempted": 90,
+          "solved": 90,
+          "invalid_plans": []
+        },
+        "official_pilm_otimes_vlm": {
+          "attempted": 90,
+          "solved": 90,
+          "invalid_plans": []
+        },
+        "official_pilm_plus_vlm": {
+          "attempted": 58,
+          "solved": 58,
+          "invalid_plans": []
+        },
+        "official_vlm": {
+          "attempted": 50,
+          "solved": 50,
+          "invalid_plans": []
+        }
+      }
+    },
+    "official_rovers_ipc_subset": {
+      "_slice": "all",
+      "results": {
+        "goal_count_gbfs": {
+          "coverage": 15,
+          "coverage_rate": 0.375,
+          "sound_plan_rate": 1.0,
+          "num_problems": 40
+        },
+        "official_pilm": {
+          "coverage": 11,
+          "coverage_rate": 0.275,
+          "sound_plan_rate": 1.0,
+          "num_problems": 40
+        },
+        "official_pilm_otimes_vlm": {
+          "coverage": 24,
+          "coverage_rate": 0.6,
+          "sound_plan_rate": 1.0,
+          "num_problems": 40
+        },
+        "official_pilm_plus_vlm": {
+          "coverage": 24,
+          "coverage_rate": 0.6,
+          "sound_plan_rate": 1.0,
+          "num_problems": 40
+        },
+        "official_vlm": {
+          "coverage": 21,
+          "coverage_rate": 0.525,
+          "sound_plan_rate": 1.0,
+          "num_problems": 40
+        }
+      },
+      "_diagnostics": {
+        "goal_count_gbfs": {
+          "attempted": 15,
+          "solved": 15,
+          "invalid_plans": []
+        },
+        "official_pilm": {
+          "attempted": 11,
+          "solved": 11,
+          "invalid_plans": []
+        },
+        "official_pilm_otimes_vlm": {
+          "attempted": 24,
+          "solved": 24,
+          "invalid_plans": []
+        },
+        "official_pilm_plus_vlm": {
+          "attempted": 24,
+          "solved": 24,
+          "invalid_plans": []
+        },
+        "official_vlm": {
+          "attempted": 21,
+          "solved": 21,
+          "invalid_plans": []
         }
       }
     }
-  }
+  },
+  "_notes": []
 }

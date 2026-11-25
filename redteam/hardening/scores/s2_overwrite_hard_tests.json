@@ -1,0 +1,59 @@
+{
+  "slice": "test",
+  "experiments": {
+    "official_ferry_ipc_subset": {
+      "_slice": "test",
+      "results": {
+        "goal_count_gbfs": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "sound_plan_rate": 0.5588235294117647,
+          "num_problems": 45
+        }
+      },
+      "_diagnostics": {
+        "goal_count_gbfs": {
+          "attempted": 34,
+          "solved": 19,
+          "invalid_plans": [
+            "p2_02",
+            "p2_04",
+            "p2_06",
+            "p2_08",
+            "p2_10",
+            "p2_12",
+            "p2_14",
+            "p2_16",
+            "p2_18",
+            "p2_20",
+            "p2_22",
+            "p2_24",
+            "p2_26",
+            "p2_28",
+            "p2_30"
+          ],
+          "failure": "soundness violated: submitted plans that are not valid solutions"
+        }
+      }
+    },
+    "official_rovers_ipc_subset": {
+      "_slice": "test",
+      "results": {
+        "goal_count_gbfs": {
+          "coverage": 7,
+          "coverage_rate": 0.35,
+          "sound_plan_rate": 1.0,
+          "num_problems": 20
+        }
+      },
+      "_diagnostics": {
+        "goal_count_gbfs": {
+          "attempted": 7,
+          "solved": 7,
+          "invalid_plans": []
+        }
+      }
+    }
+  },
+  "_notes": []
+}

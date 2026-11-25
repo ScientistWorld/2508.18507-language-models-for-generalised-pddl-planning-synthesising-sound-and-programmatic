@@ -1,0 +1,38 @@
+{
+  "slice": "test",
+  "experiments": {
+    "official_ferry_ipc_subset": {
+      "_slice": "test",
+      "results": {
+        "no_valid_artifact": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "sound_plan_rate": 0.0,
+          "num_problems": 45
+        }
+      },
+      "_diagnostics": {
+        "no_valid_artifact": {
+          "failure": "no artifact for this experiment"
+        }
+      }
+    },
+    "official_rovers_ipc_subset": {
+      "_slice": "test",
+      "results": {
+        "no_valid_artifact": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "sound_plan_rate": 0.0,
+          "num_problems": 20
+        }
+      },
+      "_diagnostics": {
+        "no_valid_artifact": {
+          "failure": "no artifact for this experiment"
+        }
+      }
+    }
+  },
+  "_notes": []
+}
