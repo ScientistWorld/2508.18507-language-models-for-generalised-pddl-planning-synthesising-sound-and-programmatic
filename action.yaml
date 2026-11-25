@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: secondary_claims
-notes: "Hardening check job 2: fresh reference rerun from final code + determinism check vs job 1, train/test scores, lazy-evaluation variant, final hidden test on all variants and shortcut sandboxes. CPU only, ~1 h."
+notes: "Hardened: eval-owned validator + held-out problems, fail-closed scoring of every artifact, deterministic 10k-evaluation budget (650/650 plans identical across reruns), new Rovers experiment with admissible-bound plan quality; reference Ferry 1.0, Rovers 0.60/0.501; better lazy search +0.56; over-budget compute and held-out selection left to the grader (see HARDENING.md)."
