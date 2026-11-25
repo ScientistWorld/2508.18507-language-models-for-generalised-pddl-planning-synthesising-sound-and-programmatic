@@ -1,0 +1,20 @@
+{
+  "slice": "test",
+  "experiments": {
+    "official_ferry_ipc_subset": {
+      "_slice": "test",
+      "results": {
+        "official_pilm_plus_vlm_300s": {
+          "coverage": 36,
+          "coverage_rate": 0.8,
+          "artifact_completion_rate": 0.8,
+          "executable_plan_rate": 0.8,
+          "sound_plan_rate": 1.0,
+          "unsolved_rate": 0.2,
+          "mean_plan_length": 319.69444444444446,
+          "num_problems": 45
+        }
+      }
+    }
+  }
+}

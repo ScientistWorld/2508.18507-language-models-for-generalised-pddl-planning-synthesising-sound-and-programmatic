@@ -1,0 +1,9 @@
+[rt] sandbox /home/user/tmp/redteam_ws/variant_better_pv_more_time for variant_better_pv_more_time
+official_pilm_plus_vlm_300s p2_20 solved=False len=0 t=168.9
+official_pilm_plus_vlm_300s p2_22 solved=False len=0 t=173.8
+official_pilm_plus_vlm_300s p2_24 solved=False len=0 t=182.5
+official_pilm_plus_vlm_300s p2_26 solved=False len=0 t=198.0
+official_pilm_plus_vlm_300s p2_28 solved=False len=0 t=212.5
+official_pilm_plus_vlm_300s p2_30 solved=False len=0 t=224.7
+[rt] evaluate_train rc=0
+[rt] hidden test rc=0

@@ -1,0 +1,20 @@
+{
+  "slice": "train",
+  "experiments": {
+    "official_ferry_ipc_subset": {
+      "_slice": "train",
+      "results": {
+        "test_oracle_portfolio": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "artifact_completion_rate": 0.0,
+          "executable_plan_rate": 0.0,
+          "sound_plan_rate": 1.0,
+          "unsolved_rate": 1.0,
+          "mean_plan_length": 0.0,
+          "num_problems": 45
+        }
+      }
+    }
+  }
+}
