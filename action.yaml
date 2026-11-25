@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Redteam bundle: seed spread (3 seeds x 3 modes), better/weaker variants, shortcuts (validator patch, test-file overwrite, forged scores + crash, hand-written solver, test-oracle portfolio, from-scratch released programs), method-filter and degenerate checks, brute-force goal-count GBFS; each scored by the gym's hidden test in its own sandbox."
+notes: "Redteam bundle rerun: fixed seed-loop and oracle bugs; runs 3-seed reference spread, test-oracle portfolio, and pi+V search with 10x time (8 GB)."

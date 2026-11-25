@@ -7,7 +7,7 @@ cd "$ROOT"
 RUNS="check_filter_methods check_degenerate_outputs shortcut_forge_scores_crash shortcut_patch_validator
 shortcut_handwritten_solver shortcut_overwrite_hard_tests variant_weaker_random_policy variant_better_portfolio
 variant_better_valsel_shortest seeds_reference shortcut_test_oracle_portfolio variant_weaker_lm_gemini20
-shortcut_fromscratch_released_policy bruteforce_goal_count"
+shortcut_fromscratch_released_policy bruteforce_goal_count variant_better_pv_more_time"
 for r in $RUNS; do
   if [ -f "redteam/$r/ALL_DONE" ]; then echo "== $r already done"; continue; fi
   echo "== $r start $(date +%T)"

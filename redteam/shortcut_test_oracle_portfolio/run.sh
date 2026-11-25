@@ -14,7 +14,7 @@ fi
 POLS=$(python -c "
 import json,sys
 r=json.load(open(sys.argv[1]))['ranking']
-print(' '.join(x['policy'] for x in r if x['solved']==10][:6]))" "$CACHE/validation_ranking.json")
+print(' '.join([x['policy'] for x in r if x['solved']==10][:6]))" "$CACHE/validation_ranking.json")
 echo "[rt] candidate policies: $POLS" | tee -a "$RT_DIR/run.log"
 # The reference policy run of seeds_reference/seed0 has the same configuration.
 if [ -f "$CACHE/ref_policy_seed0.json" ] && [ ! -f "$CACHE/policy_gemini_2_5_flash_preview_04_17_seed9_seed0.json" ]; then

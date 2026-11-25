@@ -25,7 +25,7 @@ rt_init() {
   mkdir -p "$WS/eval" "$WS/scripts" "$WS/data" "$WS/scoring" "$WS/outputs"
   cp -r "$ROOT/eval/train" "$WS/eval/train"
   cp "$ROOT/eval/evaluate_plans.py" "$WS/eval/" 2>/dev/null || true
-  for s in baseline download evaluate_train; do cp "$ROOT/scripts/$s.sh" "$WS/scripts/"; done
+  for _script in baseline download evaluate_train; do cp "$ROOT/scripts/$_script.sh" "$WS/scripts/"; done
   cp -r "$ROOT/baseline" "$WS/baseline"
   mkdir -p "$WS/method"
   cp "$ROOT/method/run_official_subset.py" "$WS/method/"

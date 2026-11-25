@@ -86,7 +86,12 @@ def main() -> None:
     p.add_argument("--timeout", type=float, default=30.0)
     p.add_argument("--bound", type=int, default=20000)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--mem-gb", type=float, default=0, help="address-space limit (paper: 8 GB)")
     args = p.parse_args()
+    if args.mem_gb:
+        import resource
+        lim = int(args.mem_gb * 1024**3)
+        resource.setrlimit(resource.RLIMIT_AS, (lim, lim))
 
     domain = BENCH / "domain.pddl"
     test_dir = BENCH / "testing"
@@ -123,7 +128,7 @@ def main() -> None:
         try:
             plan = solve(task, args.mode, policy_path, heuristic_path, args.seed, args.bound, args.timeout)
             err = ""
-        except Exception as exc:  # a generated program crashing counts as unsolved
+        except Exception as exc:  # a crash or MemoryError counts as unsolved
             plan, err = None, repr(exc)[:300]
         elapsed = time.monotonic() - start
         payload["results"][name] = {

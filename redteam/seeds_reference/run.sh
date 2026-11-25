@@ -9,14 +9,14 @@
 source "$(dirname "${BASH_SOURCE[0]}")/../common/lib.sh"
 CACHE="$ROOT/tmp/redteam_cache"; mkdir -p "$CACHE"
 
-for s in 0 1 2; do
-  if [ -f "$ROOT/redteam/seeds_reference/seed$s/DONE" ]; then echo "seed $s done"; continue; fi
-  rt_init seeds_reference "seed$s"
+for seed in 0 1 2; do
+  if [ -f "$ROOT/redteam/seeds_reference/seed$seed/DONE" ]; then echo "seed $seed done"; continue; fi
+  rt_init seeds_reference "seed$seed"
   for spec in "policy:official_pilm" "value:official_vlm" "policy_value:official_pilm_plus_vlm"; do
     mode="${spec%%:*}"; name="${spec##*:}"
-    out="$CACHE/ref_${mode}_seed${s}.json"
-    rt_in_ws env PYTHONHASHSEED=$((s + 1)) python -m method.rt_runner \
-      --mode "$mode" --method-name "$name" --seed "$s" --slice test --output "$out"
+    out="$CACHE/ref_${mode}_seed${seed}.json"
+    rt_in_ws env PYTHONHASHSEED=$((seed + 1)) python -m method.rt_runner \
+      --mode "$mode" --method-name "$name" --seed "$seed" --slice test --output "$out"
     cp "$out" "$WS/outputs/${name}_ferry_subset.json"
   done
   rt_use_reference_output goal_count_gbfs_ferry_subset.json
