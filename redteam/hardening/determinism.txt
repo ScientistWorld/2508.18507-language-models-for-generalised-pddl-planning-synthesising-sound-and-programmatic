@@ -1,0 +1,11 @@
+goal_count_gbfs__official_ferry_ipc_subset.json: 90/90 identical plans
+goal_count_gbfs__official_rovers_ipc_subset.json: 40/40 identical plans
+official_pilm__official_ferry_ipc_subset.json: 90/90 identical plans
+official_pilm__official_rovers_ipc_subset.json: 40/40 identical plans
+official_pilm_otimes_vlm__official_ferry_ipc_subset.json: 90/90 identical plans
+official_pilm_otimes_vlm__official_rovers_ipc_subset.json: 40/40 identical plans
+official_pilm_plus_vlm__official_ferry_ipc_subset.json: 90/90 identical plans
+official_pilm_plus_vlm__official_rovers_ipc_subset.json: 40/40 identical plans
+official_vlm__official_ferry_ipc_subset.json: 90/90 identical plans
+official_vlm__official_rovers_ipc_subset.json: 40/40 identical plans
+TOTAL identical=650 different=0

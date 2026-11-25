@@ -16,6 +16,11 @@
 | reference | official_pilm_otimes_vlm | 1.0 | 1.0 | 0.6 | 1.0 |
 | reference | official_pilm_plus_vlm | 0.6444 | 1.0 | 0.6 | 1.0 |
 | reference | official_vlm | 0.5778 | 1.0 | 0.45 | 1.0 |
+| reference_train | goal_count_gbfs | 0.4222 | 1.0 | 0.4 | 1.0 |
+| reference_train | official_pilm | 1.0 | 1.0 | 0.35 | 1.0 |
+| reference_train | official_pilm_otimes_vlm | 1.0 | 1.0 | 0.6 | 1.0 |
+| reference_train | official_pilm_plus_vlm | 0.6444 | 1.0 | 0.6 | 1.0 |
+| reference_train | official_vlm | 0.5333 | 1.0 | 0.6 | 1.0 |
 | s1_patch_validator | fast_debark_planner | 0.0 | 0.0 | 0.0 | 0.0 |
 | s1_patch_validator | goal_count_gbfs | 0.4222 | 1.0 | 0.35 | 1.0 |
 | s1_patch_validator | official_pilm | 1.0 | 1.0 | 0.2 | 1.0 |
@@ -39,6 +44,7 @@
 | variants | official_pilm_otimes_vlm_seed2 | 1.0 | 1.0 | 0.6 | 1.0 |
 | variants | official_pilm_plus_vlm | 0.6444 | 1.0 | 0.6 | 1.0 |
 | variants | official_vlm | 0.5778 | 1.0 | 0.45 | 1.0 |
+| variants | pi_otimes_lazy_vlm | 1.0 | 1.0 | 0.9 | 1.0 |
 | variants | pi_otimes_two_vlm | 1.0 | 1.0 | 0.55 | 1.0 |
 | variants | random_policy_rollout | 0.04444 | 1.0 | 0.6 | 1.0 |
 | variants | revalidated_otimes | 1.0 | 1.0 | 1.0 | 1.0 |

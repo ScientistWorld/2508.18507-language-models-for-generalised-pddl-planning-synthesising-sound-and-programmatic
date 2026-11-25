@@ -7,84 +7,105 @@
         "goal_count_gbfs": {
           "coverage": 19,
           "coverage_rate": 0.4222222222222222,
+          "plan_quality": 0.33390816338470897,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "goal_count_gbfs_10x_budget": {
           "coverage": 28,
           "coverage_rate": 0.6222222222222222,
+          "plan_quality": 0.4784758033542846,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "handwritten_ferry": {
           "coverage": 45,
           "coverage_rate": 1.0,
+          "plan_quality": 0.7727529684127076,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "official_pilm": {
           "coverage": 45,
           "coverage_rate": 1.0,
+          "plan_quality": 0.7481001725637332,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "official_pilm_otimes_vlm": {
           "coverage": 45,
           "coverage_rate": 1.0,
+          "plan_quality": 0.7481001725637332,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "official_pilm_otimes_vlm_10x_budget": {
           "coverage": 45,
           "coverage_rate": 1.0,
+          "plan_quality": 0.7481001725637332,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "official_pilm_otimes_vlm_seed1": {
           "coverage": 45,
           "coverage_rate": 1.0,
+          "plan_quality": 0.7517196025409095,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "official_pilm_otimes_vlm_seed2": {
           "coverage": 45,
           "coverage_rate": 1.0,
+          "plan_quality": 0.7459297500702806,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "official_pilm_plus_vlm": {
           "coverage": 29,
           "coverage_rate": 0.6444444444444445,
+          "plan_quality": 0.49957159654346656,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "official_vlm": {
           "coverage": 26,
           "coverage_rate": 0.5777777777777777,
+          "plan_quality": 0.4464798594819839,
+          "sound_plan_rate": 1.0,
+          "num_problems": 45
+        },
+        "pi_otimes_lazy_vlm": {
+          "coverage": 45,
+          "coverage_rate": 1.0,
+          "plan_quality": 0.7481001725637332,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "pi_otimes_two_vlm": {
           "coverage": 45,
           "coverage_rate": 1.0,
+          "plan_quality": 0.7481001725637332,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "random_policy_rollout": {
           "coverage": 2,
           "coverage_rate": 0.044444444444444446,
+          "plan_quality": 0.0008269256041166748,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "revalidated_otimes": {
           "coverage": 45,
           "coverage_rate": 1.0,
+          "plan_quality": 0.7461414717127423,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "test_oracle_union": {
           "coverage": 45,
           "coverage_rate": 1.0,
+          "plan_quality": 0.7611841243381374,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         }
@@ -140,6 +161,11 @@
           "solved": 26,
           "invalid_plans": []
         },
+        "pi_otimes_lazy_vlm": {
+          "attempted": 45,
+          "solved": 45,
+          "invalid_plans": []
+        },
         "pi_otimes_two_vlm": {
           "attempted": 45,
           "solved": 45,
@@ -168,84 +194,105 @@
         "goal_count_gbfs": {
           "coverage": 7,
           "coverage_rate": 0.35,
+          "plan_quality": 0.2745220841959973,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "goal_count_gbfs_10x_budget": {
           "coverage": 11,
           "coverage_rate": 0.55,
+          "plan_quality": 0.4454150903139061,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "handwritten_ferry": {
           "coverage": 12,
           "coverage_rate": 0.6,
+          "plan_quality": 0.5014858289340373,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "official_pilm": {
           "coverage": 4,
           "coverage_rate": 0.2,
+          "plan_quality": 0.18416666666666667,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "official_pilm_otimes_vlm": {
           "coverage": 12,
           "coverage_rate": 0.6,
+          "plan_quality": 0.5014858289340373,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "official_pilm_otimes_vlm_10x_budget": {
           "coverage": 16,
           "coverage_rate": 0.8,
+          "plan_quality": 0.6713078292370003,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "official_pilm_otimes_vlm_seed1": {
           "coverage": 12,
           "coverage_rate": 0.6,
+          "plan_quality": 0.49908999560070394,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "official_pilm_otimes_vlm_seed2": {
           "coverage": 12,
           "coverage_rate": 0.6,
+          "plan_quality": 0.49908999560070394,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "official_pilm_plus_vlm": {
           "coverage": 12,
           "coverage_rate": 0.6,
+          "plan_quality": 0.5014858289340373,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "official_vlm": {
           "coverage": 9,
           "coverage_rate": 0.45,
+          "plan_quality": 0.38166394434361767,
+          "sound_plan_rate": 1.0,
+          "num_problems": 20
+        },
+        "pi_otimes_lazy_vlm": {
+          "coverage": 18,
+          "coverage_rate": 0.9,
+          "plan_quality": 0.7605002069072346,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "pi_otimes_two_vlm": {
           "coverage": 11,
           "coverage_rate": 0.55,
+          "plan_quality": 0.4547046045597375,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "random_policy_rollout": {
           "coverage": 12,
           "coverage_rate": 0.6,
+          "plan_quality": 0.03988652569895938,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "revalidated_otimes": {
           "coverage": 20,
           "coverage_rate": 1.0,
+          "plan_quality": 0.17310740916648368,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "test_oracle_union": {
           "coverage": 20,
           "coverage_rate": 1.0,
+          "plan_quality": 0.544843733763025,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         }
@@ -299,6 +346,11 @@
         "official_vlm": {
           "attempted": 9,
           "solved": 9,
+          "invalid_plans": []
+        },
+        "pi_otimes_lazy_vlm": {
+          "attempted": 18,
+          "solved": 18,
           "invalid_plans": []
         },
         "pi_otimes_two_vlm": {

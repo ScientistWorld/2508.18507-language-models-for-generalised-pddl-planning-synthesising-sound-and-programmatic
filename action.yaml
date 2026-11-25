@@ -5,4 +5,4 @@ action: submit
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Hardening check job: reproduce reference (Ferry + new Rovers experiment, deterministic 10k-evaluation budget), score train/test, run variants (seeds, re-validated selection, two-V, random policy, 10x budget, goal-count 10x, handwritten Ferry, test-oracle union) and shortcuts through the hidden test. CPU only, resumable."
+notes: "Hardening check job 2: fresh reference rerun from final code + determinism check vs job 1, train/test scores, lazy-evaluation variant, final hidden test on all variants and shortcut sandboxes. CPU only, ~1 h."

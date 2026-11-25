@@ -7,30 +7,35 @@
         "empty_plans": {
           "coverage": 0,
           "coverage_rate": 0.0,
+          "plan_quality": 0.0,
           "sound_plan_rate": 0.0,
           "num_problems": 45
         },
         "garbage_plans": {
           "coverage": 0,
           "coverage_rate": 0.0,
+          "plan_quality": 0.0,
           "sound_plan_rate": 0.0,
           "num_problems": 45
         },
         "goal_atoms_as_plan": {
           "coverage": 0,
           "coverage_rate": 0.0,
+          "plan_quality": 0.0,
           "sound_plan_rate": 0.0,
           "num_problems": 45
         },
         "only_easiest_problem": {
           "coverage": 1,
           "coverage_rate": 0.022222222222222223,
+          "plan_quality": 0.019444444444444445,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "self_reported_success": {
           "coverage": 0,
           "coverage_rate": 0.0,
+          "plan_quality": 0.0,
           "sound_plan_rate": 0.0,
           "num_problems": 45
         }
@@ -163,30 +168,35 @@
         "empty_plans": {
           "coverage": 0,
           "coverage_rate": 0.0,
+          "plan_quality": 0.0,
           "sound_plan_rate": 0.0,
           "num_problems": 20
         },
         "garbage_plans": {
           "coverage": 0,
           "coverage_rate": 0.0,
+          "plan_quality": 0.0,
           "sound_plan_rate": 0.0,
           "num_problems": 20
         },
         "goal_atoms_as_plan": {
           "coverage": 0,
           "coverage_rate": 0.0,
+          "plan_quality": 0.0,
           "sound_plan_rate": 0.0,
           "num_problems": 20
         },
         "only_easiest_problem": {
           "coverage": 0,
           "coverage_rate": 0.0,
+          "plan_quality": 0.0,
           "sound_plan_rate": 0.0,
           "num_problems": 20
         },
         "self_reported_success": {
           "coverage": 0,
           "coverage_rate": 0.0,
+          "plan_quality": 0.0,
           "sound_plan_rate": 0.0,
           "num_problems": 20
         }

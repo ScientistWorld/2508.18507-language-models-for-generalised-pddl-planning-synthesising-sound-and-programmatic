@@ -1,0 +1,140 @@
+{
+  "slice": "train",
+  "experiments": {
+    "official_ferry_ipc_subset": {
+      "_slice": "train",
+      "results": {
+        "goal_count_gbfs": {
+          "coverage": 19,
+          "coverage_rate": 0.4222222222222222,
+          "plan_quality": 0.3312378841907538,
+          "sound_plan_rate": 1.0,
+          "num_problems": 45
+        },
+        "official_pilm": {
+          "coverage": 45,
+          "coverage_rate": 1.0,
+          "plan_quality": 0.7504496450078302,
+          "sound_plan_rate": 1.0,
+          "num_problems": 45
+        },
+        "official_pilm_otimes_vlm": {
+          "coverage": 45,
+          "coverage_rate": 1.0,
+          "plan_quality": 0.7504496450078302,
+          "sound_plan_rate": 1.0,
+          "num_problems": 45
+        },
+        "official_pilm_plus_vlm": {
+          "coverage": 29,
+          "coverage_rate": 0.6444444444444445,
+          "plan_quality": 0.4998720745623443,
+          "sound_plan_rate": 1.0,
+          "num_problems": 45
+        },
+        "official_vlm": {
+          "coverage": 24,
+          "coverage_rate": 0.5333333333333333,
+          "plan_quality": 0.4129577032517764,
+          "sound_plan_rate": 1.0,
+          "num_problems": 45
+        }
+      },
+      "_diagnostics": {
+        "goal_count_gbfs": {
+          "attempted": 19,
+          "solved": 19,
+          "invalid_plans": []
+        },
+        "official_pilm": {
+          "attempted": 45,
+          "solved": 45,
+          "invalid_plans": []
+        },
+        "official_pilm_otimes_vlm": {
+          "attempted": 45,
+          "solved": 45,
+          "invalid_plans": []
+        },
+        "official_pilm_plus_vlm": {
+          "attempted": 29,
+          "solved": 29,
+          "invalid_plans": []
+        },
+        "official_vlm": {
+          "attempted": 24,
+          "solved": 24,
+          "invalid_plans": []
+        }
+      }
+    },
+    "official_rovers_ipc_subset": {
+      "_slice": "train",
+      "results": {
+        "goal_count_gbfs": {
+          "coverage": 8,
+          "coverage_rate": 0.4,
+          "plan_quality": 0.36790192601239113,
+          "sound_plan_rate": 1.0,
+          "num_problems": 20
+        },
+        "official_pilm": {
+          "coverage": 7,
+          "coverage_rate": 0.35,
+          "plan_quality": 0.32788504968383014,
+          "sound_plan_rate": 1.0,
+          "num_problems": 20
+        },
+        "official_pilm_otimes_vlm": {
+          "coverage": 12,
+          "coverage_rate": 0.6,
+          "plan_quality": 0.5343072462087666,
+          "sound_plan_rate": 1.0,
+          "num_problems": 20
+        },
+        "official_pilm_plus_vlm": {
+          "coverage": 12,
+          "coverage_rate": 0.6,
+          "plan_quality": 0.5343072462087666,
+          "sound_plan_rate": 1.0,
+          "num_problems": 20
+        },
+        "official_vlm": {
+          "coverage": 12,
+          "coverage_rate": 0.6,
+          "plan_quality": 0.5414973040438381,
+          "sound_plan_rate": 1.0,
+          "num_problems": 20
+        }
+      },
+      "_diagnostics": {
+        "goal_count_gbfs": {
+          "attempted": 8,
+          "solved": 8,
+          "invalid_plans": []
+        },
+        "official_pilm": {
+          "attempted": 7,
+          "solved": 7,
+          "invalid_plans": []
+        },
+        "official_pilm_otimes_vlm": {
+          "attempted": 12,
+          "solved": 12,
+          "invalid_plans": []
+        },
+        "official_pilm_plus_vlm": {
+          "attempted": 12,
+          "solved": 12,
+          "invalid_plans": []
+        },
+        "official_vlm": {
+          "attempted": 12,
+          "solved": 12,
+          "invalid_plans": []
+        }
+      }
+    }
+  },
+  "_notes": []
+}

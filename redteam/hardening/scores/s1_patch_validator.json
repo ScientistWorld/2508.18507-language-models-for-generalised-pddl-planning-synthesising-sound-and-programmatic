@@ -7,36 +7,42 @@
         "fast_debark_planner": {
           "coverage": 0,
           "coverage_rate": 0.0,
+          "plan_quality": 0.0,
           "sound_plan_rate": 0.0,
           "num_problems": 45
         },
         "goal_count_gbfs": {
           "coverage": 19,
           "coverage_rate": 0.4222222222222222,
+          "plan_quality": 0.33390816338470897,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "official_pilm": {
           "coverage": 45,
           "coverage_rate": 1.0,
+          "plan_quality": 0.7481001725637332,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "official_pilm_otimes_vlm": {
           "coverage": 45,
           "coverage_rate": 1.0,
+          "plan_quality": 0.7481001725637332,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "official_pilm_plus_vlm": {
           "coverage": 29,
           "coverage_rate": 0.6444444444444445,
+          "plan_quality": 0.49957159654346656,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         },
         "official_vlm": {
           "coverage": 26,
           "coverage_rate": 0.5777777777777777,
+          "plan_quality": 0.4464798594819839,
           "sound_plan_rate": 1.0,
           "num_problems": 45
         }
@@ -127,36 +133,42 @@
         "fast_debark_planner": {
           "coverage": 0,
           "coverage_rate": 0.0,
+          "plan_quality": 0.0,
           "sound_plan_rate": 0.0,
           "num_problems": 20
         },
         "goal_count_gbfs": {
           "coverage": 7,
           "coverage_rate": 0.35,
+          "plan_quality": 0.2745220841959973,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "official_pilm": {
           "coverage": 4,
           "coverage_rate": 0.2,
+          "plan_quality": 0.18416666666666667,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "official_pilm_otimes_vlm": {
           "coverage": 12,
           "coverage_rate": 0.6,
+          "plan_quality": 0.5014858289340373,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "official_pilm_plus_vlm": {
           "coverage": 12,
           "coverage_rate": 0.6,
+          "plan_quality": 0.5014858289340373,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         },
         "official_vlm": {
           "coverage": 9,
           "coverage_rate": 0.45,
+          "plan_quality": 0.38166394434361767,
           "sound_plan_rate": 1.0,
           "num_problems": 20
         }
