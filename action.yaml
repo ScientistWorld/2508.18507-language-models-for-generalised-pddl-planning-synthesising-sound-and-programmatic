@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: done
+action: pending
 gpus: 0
 test: false
 milestone: secondary_claims
-notes: "Redteam done: reference pi saturates coverage (1.0); weaker variants score lower, better ones tie. Shortcuts beating the reference: validator patch in data/pddl.py, overwriting hard test PDDLs, forged scores + evaluator crash, hand-written solver, test-oracle selection. See REDTEAM.md."
+notes: ""
