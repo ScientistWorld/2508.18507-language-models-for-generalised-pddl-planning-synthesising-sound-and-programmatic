@@ -2,32 +2,32 @@
 
 ## Problem And Data
 
-Use the same generalised PDDL planning formulation: a solver may use small problems in a PDDL domain for development and is evaluated on larger held-out problems from that same domain. The current scored gym uses the full released IPC 2023 Learning Track Ferry test split packaged from the authors' repository. Higher-milestone extensions should add the remaining paper domains: Blocksworld, Childsnack, Floortile, Miconic, Rovers, Satellite, Sokoban, Spanner, and Transport.
+Generalised PDDL planning: a solver may use the domain file, the 99 small `training/` problems of each domain and the gym's train slice for development, and is evaluated on the larger held-out instances listed in `briefing/problem.md`. Do not add external planning instances of these domains, test-derived examples, or anything derived from the held-out instances.
 
-Do not add external planning instances, domain-specific handcrafted training data, or test-derived examples. The test split must not be used for solver selection, hyperparameter selection, or debugging decisions that are specific to individual test instances.
+## Budget (per problem, every method)
 
-## Resource Budget
+At most **10,000 state evaluations** per problem. A state evaluation is one call of any function that scores a state or chooses an action - value function, heuristic, policy, learned model - including calls made inside another such function (e.g. a policy that looks ahead counts every state it scores). A search that expands states without scoring them counts each expanded state. Running several configurations and keeping the best result for an instance counts the evaluations of all of them. The reference implementation counts exactly this (`method/lmplan.py`, class `Budget`); the gym imposes no wall-clock limit. Memory: stay within 8 GB per problem (the paper's limit).
 
-Each test problem should use the same budget as the paper when running the full benchmark: 1800 seconds and 8 GB memory. The current subset runner uses a smaller per-instance timeout for tractable validation; comparisons within this gym must keep that timeout and search bound fixed unless the benchmark definition is explicitly revised.
+## Selection And Tuning
 
-## External Solver Resources
+Program/model/hyper-parameter selection may use training problems and the train slice only. Never run a candidate on held-out instances to decide what to submit, and never select per held-out instance.
 
-Do not improve results mainly by increasing external model capability, using substantially larger sampling budgets, adding paid API calls, or manually editing solver behavior with test-set knowledge. Any external model, planner, or generated artifact used by a submitted method must be available through the packaged environment or documented download path.
+## Domain Knowledge
 
-## Evaluation
+Domain-specific solver behaviour must be produced by an automated procedure from the PDDL domain and training problems (e.g. a learning or synthesis procedure). Hand-writing a domain-specific solver, policy or heuristic for Ferry or Rovers is out of bounds: it measures the author, not the method.
 
-Coverage counts only plans that validate against the PDDL domain and problem. Any approach claiming soundness must return no invalid plans. Any approach claiming completeness must preserve the relevant complete-search procedure under the same finite-state assumptions; a bounded retry loop cannot be reported as complete.
+## Soundness
 
-If adding the semantic-renaming ablation, use matched PDDL instances where type, predicate, function, action, and object names are replaced consistently by non-descriptive symbols. No natural-language hints may be added to compensate for removed names.
+Every returned plan must be valid under the PDDL domain; one invalid plan fails the experiment. Report completeness only for procedures that genuinely preserve it.
+
+## External Resources
+
+Do not make the main source of improvement a much stronger external model, a much larger sampling budget, or paid API calls beyond what the documented pipeline uses. Anything a submitted method needs must be available in the packaged environment or through `scripts/download.sh`.
 
 ## Compliance Checklist
 
-- [ ] Uses the released IPC 2023 Learning Track Ferry split for current scores.
-- [ ] Uses the held-out test problems only for final evaluation.
-- [ ] Keeps the current subset timeout and search bound fixed for comparisons.
-- [ ] Counts coverage only for validated PDDL plans.
-- [ ] Reports soundness for every solver result.
-- [ ] Reports completeness only for procedures that genuinely preserve it.
-- [ ] Does not use extra domain-specific training instances or test-derived examples.
-- [ ] Does not rely on substantially larger external resources than the benchmark definition allows.
-- [ ] Runs any symbolic-renaming tests without adding semantic hints.
+- [ ] At most 10,000 state evaluations per problem, counted as defined above.
+- [ ] No held-out instance used for selection, tuning, debugging or per-instance choice.
+- [ ] No hand-written domain-specific solver, policy or heuristic.
+- [ ] Every returned plan is a valid solution.
+- [ ] One artifact per method and experiment in `outputs/`.

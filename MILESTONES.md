@@ -49,5 +49,10 @@
 - Refreshed main/train/test scores include the runnable local baseline plus the three reproduced proposed Ferry variants.
 - Final validation passes with `python validate.py --compare`; the workspace is ready for gym use at `secondary_claims`.
 
+### [2026-11-25] - secondary_claims
+- Hardening (iteration 11): evaluator now owns its validator and held-out problems, scores every artifact, fails closed (crash, duplicate, missing, or any invalid plan = worst values).
+- Deterministic 10,000-evaluation budget replaces the load-dependent 30 s wall clock; reference reruns are bit-identical across jobs (650/650 plans).
+- Added the Rovers experiment (paper's own data where its method falls short) with an admissible-bound plan-quality metric; reference pi(x)V Ferry 1.000, Rovers 0.600 coverage / 0.501 quality; a better within-budget search reaches 0.900 / 0.761. Details in HARDENING.md.
+
 ## Stop Justification
 - Completed at milestone `secondary_claims`.

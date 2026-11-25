@@ -1,5 +1,8 @@
 # Progress
 
+> **Current state (iteration 11, hardening):** see `HARDENING.md`. Two scored experiments (IPC 2023 LT Ferry and Rovers), deterministic 10,000-state-evaluation budget, evaluator-owned validator and held-out problems, plan quality ranked on Rovers. Reproduce with `bash scripts/run.sh`. The sections below describe earlier iterations and are kept for history.
+
+
 ## What Works
 
 The workspace includes the upstream LMPLAN source tree for reference, released generated Ferry policy/value programs from the paper repository, a runner for a small official IPC 2023 Ferry test subset, and independent PDDL plan validation for emitted artifacts. The scored runner dynamically imports the authors' released generated programs and executes LMPLAN's policy rollout, value-guided GBFS, and policy-plus-value preferred search modes over a pure-Python STRIPS transition model.

@@ -1,3 +1,5 @@
+> Superseded: the gym was redesigned during hardening (iteration 11); see `HARDENING.md`. This report describes the earlier Ferry-only state.
+
 # Verification Report
 
 ## Initial Assessment

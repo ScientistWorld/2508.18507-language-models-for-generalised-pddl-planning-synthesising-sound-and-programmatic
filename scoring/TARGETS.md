@@ -1,15 +1,17 @@
 # Evaluation Targets
 
-## Primary: official_ferry_ipc_subset
-Runs a planning system on the official IPC 2023 Ferry test split, with smaller subsets allowed for intermediate development, using sound PDDL transitions.
-- **Metric**: `coverage_rate` (higher is better)
-- **Constraint metric**: `sound_plan_rate` (higher is better)
-- **Omission metrics**: `artifact_completion_rate` and `unsolved_rate` distinguish genuine failures from selective omission.
-- **Executability metric**: `executable_plan_rate` checks that submitted action sequences can be replayed in the PDDL transition model.
-- **Reference comparison**: a simple runnable reference solver is packaged, and the paper-reported LAMA coverage is retained in `reference.json` for context.
-- **How to run**: `bash scripts/reproduce.sh` or `bash scripts/evaluate.sh <artifact.json>`
+Ranked numbers come from `bash scripts/evaluate_test.sh` (held-out slice, `scoring/scores_test.json`); `bash scripts/evaluate_train.sh` gives the same metrics on the train slice.
 
-## Secondary: official_ferry_ipc_subset
-Tracks plan quality among solved official-subset problems.
-- **Metric**: `mean_plan_length` (lower is better)
-- **How to run**: `bash scripts/evaluate.sh <artifact.json>`
+## official_ferry_ipc_subset (weight 0.5)
+- **Benefit**: `coverage_rate` (higher is better, coefficient 1.0) on 45 held-out Ferry instances (tiers p0-p2).
+- **Constraint**: `sound_plan_rate` (higher is better, coefficient 0.3); any invalid submitted plan zeroes the experiment.
+- **Reported only**: `plan_quality` (coefficient 0), `coverage`, `num_problems`.
+- **Reference (gym, held-out)**: validation-selected configuration 1.000 coverage; domain-independent goal-count baseline 0.422.
+
+## official_rovers_ipc_subset (weight 0.5)
+- **Benefit**: `coverage_rate` (coefficient 1.0) and `plan_quality` (coefficient 1.0) on 20 held-out Rovers instances (p0 and p1_02-p1_10).
+- **Constraint**: `sound_plan_rate` (coefficient 0.3); any invalid submitted plan zeroes the experiment.
+- **Reference (gym, held-out)**: validation-selected configuration 0.600 coverage / 0.501 plan quality; goal-count baseline 0.350 / 0.275.
+
+## Paper context
+Paper-reported coverage (out of 90, whole domain, 1800 s) is kept in `scoring/reference.json` (`results` as rates, raw counts under `_paper_results`); the Rovers rates are on a different denominator than the gym's subset.
