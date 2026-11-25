@@ -92,6 +92,6 @@ Why plan quality is ranked on Rovers: with coverage alone, the random-action rol
 ## 6. Other notes
 
 - **Weights:** two experiments at 0.5 each, equal weight per domain as in the paper. Rovers `plan_quality` coefficient 1.0, for the reason in §1. `sound_plan_rate` 0.3: any violation also zeroes the experiment.
-- **`reference.json`:** the paper's Table 2 numbers are unchanged (as rates in `results`, raw counts under `_paper_results`). The Rovers rates are on the paper's 90-problem denominator; this is noted in the file.
+- **`reference.json`:** the paper's Table 2 numbers are unchanged. Ferry keeps them as rates in `results` (same instances, so comparable). The Rovers paper numbers (counts and rates out of 90) are kept under `_paper_results`, because the gym's Rovers subset is not on that scale. Its `results` hold the gym's own deterministic reference measurements on the 40 Rovers instances, labelled as measurements in `notes`; `validate.py` requires every scored method there. The setup was not changed to match any paper number.
 - **Removed:** the unused scaled-Ferry data (`data/ferry*`, `data/generate_ferry.py`), the old runner `method/run_official_subset.py`, and the old evaluator filter.
 - **Fresh clone:** `scripts/download.sh` fetches the pinned upstream commit, the benchmarks and the Ferry/Rovers programs. `scripts/run.sh` reproduces the reference end to end (about 40 min on one CPU).

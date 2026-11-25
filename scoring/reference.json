@@ -86,7 +86,7 @@
     },
     "official_rovers_ipc_subset": {
       "description": "IPC 2023 Learning Track Rovers, the domain where the paper's policy falls short: tier p0 (30 instances) plus p1_01-p1_10; held-out slice = 20 even-numbered instances stored in eval/test/problems/rovers, train slice = 20 odd-numbered instances.",
-      "notes": "Scaled: the paper evaluates all 90 Rovers test instances (p0-p2) at 1800 s / 8 GB; the gym uses p0 + p1_01-p1_10 (the larger p1/p2 instances are out of reach for the pure-Python engine) with a deterministic budget of 10,000 state evaluations per problem. The paper's Table 2 Rovers rates below are therefore context on a different denominator (whole domain, 90 problems), not targets; raw counts are kept in _paper_results. plan_quality is ranked here because the paper names plan quality as the weakness of LM policies (Limitations, Figure 3, Rovers) and because random-walk-like rollouts reach the goal on small Rovers instances only with very long plans.",
+      "notes": "Scaled: the paper evaluates all 90 Rovers test instances (p0-p2) at 1800 s / 8 GB; the gym uses p0 + p1_01-p1_10 (the larger p1/p2 instances are out of reach for the pure-Python engine) with a deterministic budget of 10,000 state evaluations per problem. The paper's Table 2 Rovers numbers are therefore NOT on the gym's scale and are kept unchanged under _paper_results (counts out of 90 and the corresponding rates). The entries under results are the gym's own reference run of the paper's released programs (and the gym's goal-count baseline) on all 40 instances of this experiment (scripts/run.sh, deterministic), recorded so that score files can be checked against them; they are measurements, not paper-reported values. plan_quality is ranked here because the paper names plan quality as the weakness of LM policies (Limitations, Figure 3, Rovers) and because random-walk-like rollouts reach the goal on small Rovers instances only with very long plans.",
       "weight": 0.5,
       "primary_metric": "coverage_rate",
       "metrics": {
@@ -117,39 +117,34 @@
         }
       },
       "results": {
-        "hff": {
-          "type": "baseline",
-          "coverage_rate": 0.3778
-        },
-        "lama": {
-          "type": "baseline",
-          "coverage_rate": 0.7444
-        },
-        "wlgoose": {
-          "type": "baseline",
-          "coverage_rate": 0.4111
-        },
         "goal_count_gbfs": {
-          "type": "baseline"
+          "type": "baseline",
+          "coverage_rate": 0.375,
+          "plan_quality": 0.3212,
+          "sound_plan_rate": 1.0
         },
         "official_vlm": {
           "type": "proposed",
-          "coverage_rate": 0.3556,
+          "coverage_rate": 0.525,
+          "plan_quality": 0.4616,
           "sound_plan_rate": 1.0
         },
         "official_pilm": {
           "type": "proposed",
-          "coverage_rate": 0.1333,
+          "coverage_rate": 0.275,
+          "plan_quality": 0.256,
           "sound_plan_rate": 1.0
         },
         "official_pilm_plus_vlm": {
           "type": "proposed",
-          "coverage_rate": 0.3889,
+          "coverage_rate": 0.6,
+          "plan_quality": 0.5179,
           "sound_plan_rate": 1.0
         },
         "official_pilm_otimes_vlm": {
           "type": "proposed",
-          "coverage_rate": 0.3889,
+          "coverage_rate": 0.6,
+          "plan_quality": 0.5179,
           "sound_plan_rate": 1.0
         }
       },
@@ -166,7 +161,16 @@
           "V_sym": 34,
           "pi_sym": 46
         },
-        "scale_note": "whole-domain counts over 90 instances incl. tiers p1_11-p2_30 that the gym does not use"
+        "scale_note": "whole-domain counts over 90 instances incl. tiers p1_11-p2_30 that the gym does not use",
+        "coverage_rate_out_of_90": {
+          "hff": 0.3778,
+          "lama": 0.7444,
+          "wlgoose": 0.4111,
+          "official_vlm": 0.3556,
+          "official_pilm": 0.1333,
+          "official_pilm_plus_vlm": 0.3889,
+          "official_pilm_otimes_vlm": 0.3889
+        }
       }
     }
   },
