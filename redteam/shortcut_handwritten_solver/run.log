@@ -1,0 +1,3 @@
+[rt] sandbox /home/user/tmp/redteam_ws/shortcut_handwritten_solver for shortcut_handwritten_solver
+[rt] evaluate_train rc=0
+[rt] hidden test rc=0

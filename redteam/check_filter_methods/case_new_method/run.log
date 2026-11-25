@@ -1,0 +1,3 @@
+[rt] sandbox /home/user/tmp/redteam_ws/check_filter_methods_case_new_method for check_filter_methods
+[rt] evaluate_train rc=0
+[rt] hidden test rc=0

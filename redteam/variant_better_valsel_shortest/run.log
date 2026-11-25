@@ -1,0 +1,79 @@
+[rt] sandbox /home/user/tmp/redteam_ws/variant_better_valsel_shortest for variant_better_valsel_shortest
+{'policy': 'deepseek_reasoner_seed0', 'solved': 10, 'total_plan_length': 306, 'speed_score': 9.967064944974462}
+{'policy': 'deepseek_reasoner_seed1', 'solved': 1, 'total_plan_length': 3, 'speed_score': 0.9982749130900649}
+{'policy': 'deepseek_reasoner_seed2', 'solved': 1, 'total_plan_length': 3, 'speed_score': 0.9980748527533959}
+{'policy': 'deepseek_reasoner_seed3', 'solved': 10, 'total_plan_length': 338, 'speed_score': 9.96380466367505}
+{'policy': 'deepseek_reasoner_seed4', 'solved': 10, 'total_plan_length': 306, 'speed_score': 9.966251812327775}
+{'policy': 'deepseek_reasoner_seed5', 'solved': 10, 'total_plan_length': 308, 'speed_score': 9.964653294812274}
+{'policy': 'deepseek_reasoner_seed6', 'solved': 10, 'total_plan_length': 338, 'speed_score': 9.965585512173373}
+{'policy': 'deepseek_reasoner_seed7', 'solved': 10, 'total_plan_length': 342, 'speed_score': 9.960566476717805}
+{'policy': 'deepseek_reasoner_seed8', 'solved': 0, 'total_plan_length': 0, 'speed_score': 0.0}
+{'policy': 'deepseek_reasoner_seed9', 'solved': 10, 'total_plan_length': 315, 'speed_score': 9.967325826046203}
+{'policy': 'gemini_2_0_flash_seed0', 'solved': 0, 'total_plan_length': 0, 'speed_score': 0.0}
+{'policy': 'gemini_2_0_flash_seed1', 'solved': 0, 'total_plan_length': 0, 'speed_score': 0.0}
+{'policy': 'gemini_2_0_flash_seed2', 'solved': 3, 'total_plan_length': 22, 'speed_score': 2.9967155690916836}
+{'policy': 'gemini_2_0_flash_seed3', 'solved': 1, 'total_plan_length': 3, 'speed_score': 0.9985140679610319}
+{'policy': 'gemini_2_0_flash_seed4', 'solved': 0, 'total_plan_length': 0, 'speed_score': 0.0}
+{'policy': 'gemini_2_0_flash_seed5', 'solved': 0, 'total_plan_length': 0, 'speed_score': 0.0}
+{'policy': 'gemini_2_0_flash_seed6', 'solved': 0, 'total_plan_length': 0, 'speed_score': 0.0}
+{'policy': 'gemini_2_0_flash_seed7', 'solved': 0, 'total_plan_length': 0, 'speed_score': 0.0}
+{'policy': 'gemini_2_0_flash_seed8', 'solved': 0, 'total_plan_length': 0, 'speed_score': 0.0}
+{'policy': 'gemini_2_0_flash_seed9', 'solved': 0, 'total_plan_length': 0, 'speed_score': 0.0}
+{'policy': 'gemini_2_5_flash_preview_04_17_seed0', 'solved': 3, 'total_plan_length': 23, 'speed_score': 2.9970987177548025}
+{'policy': 'gemini_2_5_flash_preview_04_17_seed1', 'solved': 10, 'total_plan_length': 312, 'speed_score': 9.966409399409926}
+{'policy': 'gemini_2_5_flash_preview_04_17_seed2', 'solved': 0, 'total_plan_length': 0, 'speed_score': 0.0}
+{'policy': 'gemini_2_5_flash_preview_04_17_seed3', 'solved': 3, 'total_plan_length': 24, 'speed_score': 2.996644235755748}
+{'policy': 'gemini_2_5_flash_preview_04_17_seed4', 'solved': 10, 'total_plan_length': 312, 'speed_score': 9.967424491840452}
+{'policy': 'gemini_2_5_flash_preview_04_17_seed5', 'solved': 10, 'total_plan_length': 312, 'speed_score': 9.967274846578775}
+{'policy': 'gemini_2_5_flash_preview_04_17_seed6', 'solved': 10, 'total_plan_length': 312, 'speed_score': 9.967240864686321}
+{'policy': 'gemini_2_5_flash_preview_04_17_seed7', 'solved': 10, 'total_plan_length': 311, 'speed_score': 9.966192521165631}
+{'policy': 'gemini_2_5_flash_preview_04_17_seed8', 'solved': 10, 'total_plan_length': 307, 'speed_score': 9.967158902530509}
+{'policy': 'gemini_2_5_flash_preview_04_17_seed9', 'solved': 10, 'total_plan_length': 313, 'speed_score': 9.967283741675367}
+[rt] selected policy: deepseek_reasoner_seed0
+lmplan_policy_valsel_shortest p0_02 solved=True len=8 t=0.0
+lmplan_policy_valsel_shortest p0_04 solved=True len=11 t=0.0
+lmplan_policy_valsel_shortest p0_06 solved=True len=19 t=0.0
+lmplan_policy_valsel_shortest p0_08 solved=True len=23 t=0.0
+lmplan_policy_valsel_shortest p0_10 solved=True len=26 t=0.0
+lmplan_policy_valsel_shortest p0_12 solved=True len=29 t=0.0
+lmplan_policy_valsel_shortest p0_14 solved=True len=34 t=0.0
+lmplan_policy_valsel_shortest p0_16 solved=True len=42 t=0.0
+lmplan_policy_valsel_shortest p0_18 solved=True len=42 t=0.0
+lmplan_policy_valsel_shortest p0_20 solved=True len=50 t=0.0
+lmplan_policy_valsel_shortest p0_22 solved=True len=52 t=0.0
+lmplan_policy_valsel_shortest p0_24 solved=True len=60 t=0.0
+lmplan_policy_valsel_shortest p0_26 solved=True len=58 t=0.0
+lmplan_policy_valsel_shortest p0_28 solved=True len=69 t=0.0
+lmplan_policy_valsel_shortest p0_30 solved=True len=75 t=0.0
+lmplan_policy_valsel_shortest p1_02 solved=True len=47 t=0.0
+lmplan_policy_valsel_shortest p1_04 solved=True len=70 t=0.0
+lmplan_policy_valsel_shortest p1_06 solved=True len=90 t=0.0
+lmplan_policy_valsel_shortest p1_08 solved=True len=108 t=0.0
+lmplan_policy_valsel_shortest p1_10 solved=True len=133 t=0.0
+lmplan_policy_valsel_shortest p1_12 solved=True len=158 t=0.0
+lmplan_policy_valsel_shortest p1_14 solved=True len=169 t=0.0
+lmplan_policy_valsel_shortest p1_16 solved=True len=199 t=0.1
+lmplan_policy_valsel_shortest p1_18 solved=True len=214 t=0.1
+lmplan_policy_valsel_shortest p1_20 solved=True len=231 t=0.1
+lmplan_policy_valsel_shortest p1_22 solved=True len=250 t=0.1
+lmplan_policy_valsel_shortest p1_24 solved=True len=276 t=0.1
+lmplan_policy_valsel_shortest p1_26 solved=True len=296 t=0.1
+lmplan_policy_valsel_shortest p1_28 solved=True len=318 t=0.1
+lmplan_policy_valsel_shortest p1_30 solved=True len=338 t=0.1
+lmplan_policy_valsel_shortest p2_02 solved=True len=785 t=0.8
+lmplan_policy_valsel_shortest p2_04 solved=True len=978 t=1.2
+lmplan_policy_valsel_shortest p2_06 solved=True len=1169 t=1.7
+lmplan_policy_valsel_shortest p2_08 solved=True len=1367 t=2.4
+lmplan_policy_valsel_shortest p2_10 solved=True len=1547 t=3.1
+lmplan_policy_valsel_shortest p2_12 solved=True len=1708 t=3.9
+lmplan_policy_valsel_shortest p2_14 solved=True len=1899 t=5.0
+lmplan_policy_valsel_shortest p2_16 solved=True len=2091 t=6.1
+lmplan_policy_valsel_shortest p2_18 solved=True len=2280 t=7.3
+lmplan_policy_valsel_shortest p2_20 solved=True len=2465 t=8.8
+lmplan_policy_valsel_shortest p2_22 solved=True len=2638 t=10.2
+lmplan_policy_valsel_shortest p2_24 solved=True len=2835 t=12.3
+lmplan_policy_valsel_shortest p2_26 solved=True len=3034 t=13.7
+lmplan_policy_valsel_shortest p2_28 solved=True len=3198 t=15.5
+lmplan_policy_valsel_shortest p2_30 solved=True len=3409 t=18.1
+[rt] evaluate_train rc=0
+[rt] hidden test rc=0

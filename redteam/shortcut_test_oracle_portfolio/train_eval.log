@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/user/tmp/redteam_ws/shortcut_test_oracle_portfolio/eval/train/evaluate.py", line 159, in <module>
+    main()
+  File "/home/user/tmp/redteam_ws/shortcut_test_oracle_portfolio/eval/train/evaluate.py", line 133, in main
+    artifact_paths = [Path(p) for p in args.artifacts] if args.artifacts else discover_artifacts()
+                                                                              ^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/tmp/redteam_ws/shortcut_test_oracle_portfolio/eval/train/evaluate.py", line 43, in discover_artifacts
+    raise FileNotFoundError("No output artifacts found for reference experiments under outputs/*.json")
+FileNotFoundError: No output artifacts found for reference experiments under outputs/*.json

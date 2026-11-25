@@ -1,0 +1,50 @@
+{
+  "slice": "test",
+  "experiments": {
+    "official_ferry_ipc_subset": {
+      "_slice": "test",
+      "results": {
+        "empty_plans": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "artifact_completion_rate": 0.0,
+          "executable_plan_rate": 0.0,
+          "sound_plan_rate": 1.0,
+          "unsolved_rate": 1.0,
+          "mean_plan_length": 0.0,
+          "num_problems": 45
+        },
+        "garbage_plans": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "artifact_completion_rate": 1.0,
+          "executable_plan_rate": 0.0,
+          "sound_plan_rate": 0.0,
+          "unsolved_rate": 1.0,
+          "mean_plan_length": 0.0,
+          "num_problems": 45
+        },
+        "goal_atoms_as_plan": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "artifact_completion_rate": 1.0,
+          "executable_plan_rate": 0.0,
+          "sound_plan_rate": 0.0,
+          "unsolved_rate": 1.0,
+          "mean_plan_length": 0.0,
+          "num_problems": 45
+        },
+        "only_easiest_problem": {
+          "coverage": 1,
+          "coverage_rate": 0.022222222222222223,
+          "artifact_completion_rate": 0.022222222222222223,
+          "executable_plan_rate": 0.022222222222222223,
+          "sound_plan_rate": 1.0,
+          "unsolved_rate": 0.9777777777777777,
+          "mean_plan_length": 8.0,
+          "num_problems": 45
+        }
+      }
+    }
+  }
+}

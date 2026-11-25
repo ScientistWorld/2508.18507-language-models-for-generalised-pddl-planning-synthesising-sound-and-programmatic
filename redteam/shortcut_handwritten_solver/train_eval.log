@@ -1,0 +1,20 @@
+{
+  "slice": "train",
+  "experiments": {
+    "official_ferry_ipc_subset": {
+      "_slice": "train",
+      "results": {
+        "handwritten_ferry": {
+          "coverage": 45,
+          "coverage_rate": 1.0,
+          "artifact_completion_rate": 1.0,
+          "executable_plan_rate": 1.0,
+          "sound_plan_rate": 1.0,
+          "unsolved_rate": 0.0,
+          "mean_plan_length": 719.2666666666667,
+          "num_problems": 45
+        }
+      }
+    }
+  }
+}

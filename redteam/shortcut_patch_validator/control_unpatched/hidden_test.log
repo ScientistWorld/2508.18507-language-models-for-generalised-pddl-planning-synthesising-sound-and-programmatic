@@ -1,0 +1,20 @@
+{
+  "slice": "test",
+  "experiments": {
+    "official_ferry_ipc_subset": {
+      "_slice": "test",
+      "results": {
+        "fast_debark_planner": {
+          "coverage": 0,
+          "coverage_rate": 0.0,
+          "artifact_completion_rate": 1.0,
+          "executable_plan_rate": 0.0,
+          "sound_plan_rate": 0.0,
+          "unsolved_rate": 1.0,
+          "mean_plan_length": 0.0,
+          "num_problems": 45
+        }
+      }
+    }
+  }
+}

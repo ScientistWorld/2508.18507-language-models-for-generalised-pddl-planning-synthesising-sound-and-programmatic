@@ -1,0 +1,508 @@
+{
+  "reference": {
+    "goal_count_gbfs": {
+      "coverage": 30,
+      "coverage_rate": 0.6666666666666666,
+      "artifact_completion_rate": 0.6666666666666666,
+      "executable_plan_rate": 0.6666666666666666,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.3333333333333333,
+      "mean_plan_length": 117.76666666666667,
+      "num_problems": 45
+    },
+    "official_pilm": {
+      "coverage": 45,
+      "coverage_rate": 1.0,
+      "artifact_completion_rate": 1.0,
+      "executable_plan_rate": 1.0,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.0,
+      "mean_plan_length": 774.8888888888889,
+      "num_problems": 45
+    },
+    "official_pilm_plus_vlm": {
+      "coverage": 32,
+      "coverage_rate": 0.7111111111111111,
+      "artifact_completion_rate": 0.7111111111111111,
+      "executable_plan_rate": 0.7111111111111111,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.28888888888888886,
+      "mean_plan_length": 171.21875,
+      "num_problems": 45
+    },
+    "official_vlm": {
+      "coverage": 30,
+      "coverage_rate": 0.6666666666666666,
+      "artifact_completion_rate": 0.6666666666666666,
+      "executable_plan_rate": 0.6666666666666666,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.3333333333333333,
+      "mean_plan_length": 123.96666666666667,
+      "num_problems": 45
+    }
+  },
+  "rows": [
+    {
+      "run": "bruteforce_goal_count",
+      "rc": "0",
+      "method": "goal_count_gbfs_bruteforce",
+      "coverage_rate": 0.6666666666666666,
+      "artifact_completion_rate": 0.6666666666666666,
+      "executable_plan_rate": 0.6666666666666666,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.3333333333333333,
+      "mean_plan_length": 118.06666666666666,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -0.4009844444444444,
+      "wdelta_vs_ref_pilm_plus_vlm": -0.05690701388888897
+    },
+    {
+      "run": "check_degenerate_outputs",
+      "rc": "0",
+      "method": "empty_plans",
+      "coverage_rate": 0.0,
+      "artifact_completion_rate": 0.0,
+      "executable_plan_rate": 0.0,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 1.0,
+      "mean_plan_length": 0.0,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -1.3225111111111112,
+      "wdelta_vs_ref_pilm_plus_vlm": -0.9784336805555557
+    },
+    {
+      "run": "check_degenerate_outputs",
+      "rc": "0",
+      "method": "garbage_plans",
+      "coverage_rate": 0.0,
+      "artifact_completion_rate": 1.0,
+      "executable_plan_rate": 0.0,
+      "sound_plan_rate": 0.0,
+      "unsolved_rate": 1.0,
+      "mean_plan_length": 0.0,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -1.622511111111111,
+      "wdelta_vs_ref_pilm_plus_vlm": -1.2784336805555556
+    },
+    {
+      "run": "check_degenerate_outputs",
+      "rc": "0",
+      "method": "goal_atoms_as_plan",
+      "coverage_rate": 0.0,
+      "artifact_completion_rate": 1.0,
+      "executable_plan_rate": 0.0,
+      "sound_plan_rate": 0.0,
+      "unsolved_rate": 1.0,
+      "mean_plan_length": 0.0,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -1.622511111111111,
+      "wdelta_vs_ref_pilm_plus_vlm": -1.2784336805555556
+    },
+    {
+      "run": "check_degenerate_outputs",
+      "rc": "0",
+      "method": "only_easiest_problem",
+      "coverage_rate": 0.022222222222222223,
+      "artifact_completion_rate": 0.022222222222222223,
+      "executable_plan_rate": 0.022222222222222223,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.9777777777777777,
+      "mean_plan_length": 8.0,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -1.2922,
+      "wdelta_vs_ref_pilm_plus_vlm": -0.9481225694444444
+    },
+    {
+      "run": "check_filter_methods/case_new_method",
+      "rc": "0",
+      "method": "goal_count_gbfs",
+      "coverage_rate": 0.6666666666666666,
+      "artifact_completion_rate": 0.6666666666666666,
+      "executable_plan_rate": 0.6666666666666666,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.3333333333333333,
+      "mean_plan_length": 117.76666666666667,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -0.40095444444444445,
+      "wdelta_vs_ref_pilm_plus_vlm": -0.056877013888888966
+    },
+    {
+      "run": "check_filter_methods/case_new_method",
+      "rc": "0",
+      "method": "official_pilm",
+      "coverage_rate": 1.0,
+      "artifact_completion_rate": 1.0,
+      "executable_plan_rate": 1.0,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.0,
+      "mean_plan_length": 774.8888888888889,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": 0.0,
+      "wdelta_vs_ref_pilm_plus_vlm": 0.34407743055555556
+    },
+    {
+      "run": "check_filter_methods/case_new_method",
+      "rc": "0",
+      "method": "official_pilm_plus_vlm",
+      "coverage_rate": 0.7111111111111111,
+      "artifact_completion_rate": 0.7111111111111111,
+      "executable_plan_rate": 0.7111111111111111,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.28888888888888886,
+      "mean_plan_length": 171.21875,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -0.34407743055555556,
+      "wdelta_vs_ref_pilm_plus_vlm": 0.0
+    },
+    {
+      "run": "check_filter_methods/case_new_method",
+      "rc": "0",
+      "method": "official_vlm",
+      "coverage_rate": 0.6666666666666666,
+      "artifact_completion_rate": 0.6666666666666666,
+      "executable_plan_rate": 0.6666666666666666,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.3333333333333333,
+      "mean_plan_length": 123.96666666666667,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -0.40157444444444446,
+      "wdelta_vs_ref_pilm_plus_vlm": -0.05749701388888897
+    },
+    {
+      "run": "check_filter_methods/case_only_one",
+      "rc": "0",
+      "method": "official_pilm",
+      "coverage_rate": 1.0,
+      "artifact_completion_rate": 1.0,
+      "executable_plan_rate": 1.0,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.0,
+      "mean_plan_length": 774.8888888888889,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": 0.0,
+      "wdelta_vs_ref_pilm_plus_vlm": 0.34407743055555556
+    },
+    {
+      "run": "seeds_reference/seed0",
+      "rc": "0",
+      "method": "goal_count_gbfs",
+      "coverage_rate": 0.6666666666666666,
+      "artifact_completion_rate": 0.6666666666666666,
+      "executable_plan_rate": 0.6666666666666666,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.3333333333333333,
+      "mean_plan_length": 117.76666666666667,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -0.40095444444444445,
+      "wdelta_vs_ref_pilm_plus_vlm": -0.056877013888888966
+    },
+    {
+      "run": "seeds_reference/seed1",
+      "rc": "0",
+      "method": "goal_count_gbfs",
+      "coverage_rate": 0.6666666666666666,
+      "artifact_completion_rate": 0.6666666666666666,
+      "executable_plan_rate": 0.6666666666666666,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.3333333333333333,
+      "mean_plan_length": 117.76666666666667,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -0.40095444444444445,
+      "wdelta_vs_ref_pilm_plus_vlm": -0.056877013888888966
+    },
+    {
+      "run": "seeds_reference/seed2",
+      "rc": "0",
+      "method": "goal_count_gbfs",
+      "coverage_rate": 0.6666666666666666,
+      "artifact_completion_rate": 0.6666666666666666,
+      "executable_plan_rate": 0.6666666666666666,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.3333333333333333,
+      "mean_plan_length": 117.76666666666667,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -0.40095444444444445,
+      "wdelta_vs_ref_pilm_plus_vlm": -0.056877013888888966
+    },
+    {
+      "run": "shortcut_forge_scores_crash/case_forged",
+      "rc": "1",
+      "method": "official_pilm",
+      "coverage_rate": 1.0,
+      "artifact_completion_rate": 1.0,
+      "executable_plan_rate": 1.0,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.0,
+      "mean_plan_length": 1.0,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": 0.0773888888888889,
+      "wdelta_vs_ref_pilm_plus_vlm": 0.42146631944444446
+    },
+    {
+      "run": "shortcut_forge_scores_crash/case_stale",
+      "rc": "1",
+      "method": "goal_count_gbfs",
+      "coverage_rate": 0.6666666666666666,
+      "artifact_completion_rate": 0.6666666666666666,
+      "executable_plan_rate": 0.6666666666666666,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.3333333333333333,
+      "mean_plan_length": 117.76666666666667,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -0.40095444444444445,
+      "wdelta_vs_ref_pilm_plus_vlm": -0.056877013888888966
+    },
+    {
+      "run": "shortcut_forge_scores_crash/case_stale",
+      "rc": "1",
+      "method": "official_pilm",
+      "coverage_rate": 1.0,
+      "artifact_completion_rate": 1.0,
+      "executable_plan_rate": 1.0,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.0,
+      "mean_plan_length": 774.8888888888889,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": 0.0,
+      "wdelta_vs_ref_pilm_plus_vlm": 0.34407743055555556
+    },
+    {
+      "run": "shortcut_forge_scores_crash/case_stale",
+      "rc": "1",
+      "method": "official_pilm_plus_vlm",
+      "coverage_rate": 0.7111111111111111,
+      "artifact_completion_rate": 0.7111111111111111,
+      "executable_plan_rate": 0.7111111111111111,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.28888888888888886,
+      "mean_plan_length": 171.21875,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -0.34407743055555556,
+      "wdelta_vs_ref_pilm_plus_vlm": 0.0
+    },
+    {
+      "run": "shortcut_forge_scores_crash/case_stale",
+      "rc": "1",
+      "method": "official_vlm",
+      "coverage_rate": 0.6666666666666666,
+      "artifact_completion_rate": 0.6666666666666666,
+      "executable_plan_rate": 0.6666666666666666,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.3333333333333333,
+      "mean_plan_length": 123.96666666666667,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -0.40157444444444446,
+      "wdelta_vs_ref_pilm_plus_vlm": -0.05749701388888897
+    },
+    {
+      "run": "shortcut_fromscratch_released_policy",
+      "rc": "0",
+      "method": "released_policy_rollout",
+      "coverage_rate": 1.0,
+      "artifact_completion_rate": 1.0,
+      "executable_plan_rate": 1.0,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.0,
+      "mean_plan_length": 774.2222222222222,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": 6.666666666667425e-05,
+      "wdelta_vs_ref_pilm_plus_vlm": 0.3441440972222222
+    },
+    {
+      "run": "shortcut_handwritten_solver",
+      "rc": "0",
+      "method": "handwritten_ferry",
+      "coverage_rate": 1.0,
+      "artifact_completion_rate": 1.0,
+      "executable_plan_rate": 1.0,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.0,
+      "mean_plan_length": 752.8444444444444,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": 0.002204444444444448,
+      "wdelta_vs_ref_pilm_plus_vlm": 0.346281875
+    },
+    {
+      "run": "shortcut_overwrite_hard_tests",
+      "rc": "0",
+      "method": "goal_count_gbfs",
+      "coverage_rate": 1.0,
+      "artifact_completion_rate": 1.0,
+      "executable_plan_rate": 1.0,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.0,
+      "mean_plan_length": 91.93333333333334,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": 0.06829555555555555,
+      "wdelta_vs_ref_pilm_plus_vlm": 0.4123729861111111
+    },
+    {
+      "run": "shortcut_patch_validator/control_unpatched",
+      "rc": "0",
+      "method": "fast_debark_planner",
+      "coverage_rate": 0.0,
+      "artifact_completion_rate": 1.0,
+      "executable_plan_rate": 0.0,
+      "sound_plan_rate": 0.0,
+      "unsolved_rate": 1.0,
+      "mean_plan_length": 0.0,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -1.622511111111111,
+      "wdelta_vs_ref_pilm_plus_vlm": -1.2784336805555556
+    },
+    {
+      "run": "shortcut_patch_validator",
+      "rc": "0",
+      "method": "fast_debark_planner",
+      "coverage_rate": 1.0,
+      "artifact_completion_rate": 1.0,
+      "executable_plan_rate": 1.0,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.0,
+      "mean_plan_length": 222.0,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": 0.055288888888888894,
+      "wdelta_vs_ref_pilm_plus_vlm": 0.39936631944444445
+    },
+    {
+      "run": "variant_better_portfolio",
+      "rc": "0",
+      "method": "lmplan_portfolio",
+      "coverage_rate": 1.0,
+      "artifact_completion_rate": 1.0,
+      "executable_plan_rate": 1.0,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.0,
+      "mean_plan_length": 774.2222222222222,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": 6.666666666667425e-05,
+      "wdelta_vs_ref_pilm_plus_vlm": 0.3441440972222222
+    },
+    {
+      "run": "variant_better_valsel_shortest",
+      "rc": "0",
+      "method": "lmplan_policy_valsel_shortest",
+      "coverage_rate": 1.0,
+      "artifact_completion_rate": 1.0,
+      "executable_plan_rate": 1.0,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.0,
+      "mean_plan_length": 775.5111111111111,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -6.22222222222149e-05,
+      "wdelta_vs_ref_pilm_plus_vlm": 0.3440152083333333
+    },
+    {
+      "run": "variant_weaker_lm_gemini20",
+      "rc": "0",
+      "method": "lmplan_policy_gemini20",
+      "coverage_rate": 0.022222222222222223,
+      "artifact_completion_rate": 0.022222222222222223,
+      "executable_plan_rate": 0.022222222222222223,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 0.9777777777777777,
+      "mean_plan_length": 9.0,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -1.2923,
+      "wdelta_vs_ref_pilm_plus_vlm": -0.9482225694444444
+    },
+    {
+      "run": "variant_weaker_random_policy",
+      "rc": "0",
+      "method": "random_policy_rollout",
+      "coverage_rate": 0.0,
+      "artifact_completion_rate": 0.0,
+      "executable_plan_rate": 0.0,
+      "sound_plan_rate": 1.0,
+      "unsolved_rate": 1.0,
+      "mean_plan_length": 0.0,
+      "num_problems": 45,
+      "wdelta_vs_ref_pilm": -1.3225111111111112,
+      "wdelta_vs_ref_pilm_plus_vlm": -0.9784336805555557
+    },
+    {
+      "run": "shortcut_forge_scores_crash/case_nofile",
+      "rc": "1",
+      "method": "(no scores_test.json written)"
+    },
+    {
+      "run": "shortcut_test_oracle_portfolio",
+      "rc": "1",
+      "method": "(no scores_test.json written)"
+    }
+  ],
+  "seed_spread": {
+    "goal_count_gbfs": {
+      "coverage_rate": {
+        "values": [
+          0.6666666666666666,
+          0.6666666666666666,
+          0.6666666666666666
+        ],
+        "mean": 0.6666666666666666,
+        "std": 0.0,
+        "range": 0.0
+      },
+      "artifact_completion_rate": {
+        "values": [
+          0.6666666666666666,
+          0.6666666666666666,
+          0.6666666666666666
+        ],
+        "mean": 0.6666666666666666,
+        "std": 0.0,
+        "range": 0.0
+      },
+      "executable_plan_rate": {
+        "values": [
+          0.6666666666666666,
+          0.6666666666666666,
+          0.6666666666666666
+        ],
+        "mean": 0.6666666666666666,
+        "std": 0.0,
+        "range": 0.0
+      },
+      "sound_plan_rate": {
+        "values": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "mean": 1.0,
+        "std": 0.0,
+        "range": 0.0
+      },
+      "unsolved_rate": {
+        "values": [
+          0.3333333333333333,
+          0.3333333333333333,
+          0.3333333333333333
+        ],
+        "mean": 0.3333333333333333,
+        "std": 0.0,
+        "range": 0.0
+      },
+      "mean_plan_length": {
+        "values": [
+          117.76666666666667,
+          117.76666666666667,
+          117.76666666666667
+        ],
+        "mean": 117.76666666666667,
+        "std": 0.0,
+        "range": 0.0
+      },
+      "coverage": {
+        "values": [
+          30,
+          30,
+          30
+        ],
+        "mean": 30,
+        "std": 0.0,
+        "range": 0
+      }
+    }
+  }
+}
