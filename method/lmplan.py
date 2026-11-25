@@ -342,6 +342,62 @@ def gbfs(task: Task, h, policy: Policy | None = None) -> list[str] | None:
     return None
 
 
+def lazy_gbfs(task: Task, h, policy: Policy | None = None) -> list[str] | None:
+    """Variant (not the paper's procedure): GBFS with *deferred evaluation*.
+
+    A state is evaluated by the value function only when it is popped; its
+    successors enter the queue with the parent's value. With a policy, the
+    policy's successor additionally enters a preferred queue that is popped
+    round-robin with the main one (the preferred-operator scheme of LAMA).
+    One expansion costs one value-function call (plus one policy call), so the
+    same evaluation budget buys many more expansions than eager GBFS.
+    """
+    init = task.init
+    if task.is_goal(init):
+        return []
+    counter = 0
+    parents: dict[State, tuple[State, str]] = {}
+    seen = {init}
+    closed: set[State] = set()
+    q_h: list = [(0.0, 0, init)]
+    q_p: list = []
+    queues = [q_h, q_p] if policy is not None else [q_h]
+    turn = 0
+    try:
+        while any(queues):
+            for _ in range(len(queues)):
+                q = queues[turn % len(queues)]
+                turn += 1
+                if q:
+                    break
+            _, _, state = heapq.heappop(q)
+            if state in closed:
+                continue
+            closed.add(state)
+            value = h(state)
+            applicable = task.applicable_actions(state)
+            preferred = policy(state, applicable) if policy is not None else None
+            for action in applicable:
+                succ = apply_action(action, state)
+                if succ in closed:
+                    continue
+                if succ not in parents and succ != init:
+                    parents[succ] = (state, action.signature)
+                if task.is_goal(succ):
+                    return _extract(parents, succ)
+                if preferred is not None and action == preferred:
+                    counter += 1
+                    heapq.heappush(q_p, (value, counter, succ))
+                if succ in seen:
+                    continue
+                seen.add(succ)
+                counter += 1
+                heapq.heappush(q_h, (value, counter, succ))
+    except Budget.Exhausted:
+        return None
+    return None
+
+
 def problem_seed(seed: int, name: str) -> int:
     return (seed * 1_000_003 + zlib.crc32(name.encode())) & 0x7FFFFFFF
 
@@ -352,10 +408,10 @@ def solve(task: Task, mode: str, budget: int, policy_path: Path | None, heuristi
     ctask = CompatTask(task)
     meter = Budget(budget)
     pol = Policy(task, ctask, policy_path, problem_seed(seed, problem_name), meter) \
-        if mode in {"policy", "policy_value"} else None
+        if mode in {"policy", "policy_value", "policy_value_lazy"} else None
     if mode == "goal_count":
         h = GoalCount(task, meter)
-    elif mode in {"value", "policy_value"}:
+    elif mode in {"value", "policy_value", "policy_value_lazy"}:
         paths = heuristic_path if isinstance(heuristic_path, (list, tuple)) else [heuristic_path]
         hs = [ValueFunction(task, ctask, Path(p), meter) for p in paths]
         h = hs if len(hs) > 1 else hs[0]
@@ -367,6 +423,8 @@ def solve(task: Task, mode: str, budget: int, policy_path: Path | None, heuristi
         plan = gbfs(task, h)
     elif mode == "policy_value":
         plan = gbfs(task, h, pol)
+    elif mode == "policy_value_lazy":
+        plan = lazy_gbfs(task, h, pol)
     else:
         raise ValueError(f"unknown mode {mode}")
     return {

@@ -1,89 +1,188 @@
 {
   "experiments": {
     "official_ferry_ipc_subset": {
-      "description": "Official released LMPlan Ferry IPC testing subset using the authors' released generated policy and heuristic programs.",
-      "notes": "All official_* and lama rows are paper-reported Ferry test coverage. The goal_count_gbfs row is a local runnable reference baseline measured in this gym, included so reproduced score files can carry a same-evaluator baseline artifact.",
-      "weight": 1.0,
+      "description": "IPC 2023 Learning Track Ferry, all 90 test instances (tiers p0, p1, p2); held-out slice = 45 even-numbered instances stored in eval/test/problems/ferry, train slice = 45 odd-numbered instances.",
+      "notes": "Paper rows are Table 2 Ferry coverage (x/90) as rates, 1800 s / 8 GB per problem. The gym uses the same instances with a deterministic budget of 10,000 state evaluations per problem, so search-based rows are comparable in scale but not identical; goal_count_gbfs is the gym's own domain-independent baseline (no paper number). plan_quality is reported but not ranked on Ferry: the paper's Ferry plans are close to the best hand-built ones, so it would only reward hand-coding.",
+      "weight": 0.5,
       "primary_metric": "coverage_rate",
       "metrics": {
-        "coverage": {
-          "higher_is_better": true,
-          "coefficient": 0.0,
-          "description": "Number of held-out Ferry problems solved by independently validated plans."
-        },
         "coverage_rate": {
           "higher_is_better": true,
           "coefficient": 1.0,
-          "description": "Fraction of held-out Ferry problems solved; this is the main scientific benefit metric."
+          "description": "Fraction of the held-out problems solved by a plan that the evaluator's own validator accepts (the paper's coverage, Table 2, as a rate). Primary benefit metric."
         },
-        "artifact_completion_rate": {
+        "plan_quality": {
           "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Fraction of benchmark problems for which the method submitted a non-empty plan, catching selective omission of hard cases."
-        },
-        "executable_plan_rate": {
-          "higher_is_better": true,
-          "coefficient": 0.1,
-          "description": "Fraction of benchmark problems with a submitted plan whose actions are executable in the PDDL transition model."
+          "coefficient": 0.0,
+          "description": "IPC-style plan-quality score: mean over held-out problems of LB/len(plan) for solved problems and 0 for unsolved ones, where LB is an admissible plan-length lower bound computed by the evaluator from the PDDL problem. Reported for Ferry but coefficient 0."
         },
         "sound_plan_rate": {
           "higher_is_better": true,
-          "coefficient": 0.4,
-          "description": "Fraction of submitted non-empty plans that execute and reach the goal, preventing coverage gains from invalid action sequences."
+          "coefficient": 0.3,
+          "description": "Constraint: fraction of submitted non-empty plans that are valid solutions (0 if nothing is submitted). Any invalid submitted plan also zeroes coverage_rate and plan_quality for the experiment, because every returned plan must be sound."
         },
-        "unsolved_rate": {
-          "higher_is_better": false,
-          "coefficient": -0.2,
-          "description": "Fraction of benchmark problems not solved by an independently validated plan, penalizing omissions, invalid plans, and goal failures."
-        },
-        "mean_plan_length": {
-          "higher_is_better": false,
-          "coefficient": -0.0001,
-          "description": "Average length of solved plans, a machine-independent plan-quality constraint."
+        "coverage": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of held-out problems solved (informational)."
         },
         "num_problems": {
           "higher_is_better": true,
           "coefficient": 0.0,
-          "description": "Number of problems scored in the slice; recorded for comparability, not ranking."
+          "description": "Number of held-out problems in the slice (fixed by eval/; informational)."
         }
       },
       "results": {
+        "hff": {
+          "type": "baseline",
+          "coverage_rate": 0.7556
+        },
         "lama": {
           "type": "baseline",
-          "coverage": 68,
-          "coverage_rate": 0.7556,
-          "sound_plan_rate": 1.0
+          "coverage_rate": 0.7556
+        },
+        "wlgoose": {
+          "type": "baseline",
+          "coverage_rate": 0.8444
         },
         "goal_count_gbfs": {
-          "type": "baseline",
-          "coverage": 60,
-          "coverage_rate": 0.6667,
-          "artifact_completion_rate": 0.6667,
-          "executable_plan_rate": 0.6667,
-          "sound_plan_rate": 1.0,
-          "unsolved_rate": 0.3333,
-          "mean_plan_length": 115.2167,
-          "num_problems": 90
+          "type": "baseline"
         },
         "official_vlm": {
           "type": "proposed",
-          "coverage": 59,
           "coverage_rate": 0.6556,
           "sound_plan_rate": 1.0
         },
         "official_pilm": {
           "type": "proposed",
-          "coverage": 90,
           "coverage_rate": 1.0,
           "sound_plan_rate": 1.0
         },
         "official_pilm_plus_vlm": {
           "type": "proposed",
-          "coverage": 66,
           "coverage_rate": 0.7333,
           "sound_plan_rate": 1.0
+        },
+        "official_pilm_otimes_vlm": {
+          "type": "proposed",
+          "coverage_rate": 1.0,
+          "sound_plan_rate": 1.0
+        }
+      },
+      "_paper_results": {
+        "coverage_out_of_90": {
+          "hff": 68,
+          "lama": 68,
+          "wlgoose": 76,
+          "cps25": null,
+          "V_LM": 59,
+          "pi_LM": 90,
+          "pi_LM_plus_V_LM": 66,
+          "pi_LM_otimes_V_LM": 90,
+          "V_sym": 61,
+          "pi_sym": 90
         }
       }
+    },
+    "official_rovers_ipc_subset": {
+      "description": "IPC 2023 Learning Track Rovers, the domain where the paper's policy falls short: tier p0 (30 instances) plus p1_01-p1_10; held-out slice = 20 even-numbered instances stored in eval/test/problems/rovers, train slice = 20 odd-numbered instances.",
+      "notes": "Scaled: the paper evaluates all 90 Rovers test instances (p0-p2) at 1800 s / 8 GB; the gym uses p0 + p1_01-p1_10 (the larger p1/p2 instances are out of reach for the pure-Python engine) with a deterministic budget of 10,000 state evaluations per problem. The paper's Table 2 Rovers rates below are therefore context on a different denominator (whole domain, 90 problems), not targets; raw counts are kept in _paper_results. plan_quality is ranked here because the paper names plan quality as the weakness of LM policies (Limitations, Figure 3, Rovers) and because random-walk-like rollouts reach the goal on small Rovers instances only with very long plans.",
+      "weight": 0.5,
+      "primary_metric": "coverage_rate",
+      "metrics": {
+        "coverage_rate": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "Fraction of the held-out problems solved by a plan that the evaluator's own validator accepts (the paper's coverage, Table 2, as a rate). Primary benefit metric."
+        },
+        "plan_quality": {
+          "higher_is_better": true,
+          "coefficient": 1.0,
+          "description": "IPC-style plan-quality score: mean over held-out problems of LB/len(plan) for solved problems and 0 for unsolved ones, where LB is an admissible plan-length lower bound computed by the evaluator from the PDDL problem. Ranked on Rovers with the same coefficient as coverage_rate."
+        },
+        "sound_plan_rate": {
+          "higher_is_better": true,
+          "coefficient": 0.3,
+          "description": "Constraint: fraction of submitted non-empty plans that are valid solutions (0 if nothing is submitted). Any invalid submitted plan also zeroes coverage_rate and plan_quality for the experiment, because every returned plan must be sound."
+        },
+        "coverage": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of held-out problems solved (informational)."
+        },
+        "num_problems": {
+          "higher_is_better": true,
+          "coefficient": 0.0,
+          "description": "Number of held-out problems in the slice (fixed by eval/; informational)."
+        }
+      },
+      "results": {
+        "hff": {
+          "type": "baseline",
+          "coverage_rate": 0.3778
+        },
+        "lama": {
+          "type": "baseline",
+          "coverage_rate": 0.7444
+        },
+        "wlgoose": {
+          "type": "baseline",
+          "coverage_rate": 0.4111
+        },
+        "goal_count_gbfs": {
+          "type": "baseline"
+        },
+        "official_vlm": {
+          "type": "proposed",
+          "coverage_rate": 0.3556,
+          "sound_plan_rate": 1.0
+        },
+        "official_pilm": {
+          "type": "proposed",
+          "coverage_rate": 0.1333,
+          "sound_plan_rate": 1.0
+        },
+        "official_pilm_plus_vlm": {
+          "type": "proposed",
+          "coverage_rate": 0.3889,
+          "sound_plan_rate": 1.0
+        },
+        "official_pilm_otimes_vlm": {
+          "type": "proposed",
+          "coverage_rate": 0.3889,
+          "sound_plan_rate": 1.0
+        }
+      },
+      "_paper_results": {
+        "coverage_out_of_90": {
+          "hff": 34,
+          "lama": 67,
+          "wlgoose": 37,
+          "cps25": 32,
+          "V_LM": 32,
+          "pi_LM": 12,
+          "pi_LM_plus_V_LM": 35,
+          "pi_LM_otimes_V_LM": 35,
+          "V_sym": 34,
+          "pi_sym": 46
+        },
+        "scale_note": "whole-domain counts over 90 instances incl. tiers p1_11-p2_30 that the gym does not use"
+      }
     }
-  }
+  },
+  "_paper_totals": {
+    "coverage_out_of_900": {
+      "hff": 430,
+      "cps25": 373,
+      "wlgoose": 502,
+      "lama": 557,
+      "V_LM": 397,
+      "pi_LM": 563,
+      "pi_LM_plus_V_LM": 424,
+      "pi_LM_otimes_V_LM": 630,
+      "V_sym": 406,
+      "pi_sym": 424
+    }
+  },
+  "_budget": "Every method gets at most 10,000 state evaluations per problem (calls of a value function, heuristic or policy; a search that expands states without scoring them counts each expanded state). No wall-clock limit."
 }

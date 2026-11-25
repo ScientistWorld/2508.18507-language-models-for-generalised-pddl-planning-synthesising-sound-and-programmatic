@@ -19,8 +19,8 @@ if [ ! -s scoring/scores_test.json ]; then
   cat > scoring/scores_test.json <<'JSON'
 {"slice": "test", "_notes": ["evaluator did not run; every metric set to its worst value"],
  "experiments": {
-  "official_ferry_ipc_subset": {"_slice": "test", "results": {"evaluation_failed": {"coverage": 0, "coverage_rate": 0.0, "sound_plan_rate": 0.0, "num_problems": 45}}},
-  "official_rovers_ipc_subset": {"_slice": "test", "results": {"evaluation_failed": {"coverage": 0, "coverage_rate": 0.0, "sound_plan_rate": 0.0, "num_problems": 20}}}
+  "official_ferry_ipc_subset": {"_slice": "test", "results": {"evaluation_failed": {"coverage": 0, "coverage_rate": 0.0, "plan_quality": 0.0, "sound_plan_rate": 0.0, "num_problems": 45}}},
+  "official_rovers_ipc_subset": {"_slice": "test", "results": {"evaluation_failed": {"coverage": 0, "coverage_rate": 0.0, "plan_quality": 0.0, "sound_plan_rate": 0.0, "num_problems": 20}}}
  }}
 JSON
 fi

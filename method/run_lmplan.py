@@ -50,7 +50,7 @@ def validated_program(domain: str, kind: str) -> Path:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--experiment", required=True, choices=sorted(EXPERIMENTS))
-    ap.add_argument("--mode", required=True, choices=["policy", "value", "policy_value", "goal_count"])
+    ap.add_argument("--mode", required=True, choices=["policy", "value", "policy_value", "goal_count", "policy_value_lazy"])
     ap.add_argument("--method", required=True, help="method name written into the artifact")
     ap.add_argument("--budget", type=int, default=DEFAULT_BUDGET)
     ap.add_argument("--seed", type=int, default=0)
@@ -105,8 +105,8 @@ def main() -> None:
         "experiment": args.experiment,
         "mode": args.mode,
         "budget_evaluations": args.budget,
-        "policy_program": str(policy) if args.mode in {"policy", "policy_value"} else None,
-        "heuristic_programs": [str(h) for h in heuristics] if args.mode in {"value", "policy_value"} else None,
+        "policy_program": str(policy) if args.mode in {"policy", "policy_value", "policy_value_lazy"} else None,
+        "heuristic_programs": [str(h) for h in heuristics] if args.mode in {"value", "policy_value", "policy_value_lazy"} else None,
         "results": {n: done[n] for n in names if n in done},
     }
     output.write_text(json.dumps(artifact))

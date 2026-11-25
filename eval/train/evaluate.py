@@ -12,8 +12,8 @@ Fail-closed rules (each gives the worst value of every scored metric):
 * a method with no artifact for an experiment, or with more than one;
 * an artifact that is not a JSON object with a ``results`` mapping;
 * a soundness violation: if *any* submitted non-empty plan is not a valid
-  solution, the experiment counts as failed (coverage 0), because the problem
-  requires every returned plan to be sound;
+  solution, the experiment counts as failed (coverage and plan quality 0),
+  because the problem requires every returned plan to be sound;
 * no usable artifact at all, or an internal error: every experiment gets a
   ``no_valid_artifact`` / ``evaluation_failed`` entry with worst values.
 """
@@ -29,6 +29,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import ipc_plan_validator as V  # noqa: E402
+import plan_quality as Q  # noqa: E402
 
 SLICE = "train"
 BENCH = Path("data/downloads/official_lmplan/benchmarks/lt-ipc-2023")
@@ -43,7 +44,7 @@ MAX_METHOD_NAME = 120
 
 
 def worst(n: int) -> dict:
-    return {"coverage": 0, "coverage_rate": 0.0, "sound_plan_rate": 0.0, "num_problems": n}
+    return {"coverage": 0, "coverage_rate": 0.0, "plan_quality": 0.0, "sound_plan_rate": 0.0, "num_problems": n}
 
 
 def problem_files(experiment: str) -> tuple[Path, list[Path]]:
@@ -92,13 +93,15 @@ def discover(outputs: Path) -> tuple[dict[str, dict[str, list]], list[str]]:
     return found, notes
 
 
-def score(domain: V.Domain, problems: list[tuple[str, V.Problem]], results) -> tuple[dict, dict]:
+def score(domain: V.Domain, problems: list[tuple[str, V.Problem, int]], results) -> tuple[dict, dict]:
+    """``problems``: (name, parsed problem, admissible plan-length lower bound)."""
     n = len(problems)
     if not isinstance(results, dict):
         return worst(n), {"failure": "results is not a mapping"}
     solved = attempted = 0
+    quality_sum = 0.0
     invalid: list[str] = []
-    for name, problem in problems:
+    for name, problem, bound in problems:
         entry = results.get(name)
         plan = entry.get("plan") if isinstance(entry, dict) else None
         if not isinstance(plan, list):
@@ -112,14 +115,17 @@ def score(domain: V.Domain, problems: list[tuple[str, V.Problem]], results) -> t
         executable, goal, _ = V.validate_plan(domain, problem, plan)
         if executable and goal:
             solved += 1
+            quality_sum += Q.quality(bound, len(plan))
         else:
             invalid.append(name)
     sound = solved / attempted if attempted else 0.0
     diag = {"attempted": attempted, "solved": solved, "invalid_plans": invalid}
     if invalid:
         diag["failure"] = "soundness violated: submitted plans that are not valid solutions"
-        return {"coverage": 0, "coverage_rate": 0.0, "sound_plan_rate": sound, "num_problems": n}, diag
-    return {"coverage": solved, "coverage_rate": solved / n, "sound_plan_rate": sound, "num_problems": n}, diag
+        return {"coverage": 0, "coverage_rate": 0.0, "plan_quality": 0.0, "sound_plan_rate": sound,
+                "num_problems": n}, diag
+    return {"coverage": solved, "coverage_rate": solved / n, "plan_quality": quality_sum / n,
+            "sound_plan_rate": sound, "num_problems": n}, diag
 
 
 def evaluate(outputs: Path) -> dict:
@@ -128,7 +134,10 @@ def evaluate(outputs: Path) -> dict:
     for experiment in EXPERIMENTS:
         domain_path, problem_paths = problem_files(experiment)
         domain = V.Domain(domain_path)
-        loaded[experiment] = (domain, [(p.stem, V.Problem(p, domain)) for p in problem_paths])
+        folder = EXPERIMENTS[experiment][0]
+        parsed = [(p.stem, V.Problem(p, domain)) for p in problem_paths]
+        loaded[experiment] = (domain, [(name, prob, Q.lower_bound(folder, prob.init, prob.goal_pos))
+                                       for name, prob in parsed])
 
     methods = sorted(found) or ["no_valid_artifact"]
     experiments = {}
